@@ -1716,7 +1716,7 @@
   function send(event,step,addons){
     if(window.__mfOffer)return;
     try{var _v=state.activeVariant;if(_v&&PRICES[_v]&&/^(result|variant|cta_order|order)$/.test(event)){result.recommended=LABEL[state.baseVariant]||state.baseVariant||'';result.shown=LABEL[_v]||_v;}}catch(e){}
-    try{window.dataLayer=window.dataLayer||[];var dl={event:'quiz_'+event,quiz_step:step||'',quiz_result:result.shown||''};if(event==='result'&&window.__mfDirect){dl.event='quiz_direct'}else if(event==='result'){dl.event='quiz_completed';var leadSeen='1';try{leadSeen=localStorage.getItem('makeful-lead-once')||'';localStorage.setItem('makeful-lead-once','1')}catch(e){}}window.dataLayer.push(dl);if(event==='result'&&!window.__mfDirect&&!leadSeen)window.dataLayer.push({event:'quiz_lead',quiz_result:result.shown||''});}catch(e){}
+    try{window.dataLayer=window.dataLayer||[];var dl={event:'quiz_'+event,quiz_step:step||'',quiz_result:result.shown||''};if(event==='result'&&window.__mfNoQuiz){dl.event='quiz_noquiz_offer'}else if(event==='result'&&window.__mfDirect){dl.event='quiz_direct'}else if(event==='result'){dl.event='quiz_completed';var leadSeen='1';try{leadSeen=localStorage.getItem('makeful-lead-once')||'';localStorage.setItem('makeful-lead-once','1')}catch(e){}}window.dataLayer.push(dl);if(event==='result'&&!window.__mfDirect&&!window.__mfNoQuiz&&!leadSeen)window.dataLayer.push({event:'quiz_lead',quiz_result:result.shown||''});}catch(e){}
     try{
       var a=state.answers;
       if(event==='variant'||event==='cta_order'){result.shown=LABEL[state.activeVariant]||state.activeVariant;}
@@ -2513,6 +2513,8 @@
   /* ---------- Vyhodnocení: zhasne se, svítící moduly se poskládají kolem loga ---------- */
   // Přímá nabídka bez otázek (odkaz s ?no-quiz): jen animace vyhodnocení a pak rovnou balíček za 1 188 Kč
   const NO_QUIZ = /(^|[?&])no(-|_|%20|\+)?quiz(=|&|$)/i.test(location.search);
+  // Bez kvízu se do GTM neposílá quiz_completed ani quiz_lead (žádný Lead v Metě)
+  if (NO_QUIZ) window.__mfNoQuiz = true;
   let viaNoQuiz = false;
   function runSynthesis(opts = {}) {
     step = 8;
@@ -2561,7 +2563,7 @@
       else {
         window.__mfMarkUrl?.('quiz-finished');
         window.__mfQuizSend?.('result', opts.noQuiz ? 'bez kvízu: nabídka' : intent === 'buy' ? 'přímá nabídka' : 'personalizovaná nabídka');
-        track('result', intent);
+        track(opts.noQuiz ? 'noquiz_offer' : 'result', intent);
         setTimeout(() => { renderResultCard(); setView('resultScreen'); }, REDUCE ? 0 : 250);
       }
     }
