@@ -2,7 +2,7 @@
    ?lang=en přeloží stránku podle slovníku assets/i18n-en.json (klíče = české texty, čísla nahrazená {0}, {1}…;
    {*} = proměnná část, {a|b} = datum den|měsíc). Logika stránek zůstává česká, mění se jen to, co návštěvník vidí. */
 (function () {
-  var DICT_URL = 'assets/i18n-en.json?v=20261130a';
+  var DICT_URL = 'assets/i18n-en.json?v=20261130b';
   var KEY = 'mf-lang';
   var params = new URLSearchParams(location.search);
   var q = (params.get('lang') || '').toLowerCase();
