@@ -1,15 +1,15 @@
 /* Kampaně: zapamatuje si vstupní URL i s parametry (utm_*, fbclid…) pro kvíz */
 try{var _mfL='makeful-landing-url';if(location.search||!sessionStorage.getItem(_mfL))sessionStorage.setItem(_mfL,location.href);}catch(e){}
-const PRICES = {balicek:1188, voucher:1188, combo:2138, penezenka:488, psanicko:888, voucher488:488, voucher888:888, voucher1288:1288, knizka:100, vraceni30:22};
-const LABELS = {balicek:'Kreativní sada Peněženka + Psaníčko', voucher:'3D voucher na workshop (1 188 Kč)', combo:'Kreativní sada Peněženka + Psaníčko + Voucher',
+const PRICES = {balicek:1588, voucher:1388, combo:2338, penezenka:888, psanicko:1188, voucher488:688, voucher888:1088, voucher1288:1488, knizka:100, vraceni30:22};
+const LABELS = {balicek:'Kreativní sada Peněženka + Psaníčko', voucher:'3D voucher na workshop (1 388 Kč)', combo:'Kreativní sada Peněženka + Psaníčko + Voucher',
   penezenka:'Kreativní sada Peněženka', psanicko:'Kreativní sada Psaníčko',
-  voucher488:'3D voucher na workshop (488 Kč)', voucher888:'3D voucher na workshop (888 Kč)', voucher1288:'3D voucher na workshop (1 288 Kč)',
+  voucher488:'3D voucher na workshop (688 Kč)', voucher888:'3D voucher na workshop (1 088 Kč)', voucher1288:'3D voucher na workshop (1 488 Kč)',
   knizka:'Interaktivní vzdělávací knížka', vraceni30:'Prodloužené vrácení o 30 dní'};
 // Které díly má varianta (kvůli materiálům a jménu). Vouchery, knížka a vrácení žádné.
 const VARIANT_PARTS = {balicek:['wallet','clutch'], combo:['wallet','clutch'], penezenka:['wallet'], psanicko:['clutch']};
 const partsOf = v => VARIANT_PARTS[v]||[];
 const isVoucherVariant = v => String(v).indexOf('voucher')===0;
-const VOUCHER_VALUE = {voucher:'1 188 Kč', combo:'1 188 Kč', voucher488:'488 Kč', voucher888:'888 Kč', voucher1288:'1 288 Kč'};
+const VOUCHER_VALUE = {voucher:'1 388 Kč', combo:'1 388 Kč', voucher488:'688 Kč', voucher888:'1 088 Kč', voucher1288:'1 488 Kč'};
 const PAYMENT_LABELS={bank:'Bankovní převod',card:'Platba kartou online'};
 const MAIL_TO = 'hello@make-ful.com';
 const CART_KEY='makeful-christmas-cart-2026';
@@ -63,7 +63,7 @@ let cart=loadCart();
 let activeVariant='';
 let activeItemId='';
 const galleryControllers=new Map();
-function ordersOpen(now=new Date()){return now.getTime()<Date.parse('2026-12-01T00:00:00+01:00');}
+function ordersOpen(now=new Date()){return now.getTime()<Date.parse('2026-12-16T00:00:00+01:00');}
 // Jméno na psaníčko je zdarma bez termínu.
 function personalizationAvailable(){return true;}
 function money(v){return new Intl.NumberFormat('cs-CZ',{minimumFractionDigits:Number.isInteger(v)?0:2,maximumFractionDigits:2}).format(v)+' Kč';}
@@ -130,7 +130,7 @@ function mfItems(list){return list.map(i=>({item_id:i.variant,item_name:LABELS[i
 function mfValue(list){return list.reduce((n,i)=>n+PRICES[i.variant]*i.qty,0);}
 function addToCart(variant,qty=1,options={}){
   if(!Object.hasOwn(PRICES,variant))return;
-  if(!ordersOpen()){showCartStatus('Vánoční objednávky jsme uzavřeli 30. listopadu.');return;}
+  if(!ordersOpen()){showCartStatus('Vánoční objednávky jsme uzavřeli 15. prosince.');return;}
   if(!Number.isInteger(qty)||qty<1||qty>100)return;
   if(cart.reduce((n,i)=>n+i.qty,0)+qty>100){showCartStatus('Do jedné objednávky lze přidat nejvýše 100 kusů. Pro větší množství nám napište na '+MAIL_TO+'.');return;}
   const next={...newItem(variant),qty};
@@ -211,7 +211,7 @@ function updateOrderUI(sync=true){
     if(parts.includes('clutch'))rows.push('Psaníčko: '+escapeHtml(item.clutch)+(item.clutchName&&personalizationAvailable()?'<br>Jméno: '+escapeHtml(item.clutchName):''));
     const details=rows.length?`<small>${rows.join('<br>')}</small>`:'';
     const cover=isVoucherVariant(item.variant)?PRODUCT_MEDIA.voucher[0]:BUNDLE_PHOTO;
-    return `<div class="cart-line"><img src="${cover.src}" alt="${escapeHtml(LABELS[item.variant])}" width="58" height="72"><div class="cart-line-content"><div class="cart-line-heading"><strong>${LABELS[item.variant]}</strong><b>${money(PRICES[item.variant]*item.qty)}</b></div>${item.variant==='combo'?'<small class="cart-best">Nejvýhodnější volba · ušetříte 426 Kč</small>':''}${details}<div class="cart-line-controls"><label>Počet <input type="number" data-cart-qty="${item.id}" value="${item.qty}" min="1" max="100" step="1" aria-label="Počet kusů: ${LABELS[item.variant]}"></label>${partsOf(item.variant).length?`<button class="cart-edit" type="button" data-edit-cart="${item.id}" aria-label="Upravit ${LABELS[item.variant]}">Upravit</button>`:''}<button class="cart-remove" type="button" data-remove-cart="${item.id}" aria-label="Odebrat ${LABELS[item.variant]}">Odebrat</button></div></div></div>`;
+    return `<div class="cart-line"><img src="${cover.src}" alt="${escapeHtml(LABELS[item.variant])}" width="58" height="72"><div class="cart-line-content"><div class="cart-line-heading"><strong>${LABELS[item.variant]}</strong><b>${money(PRICES[item.variant]*item.qty)}</b></div>${item.variant==='combo'?'<small class="cart-best">Nejvýhodnější volba · ušetříte 638 Kč</small>':''}${details}<div class="cart-line-controls"><label>Počet <input type="number" data-cart-qty="${item.id}" value="${item.qty}" min="1" max="100" step="1" aria-label="Počet kusů: ${LABELS[item.variant]}"></label>${partsOf(item.variant).length?`<button class="cart-edit" type="button" data-edit-cart="${item.id}" aria-label="Upravit ${LABELS[item.variant]}">Upravit</button>`:''}<button class="cart-remove" type="button" data-remove-cart="${item.id}" aria-label="Odebrat ${LABELS[item.variant]}">Odebrat</button></div></div></div>`;
   }).join(''):'<p class="summary-note">Váš košík čeká na první tvořivou radost.</p>';
   renderTotals();renderCartUpsells();
   document.getElementById('summary-note').textContent='Doprava je zdarma v ceně. Balíčky rozesíláme v týdnu od 7. 12. a od 15. 12.';
@@ -221,7 +221,7 @@ function updateOrderUI(sync=true){
   const qtyInput=document.getElementById('order-qty');
   qtyInput.setCustomValidity(count>100?'Do jedné objednávky lze vložit nejvýše 100 kusů celkem.':'');
   const closed=!ordersOpen();const notice=document.getElementById('order-deadline-notice');notice.hidden=!closed;
-  if(closed)notice.textContent='Vánoční objednávky jsme uzavřeli 30. listopadu 2026. Pokud něco potřebujete, napište nám na hello@make-ful.com.';
+  if(closed)notice.textContent='Vánoční objednávky jsme uzavřeli 15. prosince 2026. Pokud něco potřebujete, napište nám na hello@make-ful.com.';
   document.querySelector('[type="submit"]').disabled=closed||orderSubmissionStarted;
 }
 // Doplňky v košíku podle toho, co v něm je (stejné nabídky jako v kvízu)
@@ -259,7 +259,7 @@ function buildOrderLines(f){
   const lines=['Vánoční objednávka Makeful',''];
   for(const i of cart){
     lines.push(`Dáreček: ${LABELS[i.variant]}`,`Počet kusů: ${i.qty}`,`Cena za kus: ${money(PRICES[i.variant])}`,`Cena položky: ${money(PRICES[i.variant]*i.qty)}`);
-    if(i.variant==='combo')lines.push('Sleva kombinace: 426 Kč (běžná cena 2 564 Kč)');
+    if(i.variant==='combo')lines.push('Sleva kombinace: 638 Kč (běžná cena 2 976 Kč)');
     const parts=partsOf(i.variant);
     if(parts.includes('wallet'))lines.push(`Materiál peněženky: ${i.wallet}`);
     if(parts.includes('clutch'))lines.push(`Materiál psaníčka: ${i.clutch}`,`Jméno na psaníčko: ${personalizationAvailable()&&i.clutchName?i.clutchName:'bez personalizace'}`);
@@ -301,10 +301,10 @@ function restoreOrderDraft(){
 }
 function clearOrderDraft(){try{localStorage.removeItem(DRAFT_KEY);localStorage.removeItem(DRAFT_KEY+'-id')}catch{}lastDraftSent=''}
 // Server (Make) si sám přepočítá ceny i promokód. Posíláme jen výběr zákazníka, žádné ceny.
-// Kombinace (voucher + kreativní sada) jde do Make jako 2 položky + automatický kód KOMBINACE426K (−426 Kč),
+// Kombinace (voucher + kreativní sada) jde do Make jako 2 položky + automatický kód KOMBINACE638K (−638 Kč),
 // aby byl v listu Položky voucher a balíček každý na svém řádku. Jen když zákazník nezadal vlastní promokód a kombinace je 1 kus
 // (Make umí jen jeden promokód); jinak se pošle jako dřív, cena se nemění.
-const COMBO_CODE='KOMBINACE426K';
+const COMBO_CODE='KOMBINACE638K';
 function buildServerPayload(){
   const f=readOrderForm();
   let items=cart.map(i=>({variant:i.variant,qty:i.qty,wallet:i.wallet,clutch:i.clutch,clutchName:partsOf(i.variant).includes('clutch')&&personalizationAvailable()?i.clutchName:''}));
@@ -340,13 +340,13 @@ function showOrderResult(html,tone='info'){
 function finishSuccessfulOrder(){cart=[];saveCart();try{sessionStorage.removeItem('makeful-bc-sent');localStorage.removeItem(CART_PROMO_KEY);localStorage.removeItem('makeful-quiz-offer-2026')}catch{}clearOrderDraft();updateOrderUI(false);}
 const ORDER_ERRORS={
   retry:()=>'Objednávku se teď nepodařilo uložit. Zkuste ji prosím za chvíli odeslat znovu.',
-  closed:()=>'Vánoční objednávky jsme uzavřeli 30. listopadu 2026. Pokud něco potřebujete, napište nám na '+MAIL_TO+'.',
+  closed:()=>'Vánoční objednávky jsme uzavřeli 15. prosince 2026. Pokud něco potřebujete, napište nám na '+MAIL_TO+'.',
   invalid:()=>'Objednávku se nepodařilo ověřit. Zkontrolujte prosím kontaktní údaje (e-mail, telefon, PSČ) a obsah košíku a zkuste to znovu.',
   payment_unavailable:()=>'Platební bránu se teď nepodařilo připravit. Zkuste to prosím za chvíli znovu, nebo zvolte platbu převodem.'
 };
 async function submitOrder(e){
   e.preventDefault();if([...document.querySelectorAll('[data-cart-qty]')].some(input=>!input.reportValidity()))return;updateOrderUI();clearTimeout(draftSaveTimer);
-  if(!ordersOpen()){alert('Objednávky jsme přijímali do 30. listopadu 2026. Napište nám prosím e-mailem.');return;}
+  if(!ordersOpen()){alert('Objednávky jsme přijímali do 15. prosince 2026. Napište nám prosím e-mailem.');return;}
   const form=document.getElementById('order-form');if(!form.reportValidity())return;
   if(!cart.length){alert('Vyberte prosím dáreček do košíku.');return;}
   const status=document.getElementById('success-message');status.style.display='block';
@@ -440,7 +440,7 @@ function initStandaloneQuiz(){
   let current=0,recommendation='combo';
   const updateProgress=()=>{progress.textContent=(current+1)+' / '+steps.length;bar.style.width=((current+1)/steps.length*100)+'%'};
   const score=()=>{const a=Object.fromEntries([...quiz.querySelectorAll('input[type=radio]:checked')].map(i=>[i.name,i.value])),s={balicek:0,voucher:0,combo:0};if(a.sq1==='age-young')s.balicek+=1;if(a.sq1==='age-teen')s.combo+=1;if(a.sq1==='age-adult')s.voucher+=1;if(a.sq1==='age-family')s.combo+=1;if(a.sq2==='fashion'||a.sq2==='craft')s.balicek+=4;if(a.sq2==='experience')s.voucher+=4;if(a.sq2==='technology')s.combo+=3;if(a.sq3==='make')s.balicek+=4;if(a.sq3==='experience')s.voucher+=4;if(a.sq3==='both')s.combo+=5;if(a.sq4==='home')s.balicek+=4;if(a.sq4==='workshop')s.voucher+=4;if(a.sq4==='both')s.combo+=5;if(a.sq5==='you')s.balicek+=3;if(a.sq5==='her')s.voucher+=3;if(a.sq5==='both')s.combo+=5;return ['combo','balicek','voucher'].sort((x,y)=>s[y]-s[x])[0]};
-  const showResult=()=>{recommendation=score();const data={balicek:['Kreativní vzdělávací balíček','Dárek pro ni, která chce tvořit sama. Předchystané moduly se skládají do sebe bez nepořádku a výsledkem je peněženka a psaníčko, které může používat.','1 188 Kč','kreativni-balicek.html'],voucher:['Kreativní 3D tištěný voucher','Bezpečný výběr, když nechcete hádat její vkus. Voucher při doteku mění barvu a ona si vybere workshop online nebo ve studiu.','1 188 Kč','voucher.html'],combo:['Voucher + kreativní sada','Kompletní cesta od vlastního tvoření k workshopu. Získáte balíček i voucher a ušetříte 426 Kč.','2 138 Kč','kreativni-balicek.html#kombinace']}[recommendation];quiz.querySelector('[data-standalone-result-title]').textContent=data[0];quiz.querySelector('[data-standalone-result-copy]').textContent=data[1];quiz.querySelector('[data-standalone-result-price]').textContent=data[2];quiz.querySelector('[data-standalone-detail]').href=data[3];quiz.querySelector('[data-standalone-buy]').dataset.quizVariant=recommendation;const upsell=quiz.querySelector('[data-standalone-upsell]');upsell.hidden=recommendation==='combo';upsell.textContent=recommendation==='voucher'?'Přidat i tvoření doma a ušetřit 426 Kč →':'Přidat voucher a získat nejvýhodnější kombinaci →';quiz.querySelector('.standalone-progress').hidden=true;quiz.querySelector('.standalone-step').parentElement.querySelectorAll('[data-standalone-step]').forEach(s=>s.hidden=true);quiz.querySelector('.standalone-actions').hidden=true;feedback.hidden=true;result.hidden=false};
+  const showResult=()=>{recommendation=score();const data={balicek:['Kreativní vzdělávací balíček','Dárek pro ni, která chce tvořit sama. Předchystané moduly se skládají do sebe bez nepořádku a výsledkem je peněženka a psaníčko, které může používat.','1 588 Kč','kreativni-balicek.html'],voucher:['Kreativní 3D tištěný voucher','Bezpečný výběr, když nechcete hádat její vkus. Voucher při doteku mění barvu a ona si vybere workshop online nebo ve studiu.','1 388 Kč','voucher.html'],combo:['Voucher + kreativní sada','Kompletní cesta od vlastního tvoření k workshopu. Získáte balíček i voucher a ušetříte 638 Kč.','2 338 Kč','kreativni-balicek.html#kombinace']}[recommendation];quiz.querySelector('[data-standalone-result-title]').textContent=data[0];quiz.querySelector('[data-standalone-result-copy]').textContent=data[1];quiz.querySelector('[data-standalone-result-price]').textContent=data[2];quiz.querySelector('[data-standalone-detail]').href=data[3];quiz.querySelector('[data-standalone-buy]').dataset.quizVariant=recommendation;const upsell=quiz.querySelector('[data-standalone-upsell]');upsell.hidden=recommendation==='combo';upsell.textContent=recommendation==='voucher'?'Přidat i tvoření doma a ušetřit 638 Kč →':'Přidat voucher a získat nejvýhodnější kombinaci →';quiz.querySelector('.standalone-progress').hidden=true;quiz.querySelector('.standalone-step').parentElement.querySelectorAll('[data-standalone-step]').forEach(s=>s.hidden=true);quiz.querySelector('.standalone-actions').hidden=true;feedback.hidden=true;result.hidden=false};
   const reactions={
     'age-young':{title:'Hravé objevování od 8 let.',copy:'Balíček je připravený tak, aby se dalo začít hned. Předchystané moduly se skládají do sebe a výsledkem je peněženka a psaníčko.',image:'assets/photos/produkt-balicek-novy.webp'},
     'age-teen':{title:'Dárek pro vlastní styl.',copy:'V dospívání potěší možnost zkoušet nové materiály a propojit módu s 3D tiskem. Balíček i voucher nechají prostor pro vlastní nápady.',image:'assets/photos/produkt-penezenka-v-ruce.webp'},
@@ -451,7 +451,7 @@ function initStandaloneQuiz(){
     technology:{title:'Móda potkává nové technologie.',copy:'Kreativní sada i voucher otevírají cestu k 3D tisku, materiálům a workshopům, které propojují design s učením.',image:'assets/photos/voucher-ruzovy.webp'},
     home:{title:'Tvoření doma bez stresu.',copy:'Balíček je připravený tak, aby se dalo začít hned. Moduly se skládají do sebe, bez nepořádku a bez dalších pomůcek.',image:'assets/photos/produkt-balicek-novy.webp'},
     workshop:{title:'Zážitek, který si vybere sama.',copy:'Voucher je fyzický 3D tištěný dárek, který při doteku mění barvu. Téma workshopu si obdarovaná zvolí online nebo ve studiu.',image:'assets/photos/voucher-zmena-barvy-dotek.webp'},
-    both:{title:'Dvě tvořivé radosti v jednom.',copy:'Kombinace spojí domácí sestavení peněženky a psaníčka s voucherem. Navíc ušetříte 426 Kč.',image:'assets/photos/produkt-kombinace-nova.webp'},
+    both:{title:'Dvě tvořivé radosti v jednom.',copy:'Kombinace spojí domácí sestavení peněženky a psaníčka s voucherem. Navíc ušetříte 638 Kč.',image:'assets/photos/produkt-kombinace-nova.webp'},
     make:{title:'Dárek, který po sestavení používá.',copy:'Nevznikne jen další sada v krabici. Zůstane jí peněženka a psaníčko, které si vytvořila vlastníma rukama.',image:'assets/photos/produkt-penezenka-v-ruce.webp'},
     experience:{title:'Čas na objevování módy.',copy:'Workshop propojuje módu, design a nové technologie. Vše je vedené tak, aby se mohly zapojit i začátečnice.',image:'assets/photos/o-nas-objevovani-technologii.webp'},
     you:{title:'Když znáte její styl, trefíte se snadno.',copy:'Konkrétní balíček jí dá vlastní doplněk a možnost zvolit si materiál peněženky i psaníčka.',image:'assets/photos/produkt-penezenka-cerna.webp'},
@@ -478,7 +478,7 @@ function initQuiz(){
     if(a.q2==='yes'){score.balicek+=2;score.combo+=2} if(a.q2==='maybe'){score.balicek+=1;score.voucher+=1;score.combo+=1} if(a.q2==='no')score.voucher+=3;
     if(a.q3==='creative')score.balicek+=3; if(a.q3==='experience')score.voucher+=3; if(a.q3==='both')score.combo+=4;
     recommendation=['combo','balicek','voucher'].sort((x,y)=>score[y]-score[x])[0];
-    const copy={balicek:['Kreativní vzdělávací balíček','Sestaví si vlastní peněženku a psaníčko a při tom objeví propojení módy s 3D tiskem.','1 188 Kč','kreativni-balicek.html'],voucher:['Kreativní 3D tištěný voucher','Neotřelý dárek, který při doteku mění barvu. Workshop si vybere sama, online nebo ve studiu.','1 188 Kč','voucher.html'],combo:['Voucher + kreativní sada','Nejvíc radosti v jednom dárku. Tvoření doma, workshop podle jejího výběru a sleva 426 Kč.','2 138 Kč','kreativni-balicek.html#kombinace']}[recommendation];
+    const copy={balicek:['Kreativní vzdělávací balíček','Sestaví si vlastní peněženku a psaníčko a při tom objeví propojení módy s 3D tiskem.','1 588 Kč','kreativni-balicek.html'],voucher:['Kreativní 3D tištěný voucher','Neotřelý dárek, který při doteku mění barvu. Workshop si vybere sama, online nebo ve studiu.','1 388 Kč','voucher.html'],combo:['Voucher + kreativní sada','Nejvíc radosti v jednom dárku. Tvoření doma, workshop podle jejího výběru a sleva 638 Kč.','2 338 Kč','kreativni-balicek.html#kombinace']}[recommendation];
     dialog.querySelector('[data-quiz-result-title]').textContent=copy[0];dialog.querySelector('[data-quiz-result-copy]').textContent=copy[1];dialog.querySelector('[data-quiz-result-price]').textContent=copy[2];dialog.querySelector('[data-quiz-detail]').href=copy[3];dialog.querySelector('[data-quiz-buy]').dataset.quizVariant=recommendation;const upsell=dialog.querySelector('[data-quiz-upsell]');upsell.hidden=recommendation==='combo';upsell.textContent=recommendation==='voucher'?'Přidat i tvoření doma a ušetřit se zvýhodněnou kombinací →':'Přidat voucher a získat zvýhodněnou kombinaci →';
     dialog.querySelector('.quiz-steps').hidden=true;dialog.querySelector('.quiz-actions').hidden=true;result.hidden=false;progress.textContent='Doporučení pro vás';
   };
