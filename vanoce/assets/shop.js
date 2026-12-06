@@ -299,6 +299,33 @@ function restoreOrderDraft(){
   for(const id of DRAFT_FIELDS){const el=document.getElementById(id);if(el&&!el.value&&typeof fields[id]==='string')el.value=fields[id].slice(0,500)}
   if(fields.payment==='card'||fields.payment==='bank'){const r=document.querySelector(`#order-form input[name="payment"][value="${fields.payment}"]`);if(r)r.checked=true}
 }
+// Odkaz z připomínkového e-mailu: objednavka.html?obnovit=<kód rozpracované objednávky> doplní uložené údaje a košík.
+const MAKE_RESTORE_URL='https://hook.eu1.make.com/dvnl64gb28zdp7u7dw4c16ystdka1kyi';
+const RESTORE_LABELS={'balíček':'balicek','peněženka + psaníčko':'balicek','peněženka':'penezenka','psaníčko':'psanicko','voucher':'voucher','voucher 1388':'voucher','voucher 688':'voucher488','voucher 1088':'voucher888','voucher 1488':'voucher1288','kombinace':'combo'};
+function restoreFromLink(params){
+  const key=(params.get('obnovit')||'').trim().toLowerCase();
+  if(!key)return;
+  try{params.delete('obnovit');const q=params.toString();history.replaceState(null,'',location.pathname+(q?'?'+q:'')+location.hash)}catch{}
+  if(!/^[a-f0-9]{64}$/.test(key))return;
+  const dec=v=>{try{return new TextDecoder().decode(Uint8Array.from(atob(v||''),c=>c.charCodeAt(0))).trim()}catch{return ''}};
+  fetch(MAKE_RESTORE_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:key}),cache:'no-store'})
+    .then(r=>r.json()).then(d=>{
+      if(!d||d.ok!==true)return;
+      if(!cart.length){
+        for(const part of dec(d.cart).split('·')){
+          const m=part.trim().match(/^(.+?)\s*×\s*(\d+)$/);if(!m)continue;
+          const v=RESTORE_LABELS[m[1].trim().toLowerCase()];const qty=Math.min(Math.max(parseInt(m[2],10)||1,1),20);
+          if(v&&Object.hasOwn(PRICES,v))cart.push(Object.assign(newItem(v),{qty}));
+        }
+        if(cart.length){saveCart();activeVariant=cart[0].variant;selectActiveVariant(activeVariant);}
+      }
+      const map={'customer-email':'email','customer-name':'name','customer-phone':'phone','customer-street':'street','customer-city':'city','customer-zip':'zip'};
+      for(const [id,k] of Object.entries(map)){const el=document.getElementById(id),v=dec(d[k]);if(el&&v)el.value=v.slice(0,500)}
+      const pay={kartou:'card','převodem':'bank'}[dec(d.payment)];
+      if(pay){const r=document.querySelector(`#order-form input[name="payment"][value="${pay}"]`);if(r)r.checked=true}
+      enforcePromoRules();updateOrderUI();scheduleDraftSave();
+    }).catch(()=>{});
+}
 function clearOrderDraft(){try{localStorage.removeItem(DRAFT_KEY);localStorage.removeItem(DRAFT_KEY+'-id')}catch{}lastDraftSent=''}
 // Server (Make) si sám přepočítá ceny i promokód. Posíláme jen výběr zákazníka, žádné ceny.
 // Kombinace (voucher + kreativní sada) jde do Make jako 2 položky + automatický kód KOMBINACE638K (−638 Kč),
@@ -533,6 +560,7 @@ document.addEventListener('DOMContentLoaded',()=>{
   form.addEventListener('change',e=>{if(e.target.name==='variant'){activeVariant=e.target.value;selectActiveVariant(activeVariant);}updateOrderUI();scheduleDraftSave();});
   form.addEventListener('input',e=>{if(e.target.name!=='variant')updateOrderUI();scheduleDraftSave();});
   restoreOrderDraft();
+  restoreFromLink(params);
   {let pc='';try{pc=localStorage.getItem(CART_PROMO_KEY)||''}catch{}const pi=document.getElementById('promo-code');if(pc&&pi&&!pi.value.trim()&&cart.length)pi.value=pc;enforcePromoRules();}
   // Mobil: nejdřív kontaktní a doručovací údaje, pak shrnutí a nakonec souhlasy s tlačítkem objednat.
   {const summary=document.querySelector('.summary-card'),shell=summary?.parentElement,finalStep=document.getElementById('order-consent')?.closest('.form-section');
