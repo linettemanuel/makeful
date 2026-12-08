@@ -2683,6 +2683,8 @@
         <h1 class="r-h1">${esc(viaNoQuiz ? 'Dárek, který pod stromečkem nikdo jiný mít nebude.' : copy.h1)}</h1>
         <p class="r-lead">${esc(viaNoQuiz ? 'Sama si z něj poskládá originální peněženku i psaníčko, které mění barvu na dotek.' : lead)}</p>
 
+        <section class="r-sec"><h2>Jak to vypadá a jak to funguje</h2><div class="r-box"><video class="r-vid r-vid-tall" muted loop playsinline preload="metadata" poster="${P}priprava-sady-poster.webp" src="assets/videos/priprava-sady.mp4"></video></div></section>
+
         <section class="r-concept" aria-label="Jak to funguje">
           <h2 class="r-concept-head">${T('Kreativní sada, ze které si sama poskládá originální doplněk', 'Kreativní sada, ze které si spolu poskládáte originální doplňky')}</h2>
           <p class="r-concept-intro"><strong>Makeful</strong> je česká kreativní sada, která spojuje vlastní tvoření a moderní 3D tisk. Nepotřebujete lepidlo, nůžky ani vlastní 3D tiskárnu:</p>
@@ -2695,7 +2697,6 @@
 
         ${primaryProofs.map(b => `<section class="r-sec r-reveal"><h2>${esc(b.title)}</h2><div class="r-box">${b.body}</div></section>`).join('')}
 
-        <section class="r-sec r-reveal"><h2>Takhle připravujeme vaše sady</h2><div class="r-box"><video class="r-vid r-vid-tall" muted loop playsinline preload="metadata" poster="${P}priprava-sady-poster.webp" src="assets/videos/priprava-sady.mp4"></video></div></section>
 
         <section class="r-sec r-reveal" id="rOffer">
           <h2>${T('Originální sada pro vaši výjimečnou dceru', 'Originální sada pro vaše společné tvoření')}</h2>
