@@ -2638,9 +2638,9 @@
     const handImg = isWallet ? (ps === 'termo' ? 'penezenka-oranzova-v-ruce.webp' : `penezenka-${ps}-v-ruce.webp`) : `psanicko-${ps}-v-ruce.webp`;
     const doneImg = isWallet ? `penezenka-${ps}-hero.webp` : `psanicko-${ps}-predek.webp`;
     // Videa jen bez zvuku, spouští se sama, když jsou vidět
-    const vid = (f, p) => `<video class="r-vid" muted loop playsinline preload="metadata" poster="${P}${p}" src="assets/videos/${f}"></video>`;
-    const demoVideo = base === 'psanicko' ? vid('produkt-psanicko-detail.mp4', 'produkt-psanicko-detail-poster.webp') : vid('produkt-penezenka-ukazka.mp4', 'produkt-penezenka-video-poster.webp');
-    const magicMedia = ps === 'svitici' ? `<img src="${P}${isWallet ? 'penezenka' : 'psanicko'}-svitici-efekt.webp" alt="Materiál svítí ve tmě" loading="lazy">` : vid('produkt-zmena-barvy-voda.mp4', 'produkt-zmena-barvy-voda-poster.webp');
+    // Ve výsledku je jen jedno video (Jak to vypadá a jak to funguje); ostatní ukázky jsou fotky
+    const demoVideo = `<img src="${P}${isWallet ? `penezenka-${ps}-mesh.webp` : `psanicko-${ps}-sada.webp`}" alt="Ohebné 3D dílky ze sady" loading="lazy">`;
+    const magicMedia = `<img src="${P}${isWallet ? 'penezenka' : 'psanicko'}-${ps === 'svitici' ? 'svitici' : 'termo'}-efekt.webp" alt="${ps === 'svitici' ? 'Materiál svítí ve tmě' : 'Materiál mění barvu na dotek'}" loading="lazy">`;
     const T = (one, both) => together ? both : one;
     const funText = T('Dílky se do sebe jen jednoduše spojí. Žádné lepidlo, nůžky ani 3D tiskárna. Zvládnou to holky už od 8 let.', 'Dílky se do sebe jen jednoduše spojí. Žádné lepidlo, nůžky ani 3D tiskárna. Tvoříte a povídáte si zároveň.');
     const trustText = T('Ano, není to dekorace na poličku. Výsledkem je pružná a odolná peněženka nebo psaníčko, které reálně nosí do školy i mezi kamarádky.', 'Ano, není to dekorace na poličku. Výsledkem jsou pružné a odolné doplňky, které opravdu nosíte a které vám to odpoledne připomenou.');
