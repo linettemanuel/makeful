@@ -497,3 +497,4 @@ h3{font-family:var(--serif);font-size:30px;line-height:.98;letter-spacing:-.045e
 /* Mobil: shrnutí uvnitř formuláře, před souhlasy a tlačítkem */
 .summary-card.summary-inline{position:static;order:0;margin:8px 0 22px;padding:20px 18px;border-radius:20px;box-shadow:none;border:1px solid var(--line);background:#fffafd}
 .summary-card.summary-inline>h3{font-size:24px}
+@media(min-width:900px){body:not(.mobile-sales) .about-video-grid-4{grid-template-columns:repeat(4,minmax(0,1fr))}}
