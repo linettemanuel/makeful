@@ -281,6 +281,10 @@
     .r-sec h2 { margin: 0; font-family: var(--display); font-size: 21px; line-height: 1.25; letter-spacing: -.02em; font-weight: 800; }
     .r-box { padding: 10px 10px 14px; border-radius: 20px; background: rgba(255, 255, 255, .86); box-shadow: inset 0 0 0 1px #fff, var(--lift); display: grid; gap: 14px; }
     .r-box img, .r-box video { width: 100%; border-radius: 14px; display: block; aspect-ratio: 4/3; object-fit: cover; background: var(--soft); }
+    .r-pick { display: flex; align-items: center; gap: 12px; margin: 14px 0 4px; padding: 8px; border-radius: 14px; background: var(--soft); }
+    .r-pick img { width: 64px; height: 64px; border-radius: 10px; object-fit: cover; flex: none; }
+    .r-pick span { font-size: 13px; color: #5b6078; line-height: 1.3; }
+    .r-pick strong { display: block; font-size: 15px; color: inherit; color: #1d2140; }
     .r-box video.r-vid-tall { aspect-ratio: 9/16; width: auto; max-width: 100%; height: min(60vh, 460px); margin: 0 auto; }
     .r-box p { margin: 0 4px 4px; font-size: 14.5px; line-height: 1.58; color: var(--text); }
     .r-reveal { opacity: 1; }
@@ -641,8 +645,6 @@
         <div><b>🇨🇿</b>Česká značka z Prahy</div>
         <div><b>💳</b>Platba kartou Edenred nebo Up</div>
         <div><b>🛡️</b>Delší vrácení za 22 Kč</div>
-        <div><b>📦</b>Doprava zdarma</div>
-        <div><b>🎁</b>Připravené jako dárek</div>
         <div><b>💬</b>Jsme na telefonu i e-mailu</div>
       </div>
 
@@ -706,7 +708,7 @@
         <details class="note"><summary>+ Přidat poznámku</summary><textarea id="oNote" rows="3"></textarea></details>
         <input id="oWebsite" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" class="hp">
       </fieldset>
-      <label class="fld clutch-name" id="clutchNameFld" hidden><span id="clutchNameLbl">Jméno na psaníčko</span><input id="oClutchName" type="text" maxlength="60" autocomplete="off" placeholder="Např. Ema"></label>
+      <label class="fld clutch-name" id="clutchNameFld" hidden><span id="clutchNameLbl">Jméno na psaníčko (nepovinné)</span><input id="oClutchName" type="text" maxlength="60" autocomplete="off" placeholder="Např. Ema"></label>
       <div class="extras">
         <label class="ret-line"><input type="checkbox" id="sumRet"> <span>Prodloužené vrácení o 30 dní <b>+22 Kč</b></span></label>
         <label class="ret-line upsell-line" id="upsellLine"><input type="checkbox" id="upsellChk"> <span id="upsellText"></span></label>
@@ -719,6 +721,10 @@
           <span class="sum-price"><s id="sumOld"></s> <b id="sumNow"></b></span>
         </div>
       </div>
+      <details class="sum-contents" open id="sumContentsBox" hidden>
+        <summary id="sumContentsTitle">Co je v balíčku</summary>
+        <ul class="bullets" id="sumContents"></ul>
+      </details>
       <fieldset class="fs">
         <legend>Platba</legend>
         <div class="pay-row">
@@ -729,16 +735,12 @@
       <div class="consents">
         <label class="chk"><input type="checkbox" id="oConsent" required><span>Seznámil/a jsem se s <a href="obchodni-podminky.html" target="_blank" rel="noopener">obchodními podmínkami</a> a <a href="ochrana-osobnich-udaju.html" target="_blank" rel="noopener">zásadami ochrany osobních údajů</a>. Beru na vědomí, že <strong>dárky se rozesílají ve dvou vlnách, v týdnu od 7. 12. 2026 a od 15. 12. 2026</strong>.</span></label>
       </div>
-      <details class="sum-contents" id="sumContentsBox" hidden>
-        <summary id="sumContentsTitle">Co je v balíčku</summary>
-        <ul class="bullets" id="sumContents"></ul>
-      </details>
       <p class="form-err" id="orderErr" hidden></p>
     </form>
     <div class="bottom-bar" id="orderBar"><div class="bottom-inner">
       <div class="price-row">
         <div class="price-now"><span class="tot-label">Celkem</span><strong id="orderTotal"></strong></div>
-        <span>Doprava zdarma</span>
+        <span>Objednejte do 15. 12. · doma před Vánoci</span>
       </div>
       <button class="cta" id="orderSubmit" type="button">Objednat a zaplatit</button>
     </div></div>
@@ -1855,7 +1857,7 @@
     $('sumRet').checked=!!state.returnExt;
     // Pole pro jméno na psaníčko vždy, když je psaníčko v objednávce (i po přidání v nabídce navíc)
     var cn=hasClutch(v),many=isJoint()||!!TWO_PCS[v];$('clutchNameFld').hidden=!cn;
-    if(cn){$('clutchNameLbl').textContent=many?'Jména na psaníčka':'Jméno na psaníčko';$('oClutchName').placeholder=many?'Např. Ema a Klára':'Např. Ema';
+    if(cn){$('clutchNameLbl').textContent=many?'Jména na psaníčka (nepovinné)':'Jméno na psaníčko (nepovinné)';$('oClutchName').placeholder=many?'Např. Ema a Klára':'Např. Ema';
       if(document.activeElement!==$('oClutchName'))$('oClutchName').value=state.name||'';}
     $('orderTotal').textContent=fmt(total());
     if(document.getElementById('orderScreen').classList.contains('active'))saveQuizCart();
@@ -2682,6 +2684,7 @@
 
         <h1 class="r-h1">${esc(viaNoQuiz ? 'Dárek, který pod stromečkem nikdo jiný mít nebude.' : copy.h1)}</h1>
         <p class="r-lead">${esc(viaNoQuiz ? 'Sama si z něj poskládá originální peněženku i psaníčko, které mění barvu na dotek.' : lead)}</p>
+        <div class="r-pick"><img src="${P}${doneImg}" alt="${esc(tierName)}"><span>Vybrali jsme<strong>${esc(tierName)}</strong></span></div>
 
         <section class="r-sec"><h2>Jak to vypadá a jak to funguje</h2><div class="r-box"><video class="r-vid r-vid-tall" muted loop playsinline preload="metadata" poster="${P}priprava-sady-poster.webp" src="assets/videos/priprava-sady.mp4"></video></div></section>
 
