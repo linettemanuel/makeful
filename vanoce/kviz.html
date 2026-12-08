@@ -281,10 +281,11 @@
     .r-sec h2 { margin: 0; font-family: var(--display); font-size: 21px; line-height: 1.25; letter-spacing: -.02em; font-weight: 800; }
     .r-box { padding: 10px 10px 14px; border-radius: 20px; background: rgba(255, 255, 255, .86); box-shadow: inset 0 0 0 1px #fff, var(--lift); display: grid; gap: 14px; }
     .r-box img, .r-box video { width: 100%; border-radius: 14px; display: block; aspect-ratio: 4/3; object-fit: cover; background: var(--soft); }
-    .r-pick { display: flex; align-items: center; gap: 12px; margin: 14px 0 4px; padding: 8px; border-radius: 14px; background: var(--soft); }
-    .r-pick img { width: 64px; height: 64px; border-radius: 10px; object-fit: cover; flex: none; }
-    .r-pick span { font-size: 13px; color: #5b6078; line-height: 1.3; }
-    .r-pick strong { display: block; font-size: 15px; color: inherit; color: #1d2140; }
+    .r-pick { margin: 14px 0 4px; }
+    .r-pick-img { position: relative; }
+    .r-pick img { width: 100%; aspect-ratio: 4/3; object-fit: cover; border-radius: 16px; display: block; background: var(--soft); }
+    .r-pick figcaption { margin-top: 10px; font-size: 13px; color: #5b6078; line-height: 1.3; }
+    .r-pick strong { display: block; margin-top: 2px; font-size: 17px; color: #1d2140; }
     .r-box video.r-vid-tall { aspect-ratio: 9/16; width: auto; max-width: 100%; height: min(60vh, 460px); margin: 0 auto; }
     .r-box p { margin: 0 4px 4px; font-size: 14.5px; line-height: 1.58; color: var(--text); }
     .r-reveal { opacity: 1; }
@@ -441,6 +442,9 @@
     .form-err { margin: 0; padding: 13px 15px; border-radius: 16px; background: #ffe3ef; color: #a3123f; font-size: 14.5px; font-weight: 700; }
     .bottom-bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 8; background: rgba(255, 255, 255, .86); -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); box-shadow: 0 -14px 34px rgba(110, 45, 150, .1); }
     .bottom-inner { max-width: 460px; margin: 0 auto; padding: 10px 18px calc(10px + env(safe-area-inset-bottom)); }
+    #orderTotal { white-space: nowrap; }
+    #barRecap { font-size: 12px; text-align: right; margin-left: 10px; color: #5b6078; }
+    .bar-deadline { margin: 0 0 8px; padding: 6px 10px; border-radius: 10px; background: #fff1f6; color: #c2185b; font-size: 13px; font-weight: 700; text-align: center; }
     .price-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; font-size: 14px; }
     .price-now { display: flex; align-items: baseline; gap: 8px; }
     .price-now strong { font-family: var(--display); font-size: 21px; font-weight: 800; letter-spacing: -.02em; }
@@ -721,7 +725,7 @@
           <span class="sum-price"><s id="sumOld"></s> <b id="sumNow"></b></span>
         </div>
       </div>
-      <details class="sum-contents" open id="sumContentsBox">
+      <details class="sum-contents" id="sumContentsBox">
         <summary id="sumContentsTitle">Co je v balíčku</summary>
         <ul class="bullets" id="sumContents"></ul>
       </details>
@@ -740,8 +744,9 @@
     <div class="bottom-bar" id="orderBar"><div class="bottom-inner">
       <div class="price-row">
         <div class="price-now"><span class="tot-label">Celkem</span><strong id="orderTotal"></strong></div>
-        <span>Objednávky do 15. 12.</span>
+        <span id="barRecap">Sada + dárkové balení + doprava zdarma</span>
       </div>
+      <p class="bar-deadline">🎄 Objednejte do 15. 12. pro doručení pod stromeček</p>
       <button class="cta" id="orderSubmit" type="button">Objednat a zaplatit</button>
     </div></div>
   </section>
@@ -1853,7 +1858,7 @@
     $('sumOld').textContent=PRICES[v].old>PRICES[v].now?fmt(PRICES[v].old):'';$('sumNow').textContent=fmt(PRICES[v].now);
     // Rozpad: co přesně v objednávce dostane
     var ul=$('sumContents');ul.innerHTML='';contentsOf(v).forEach(function(t){var li=document.createElement('li');li.textContent=t;ul.appendChild(li)});
-    $('sumContentsTitle').textContent=isVoucher(v)?'Co dostane':(/2$/.test(v)?'Co je v balíčcích':'Co je v balíčku');
+    $('barRecap').textContent=(isVoucher(v)?'Voucher':(/2$/.test(v)?'2 sady':'Sada'))+' + dárkové balení + doprava zdarma';$('sumContentsTitle').textContent=isVoucher(v)?'Co dostane':(/2$/.test(v)?'Co je v balíčcích':'Co je v balíčku');
     $('sumRet').checked=!!state.returnExt;
     // Pole pro jméno na psaníčko vždy, když je psaníčko v objednávce (i po přidání v nabídce navíc)
     var cn=hasClutch(v),many=isJoint()||!!TWO_PCS[v];$('clutchNameFld').hidden=!cn;
@@ -2678,13 +2683,19 @@
     const extraTiers = ['penezenka', 'voucher', 'psanickoMD', 'psanicko', 'balicek2'].filter(k => !coreTiers.includes(k));
     const tiersToShow = showAllTiers ? [...coreTiers, ...extraTiers] : coreTiers;
     const tierName = TIER_NAMES[v] || PRODUCT_DATA[v].title;
+    // Co přesně vyšlo, srozumitelně jednou větou
+    const pickParts = PARTS[v] || [];
+    const pickWhat = isVoucher(v) ? '3D tištěný voucher na workshop s designérkou'
+      : (pickParts.length === 2 ? 'Sada na výrobu vlastní 3D tištěné peněženky a psaníčka'
+        : pickParts[0] === 'wallet' ? 'Sada na výrobu vlastní 3D tištěné peněženky' : 'Sada na výrobu vlastního 3D tištěného psaníčka')
+      + (v === 'combo' ? ' + voucher na workshop' : '') + (/2$/.test(v) ? ' (2 sady)' : '');
 
     root.innerHTML = `${resultTop()}
       <div class="r-wrap ${resetScroll ? 'stage-fade' : ''}">
 
         <h1 class="r-h1">${esc(viaNoQuiz ? 'Dárek, který pod stromečkem nikdo jiný mít nebude.' : copy.h1)}</h1>
         <p class="r-lead">${esc(viaNoQuiz ? 'Sama si z něj poskládá originální peněženku i psaníčko, které mění barvu na dotek.' : lead)}</p>
-        <div class="r-pick"><img src="${P}${doneImg}" alt="${esc(tierName)}"><span>Vybrali jsme<strong>${esc(tierName)}</strong></span></div>
+        <figure class="r-pick"><div class="r-pick-img"><img src="${P}${doneImg}" alt="${esc(pickWhat)}"></div><figcaption>V kvízu vám vyšla<strong>${esc(pickWhat)}</strong></figcaption></figure>
 
         <section class="r-sec"><h2>Jak to vypadá a jak to funguje</h2><div class="r-box"><video class="r-vid r-vid-tall" muted loop playsinline preload="metadata" poster="${P}priprava-sady-poster.webp" src="assets/videos/priprava-sady.mp4"></video></div></section>
 
