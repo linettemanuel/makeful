@@ -265,7 +265,8 @@
     .r-saved button { border: 0; background: none; padding: 0; color: var(--plum); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
     .r-pill { position: relative; display: inline-flex; align-items: center; gap: 6px; margin-bottom: 14px; padding: 7px 13px; border-radius: 99px; background: rgba(255, 255, 255, .85); box-shadow: inset 0 0 0 1px rgba(135, 84, 206, .2), 0 6px 18px rgba(110, 45, 150, .08); font-size: 13.5px; font-weight: 800; color: var(--plum-deep); }
     .r-h1 { margin: 0; font-family: var(--display); font-size: 27px; line-height: 1.16; letter-spacing: -.025em; font-weight: 800; color: var(--ink); }
-    .r-lead { margin: 14px 0 0; font-size: 15.5px; line-height: 1.52; color: var(--text); }
+    .r-sub { margin: 10px 0 0; font-size: 18px; line-height: 1.3; font-weight: 700; color: var(--ink); position: relative; z-index: 2; }
+    .r-lead { margin: 8px 0 0; font-size: 15.5px; line-height: 1.52; color: var(--text); }
 
     .r-concept { margin: 32px 0 0; padding: 18px 16px 16px; border-radius: 20px; background: rgba(255, 255, 255, .84); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); box-shadow: inset 0 0 0 1px #fff, 0 22px 54px rgba(110, 45, 150, .1); display: grid; gap: 16px; }
     .r-concept-head { margin: 0; font-family: var(--display); font-size: 18px; line-height: 1.3; letter-spacing: -.015em; font-weight: 700; }
@@ -284,8 +285,6 @@
     .r-pick { margin: 14px 0 4px; }
     .r-pick-img { position: relative; }
     .r-pick img { width: 100%; aspect-ratio: 4/3; object-fit: cover; border-radius: 16px; display: block; background: var(--soft); }
-    .r-pick figcaption { margin-top: 10px; font-size: 13px; color: #5b6078; line-height: 1.3; }
-    .r-pick strong { display: block; margin-top: 2px; font-size: 17px; color: #1d2140; }
     .r-box video.r-vid-tall { aspect-ratio: 9/16; width: auto; max-width: 100%; height: min(60vh, 460px); margin: 0 auto; }
     .r-box p { margin: 0 4px 4px; font-size: 14.5px; line-height: 1.58; color: var(--text); }
     .r-reveal { opacity: 1; }
@@ -2685,17 +2684,18 @@
     const tierName = TIER_NAMES[v] || PRODUCT_DATA[v].title;
     // Co přesně vyšlo, srozumitelně jednou větou
     const pickParts = PARTS[v] || [];
-    const pickWhat = isVoucher(v) ? '3D tištěný voucher na workshop s designérkou'
-      : (pickParts.length === 2 ? 'Sada na výrobu vlastní 3D tištěné peněženky a psaníčka'
-        : pickParts[0] === 'wallet' ? 'Sada na výrobu vlastní 3D tištěné peněženky' : 'Sada na výrobu vlastního 3D tištěného psaníčka')
+    const pickWhat = isVoucher(v) ? 'Voucher na workshop s designérkou'
+      : (pickParts.length === 2 ? 'Sada na výrobu vlastní peněženky a psaníčka'
+        : pickParts[0] === 'wallet' ? 'Sada na výrobu vlastní peněženky' : 'Sada na výrobu vlastního psaníčka')
       + (v === 'combo' ? ' + voucher na workshop' : '') + (/2$/.test(v) ? ' (2 sady)' : '');
 
     root.innerHTML = `${resultTop()}
       <div class="r-wrap ${resetScroll ? 'stage-fade' : ''}">
 
-        <h1 class="r-h1">${esc(viaNoQuiz ? 'Dárek, který pod stromečkem nikdo jiný mít nebude.' : copy.h1)}</h1>
+        <h1 class="r-h1">${esc(pickWhat)}</h1>
+        <p class="r-sub">${esc(viaNoQuiz ? 'Dárek, který pod stromečkem nikdo jiný mít nebude.' : copy.h1)}</p>
         <p class="r-lead">${esc(viaNoQuiz ? 'Sama si z něj poskládá originální peněženku i psaníčko, které mění barvu na dotek.' : lead)}</p>
-        <figure class="r-pick"><div class="r-pick-img"><img src="${P}${doneImg}" alt="${esc(pickWhat)}"></div><figcaption>V kvízu vám vyšla<strong>${esc(pickWhat)}</strong></figcaption></figure>
+        <figure class="r-pick"><div class="r-pick-img"><img src="${P}${doneImg}" alt="${esc(pickWhat)}"></div></figure>
 
         <section class="r-sec"><h2>Jak to vypadá a jak to funguje</h2><div class="r-box"><video class="r-vid r-vid-tall" muted loop playsinline preload="metadata" poster="${P}priprava-sady-poster.webp" src="assets/videos/priprava-sady.mp4"></video></div></section>
 
