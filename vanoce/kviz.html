@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="cs">
-<head><script src="assets/visit-id.js?v=20261125f"></script><script src="assets/i18n.js?v=20261203a"></script>
+<head><script src="assets/visit-id.js?v=20261125f"></script><script src="assets/i18n.js?v=20261212a"></script>
 <!-- Google Tag Manager (Facebook Pixel + GA4 se spravují v GTM) -->
 <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({"gtm.start":new Date().getTime(),event:"gtm.js"});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!="dataLayer"?"&l="+l:"";j.async=true;j.src="https://www.googletagmanager.com/gtm.js?id="+i+dl;f.parentNode.insertBefore(j,f);})(window,document,"script","dataLayer","GTM-KGDFKB27");</script>
 <!-- End Google Tag Manager -->
@@ -102,7 +102,7 @@
 
     /* ===== Horní řádek kvízu: zpět + skládající se květinové moduly ===== */
     #newUI { padding-bottom: 18px; }
-    .m-top { display: grid; grid-template-columns: 42px 1fr 42px; align-items: center; gap: 8px; height: 60px; margin-bottom: 8px; }
+    .m-top { display: grid; grid-template-columns: 42px 1fr auto; align-items: center; gap: 8px; height: 60px; margin-bottom: 8px; }
     .m-back { width: 42px; height: 42px; border: 0; border-radius: 14px; background: rgba(255, 255, 255, .9); box-shadow: 0 2px 12px rgba(31, 18, 51, .07); display: grid; place-items: center; cursor: pointer; color: var(--ink); transition: transform .25s var(--bounce); }
     .m-back:active { transform: scale(.88); }
     .m-back svg { width: 18px; height: 18px; }
@@ -115,6 +115,11 @@
     @keyframes curPulse { 50% { transform: scale(1.3); } }
     .m-count { font-size: 12.5px; font-weight: 700; color: var(--muted); text-align: right; font-variant-numeric: tabular-nums; }
     .m-logo { justify-self: center; height: 22px; width: auto; display: block; }
+    .m-logo-link { justify-self: center; display: block; }
+    .q-deadline { background: var(--cta); color: #fff; font-size: 12.5px; font-weight: 700; line-height: 1.3; text-align: center; padding: 7px 12px; }
+    .m-tools { justify-self: end; display: flex; align-items: center; gap: 6px; }
+    .m-close { width: 32px; height: 32px; border-radius: 999px; display: grid; place-items: center; background: rgba(255, 255, 255, .85); border: 1px solid rgba(32, 39, 71, .18); color: var(--ink); font-size: 20px; line-height: 1; text-decoration: none; }
+    .m-close:focus-visible { outline: 2px solid var(--violet); outline-offset: 2px; }
 
     /* ===== Přechody mezi kroky ===== */
     .stage-fwd { animation: inFwd .55s var(--spring) both; }
@@ -480,6 +485,16 @@
     #orderScreen .ret-line { padding: 8px 11px; border-radius: 11px; font-size: 14px; font-weight: 500; background: rgba(255,255,255,.7); box-shadow: inset 0 0 0 1px var(--line); }
     #orderScreen .ret-line b { font-weight: 700; color: var(--plum-deep); white-space: nowrap; }
     #orderScreen .ret-line input { width: 19px; height: 19px; flex-basis: 19px; }
+    #orderScreen .promo-q { display: grid; gap: 5px; font-size: 14px; font-weight: 700; color: var(--text); }
+    #orderScreen .promo-q-row { display: grid; grid-template-columns: 1fr auto; gap: 8px; }
+    #orderScreen .promo-q input { width: 100%; min-height: 42px; padding: 8px 12px; border-radius: 12px; border: 2px solid var(--line); background: #fff; font-size: 16px; color: var(--ink); text-transform: uppercase; }
+    #orderScreen .promo-q input::placeholder { text-transform: none; }
+    #orderScreen .promo-q input:focus { outline: none; border-color: var(--violet); box-shadow: 0 0 0 5px rgba(135, 84, 206, .13); }
+    #orderScreen .promo-q button { min-height: 42px; padding: 0 14px; border-radius: 12px; border: 2px solid var(--violet); background: #fff; color: var(--plum-deep); font-size: 14px; font-weight: 700; cursor: pointer; }
+    #orderScreen .promo-q button:disabled { opacity: .55; cursor: default; }
+    #orderScreen .promo-q-status { margin: 0; font-size: 13px; font-weight: 600; color: var(--muted); }
+    #orderScreen .promo-q-status[data-state="ok"] { color: #1f8a5b; }
+    #orderScreen .promo-q-status[data-state="error"] { color: #c2185b; }
     #orderScreen .sum { grid-template-columns: 48px 1fr; gap: 10px; padding: 8px; border-radius: 16px; }
     #orderScreen .sum img { width: 48px; height: 48px; border-radius: 11px; }
     #orderScreen .sum strong { font-size: 14px; }
@@ -499,6 +514,7 @@
     <symbol id="flw" viewBox="-20 -20 40 40"><g><ellipse cx="0" cy="-10" rx="6.6" ry="9"/><ellipse cx="0" cy="-10" rx="6.6" ry="9" transform="rotate(72)"/><ellipse cx="0" cy="-10" rx="6.6" ry="9" transform="rotate(144)"/><ellipse cx="0" cy="-10" rx="6.6" ry="9" transform="rotate(216)"/><ellipse cx="0" cy="-10" rx="6.6" ry="9" transform="rotate(288)"/></g><circle r="4.6" fill="#fff" fill-opacity=".92"/></symbol>
   </defs>
 </svg>
+<div class="q-deadline">Vánoční objednávky přijímáme jen do 15. 12.</div>
 <main class="app"><section id="newUI" aria-live="polite"></section>
   <div class="top">
     <button class="icon-btn" id="backBtn" type="button" aria-label="Zpět" onclick="goBack()">←</button>
@@ -710,6 +726,11 @@
       <div class="extras">
         <label class="ret-line"><input type="checkbox" id="sumRet"> <span>Prodloužené vrácení o 30 dní <b>+22 Kč</b></span></label>
         <label class="ret-line upsell-line" id="upsellLine"><input type="checkbox" id="upsellChk"> <span id="upsellText"></span></label>
+      </div>
+      <div class="promo-q">
+        <label for="oPromo">Máte promokód?</label>
+        <div class="promo-q-row"><input id="oPromo" type="text" maxlength="40" autocomplete="off" autocapitalize="characters" placeholder="Zadejte promokód"><button type="button" id="oPromoBtn">Uplatnit</button></div>
+        <p class="promo-q-status" id="oPromoStatus" aria-live="polite" hidden></p>
       </div>
       <div class="sum">
         <img id="sumImg" src="" alt="">
@@ -1831,11 +1852,40 @@
   function nameOf(k){return k===RET.variant?RET.name:k===BOOK.variant?BOOK.name:sheetName(k)}
   // Promokódy, které kvíz posílá sám (list Promokódy v tabulce objednávek). Make podle nich cenu přepočítá.
   var PROMO={penezenka2:{code:'SESTRY20',pct:20},psanicko2:{code:'SESTRY20',pct:20},balicek2:{code:'SESTRY20',pct:20},psanickoMD:{code:'MAMADCERA',kc:475}};
-  function total(){var sub=items().reduce(function(n,i){return n+priceOf(i.variant)*i.qty},0),p=PROMO[state.activeVariant];
+  function autoTotal(){var sub=items().reduce(function(n,i){return n+priceOf(i.variant)*i.qty},0),p=PROMO[state.activeVariant];
     if(!p)return sub;
     // SESTRY20 se v Make počítá jen z dárků v páru (doplňky jsou za plnou cenu)
     var base=p.pct?['penezenka','psanicko','balicek'].reduce(function(n,v){var q=items().filter(function(i){return i.variant===v}).reduce(function(a,i){return a+i.qty},0);return n+(q>=2?priceOf(v)*q:0)},0):sub;
     return sub-(p.pct?Math.round(base*p.pct/100):Math.min(p.kc,sub))}
+  // Ručně zadaný promokód: Make uplatní jediný kód, proto platí jen tehdy, když dá nižší cenu než nabídka
+  var PROMO_HOOK=CFG.makePromoWebhookUrl||'https://hook.eu1.make.com/3jpt5cltopblfdwhx6y6vn9vpf2e4wza',typedPromo=null;
+  var OFFER_CODES=['SESTRY20','MAMADCERA','KOMBINACE638K','KOMBINACE426K'];
+  function autoCode(){var v=state.activeVariant;return v==='combo'?COMBO_CODE:(PROMO[v]?PROMO[v].code:'')}
+  function serverSub(){return serverCart().reduce(function(n,i){return n+priceOf(i.variant)*i.qty},0)}
+  function typedDisc(){if(!typedPromo)return 0;var sub=serverSub();return typedPromo.type==='percent'?Math.round(sub*Math.min(typedPromo.value,100)/100):Math.min(Math.round(typedPromo.value),sub)}
+  function useTyped(){return !!typedPromo&&serverSub()-typedDisc()<autoTotal()}
+  function total(){return useTyped()?serverSub()-typedDisc():autoTotal()}
+  function promoCode(){return useTyped()?typedPromo.code:autoCode()}
+  function promoMsg(){var st=$('oPromoStatus');if(!typedPromo||!st)return;
+    if(useTyped()){st.textContent='Promokód '+typedPromo.code+' platí, sleva '+fmt(typedDisc())+' je odečtená z ceny.';st.dataset.state='ok';}
+    else{st.textContent='Promokód platí, ale vaše nabídka má vyšší slevu, takže necháváme ji.';st.dataset.state='';}
+    st.hidden=false}
+  function checkPromo(){
+    var inp=$('oPromo'),btn=$('oPromoBtn'),st=$('oPromoStatus'),code=inp.value.trim().toUpperCase();
+    typedPromo=null;st.dataset.state='';renderSummary();
+    if(!code){st.textContent='';st.hidden=true;return;}
+    if(OFFER_CODES.indexOf(code)>=0){var mine=code===autoCode();st.textContent=mine?'Tahle sleva je už v ceně.':'Tento promokód platí jen pro jinou nabídku.';st.dataset.state=mine?'ok':'error';st.hidden=false;return;}
+    btn.disabled=true;st.textContent='Ověřujeme promokód…';st.hidden=false;
+    var ctl=window.AbortController?new AbortController():null,t=setTimeout(function(){if(ctl)ctl.abort()},20000);
+    fetch(PROMO_HOOK,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({code:code}),cache:'no-store',signal:ctl?ctl.signal:undefined})
+      .then(function(r){return r.json()}).then(function(d){
+        if(inp.value.trim().toUpperCase()!==code)return;
+        if(d&&d.valid===true&&Number(d.value)>0){typedPromo={code:code,type:d.type==='percent'?'percent':'amount',value:Number(d.value)};renderSummary();dl({event:'promo_applied',promo_code:code});}
+        else if(d&&d.reason==='retry')throw new Error('retry');
+        else{st.textContent='Tento promokód neplatí. Zkontrolujte, prosím, jak je napsaný.';st.dataset.state='error';}
+      }).catch(function(){st.textContent='Promokód se teď nepodařilo ověřit. Zkuste to prosím znovu.';st.dataset.state='error';})
+      .then(function(){clearTimeout(t);btn.disabled=false;});
+  }
   function mfItems(){return items().map(function(i){return {item_id:i.variant,item_name:nameOf(i.variant),price:priceOf(i.variant),quantity:i.qty}})}
   function addonsNote(){return items().slice(1).map(function(i){return nameOf(i.variant)}).concat(state.activeVariant!==state.baseVariant?['upsell: '+sheetName(state.activeVariant)]:[]).join(', ')}
   function dl(o){try{window.dataLayer=window.dataLayer||[];window.dataLayer.push(o)}catch(e){}}
@@ -1857,10 +1907,13 @@
     var cn=hasClutch(v),many=isJoint()||!!TWO_PCS[v];$('clutchNameFld').hidden=!cn;
     if(cn){$('clutchNameLbl').textContent=many?'Jména na psaníčka':'Jméno na psaníčko';$('oClutchName').placeholder=many?'Např. Ema a Klára':'Např. Ema';
       if(document.activeElement!==$('oClutchName'))$('oClutchName').value=state.name||'';}
-    $('orderTotal').textContent=fmt(total());
+    $('orderTotal').textContent=fmt(total());promoMsg();
     if(document.getElementById('orderScreen').classList.contains('active'))saveQuizCart();
   }
   $('sumRet').addEventListener('change',function(){state.returnExt=this.checked;renderSummary();});
+  $('oPromoBtn').addEventListener('click',checkPromo);
+  $('oPromo').addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();checkPromo();}});
+  $('oPromo').addEventListener('input',function(){if(typedPromo){typedPromo=null;renderSummary();}var st=$('oPromoStatus');st.textContent='';st.hidden=true;});
   $('oClutchName').addEventListener('input',function(){state.name=this.value.replace(/\s+/g,' ').trimStart().slice(0,60);renderSummary();});
   $('upsellChk').addEventListener('change',function(){var want=this.checked,up=PRODUCT_DATA[state.baseVariant].upsell;var cur=up&&up.addon?!!state.book:state.activeVariant!==state.baseVariant;if(cur!==want)toggleComboUpgrade();renderSummary();});
 
@@ -1980,7 +2033,7 @@
     if(Date.now()>=new Date('2026-12-16T00:00:00+01:00').getTime()){showErr(ERR.closed);return;}
     if(!validateOrder())return;
     var pay=payMethod();
-    var payload={event:'order_submitted',draftId:getDraftId(),cart:serverCart(),customer:customer(),payment:pay,promoCode:state.activeVariant==='combo'?COMBO_CODE:(PROMO[state.activeVariant]?PROMO[state.activeVariant].code:''),
+    var payload={event:'order_submitted',draftId:getDraftId(),cart:serverCart(),customer:customer(),payment:pay,promoCode:promoCode(),
       website:$('oWebsite').value,consent:$('oConsent').checked,
       returnUrl:location.origin+location.pathname.replace(/[^\/]*$/,'')+'objednavka.html',orderId:newOrderId()};
     dl({event:'add_payment_info',payment_type:pay,ecommerce:ecom()});
@@ -2311,14 +2364,14 @@
     return `<div class="m-top">
       <button type="button" class="m-back" data-back aria-label="Zpět" ${canBack ? '' : 'style="visibility:hidden"'}>${BACK_ICO}</button>
       <div class="m-flowers" role="img" aria-label="Krok ${activeIdx + 1} ze 7">${flowers}</div>
-      <span class="m-count">${activeIdx + 1}/7</span>
+      <span class="m-tools"><span class="m-count">${activeIdx + 1}/7</span><a class="m-close" href="index.html" aria-label="Zavřít kvíz">×</a></span>
     </div>`;
   }
   function resultTop() {
     return `<div class="m-top">
       <button type="button" class="m-back" data-back aria-label="Zpět">${BACK_ICO}</button>
-      <img class="m-logo" src="assets/logo.png" alt="Makeful">
-      <span></span>
+      <a class="m-logo-link" href="index.html" aria-label="Makeful"><img class="m-logo" src="assets/logo.png" alt="Makeful"></a>
+      <span class="m-tools"><a class="m-close" href="index.html" aria-label="Zavřít kvíz">×</a></span>
     </div>`;
   }
 
@@ -2786,7 +2839,7 @@
 
       <div class="r-bottom" id="rBottom">
         <div class="r-bottom-in">
-          <div class="r-bottom-price"><s>${money(old)}</s><strong data-price>${money(now)}</strong></div>
+          <div class="r-bottom-price">${old > now ? `<s>${money(old)}</s>` : ''}<strong data-price>${money(now)}</strong></div>
           <button type="button" class="m-btn m-btn-grad" data-order>Koupit →</button>
         </div>
       </div>`;
