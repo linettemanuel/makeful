@@ -2,7 +2,7 @@
    ?lang=en přeloží stránku podle slovníku assets/i18n-en.json (klíče = české texty, čísla nahrazená {0}, {1}…;
    {*} = proměnná část, {a|b} = datum den|měsíc). Logika stránek zůstává česká, mění se jen to, co návštěvník vidí. */
 (function () {
-  var DICT_URL = 'assets/i18n-en.json?v=20261203a';
+  var DICT_URL = 'assets/i18n-en.json?v=20261212a';
   var KEY = 'mf-lang';
   var params = new URLSearchParams(location.search);
   var q = (params.get('lang') || '').toLowerCase();
@@ -46,6 +46,8 @@
       var place = function () {
         var top = app.querySelector('.m-top');
         if (!top || top.querySelector('.mf-lang')) return;
+        var slot = top.querySelector('.m-tools');
+        if (slot) { slot.insertBefore(makeBtn(), slot.querySelector('.m-close')); return; }
         var last = top.lastElementChild;
         if (last && last.tagName === 'SPAN' && !last.textContent.trim()) last.appendChild(makeBtn());
         else { top.classList.add('mf-has-lang'); top.insertBefore(makeBtn(), last); }

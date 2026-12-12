@@ -1489,5 +1489,11 @@
 "do {0} Kč": "up to CZK {0}",
 "Ušetříte {0} Kč": "You save CZK {0}",
 "Objednávejte do {0}. {1}.": "Order by {0|1}",
-"Zobrazit i sadu od {0} Kč": "Also show the kit from CZK {0}"
+"Zobrazit i sadu od {0} Kč": "Also show the kit from CZK {0}",
+"Vánoční objednávky přijímáme jen do {0}. {1}.": "We accept Christmas orders only until {0|1}.",
+"Promokód {*} platí, sleva {0} Kč je odečtená z ceny.": "Promo code {*} is valid, CZK {0} has been taken off the price.",
+"Promokód platí, ale vaše nabídka má vyšší slevu, takže necháváme ji.": "The promo code is valid, but your offer already has a bigger discount, so we're keeping that.",
+"Tahle sleva je už v ceně.": "This discount is already included in the price.",
+"Tento promokód platí jen pro jinou nabídku.": "This promo code only applies to a different offer.",
+"Promokód se teď nepodařilo ověřit. Zkuste to prosím znovu.": "We couldn't check the promo code right now. Please try again."
 }
