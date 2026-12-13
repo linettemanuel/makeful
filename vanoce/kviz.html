@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="cs">
-<head><script src="assets/visit-id.js?v=20261125f"></script><script src="assets/i18n.js?v=20261212a"></script>
+<head><script src="assets/visit-id.js?v=20261125f"></script><script src="assets/i18n.js?v=20261213a"></script>
 <!-- Google Tag Manager (Facebook Pixel + GA4 se spravují v GTM) -->
 <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({"gtm.start":new Date().getTime(),event:"gtm.js"});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!="dataLayer"?"&l="+l:"";j.async=true;j.src="https://www.googletagmanager.com/gtm.js?id="+i+dl;f.parentNode.insertBefore(j,f);})(window,document,"script","dataLayer","GTM-KGDFKB27");</script>
 <!-- End Google Tag Manager -->
@@ -1877,8 +1877,9 @@
     if(OFFER_CODES.indexOf(code)>=0){var mine=code===autoCode();st.textContent=mine?'Tahle sleva je už v ceně.':'Tento promokód platí jen pro jinou nabídku.';st.dataset.state=mine?'ok':'error';st.hidden=false;return;}
     btn.disabled=true;st.textContent='Ověřujeme promokód…';st.hidden=false;
     var ctl=window.AbortController?new AbortController():null,t=setTimeout(function(){if(ctl)ctl.abort()},20000);
-    fetch(PROMO_HOOK,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({code:code}),cache:'no-store',signal:ctl?ctl.signal:undefined})
-      .then(function(r){return r.json()}).then(function(d){
+    var ask=function(n){return fetch(PROMO_HOOK,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({code:code}),cache:'no-store',signal:ctl?ctl.signal:undefined})
+      .then(function(r){return r.json()}).catch(function(e){if(n>0&&!(ctl&&ctl.signal.aborted))return new Promise(function(ok){setTimeout(ok,1500)}).then(function(){return ask(n-1)});throw e;});};
+    ask(1).then(function(d){
         if(inp.value.trim().toUpperCase()!==code)return;
         if(d&&d.valid===true&&Number(d.value)>0){typedPromo={code:code,type:d.type==='percent'?'percent':'amount',value:Number(d.value)};renderSummary();dl({event:'promo_applied',promo_code:code});}
         else if(d&&d.reason==='retry')throw new Error('retry');
@@ -2570,7 +2571,9 @@
 
   /* ---------- Vyhodnocení: zhasne se, svítící moduly se poskládají kolem loga ---------- */
   // Přímá nabídka bez otázek (odkaz s ?no-quiz): jen animace vyhodnocení a pak rovnou balíček za 1 588 Kč
-  const NO_QUIZ = /(^|[?&])no(-|_|%20|\+)?quiz(=|&|$)/i.test(location.search);
+  // Kvíz je vypnutý: kviz.html se vždy chová jako ?no-quiz (animace a rovnou výsledná karta)
+  const QUIZ_OFF = true;
+  const NO_QUIZ = QUIZ_OFF || /(^|[?&])no(-|_|%20|\+)?quiz(=|&|$)/i.test(location.search);
   let viaNoQuiz = false;
   function runSynthesis(opts = {}) {
     step = 8;
@@ -2736,7 +2739,7 @@
         <h1 class="r-h1">${esc(viaNoQuiz ? 'Dárek, který pod stromečkem nikdo jiný mít nebude.' : copy.h1)}</h1>
         <p class="r-lead">${esc(viaNoQuiz ? 'Sama si z něj poskládá originální peněženku i psaníčko, které mění barvu na dotek.' : lead)}</p>
 
-        <section class="r-sec"><h2>Jak to vypadá a jak to funguje</h2><div class="r-box"><video class="r-vid r-vid-tall" muted loop playsinline preload="metadata" poster="${P}priprava-sady-poster.webp" src="assets/videos/priprava-sady.mp4"></video></div></section>
+        <section class="r-sec"><h2>Kreativní zábavná sada, ze které postaví 2 módní doplňky</h2><div class="r-box"><video class="r-vid r-vid-tall" muted loop playsinline preload="metadata" poster="${P}sada-zabava-poster.webp" src="assets/videos/sada-zabava.mp4"></video></div></section>
 
         <section class="r-concept" aria-label="Jak to funguje">
           <h2 class="r-concept-head">${T('Kreativní sada, ze které si sama poskládá originální doplněk', 'Kreativní sada, ze které si spolu poskládáte originální doplňky')}</h2>
@@ -2834,7 +2837,7 @@
           <button type="button" class="m-link" data-more-tiers>${showAllTiers ? 'Skrýt doplňkové varianty' : 'Zobrazit i sadu od 888 Kč, vouchery a sady pro dvě ↓'}</button>
         </section>
 
-        <p class="r-mini r-footer">Potřebujete poradit? Zavolejte <a href="tel:+420735820576">735 820 576</a> · <button type="button" data-restart>Projít průvodce znovu</button></p>
+        <p class="r-mini r-footer">Potřebujete poradit? Zavolejte <a href="tel:+420735820576">735 820 576</a>${QUIZ_OFF ? '' : ' · <button type="button" data-restart>Projít průvodce znovu</button>'}</p>
       </div>
 
       <div class="r-bottom" id="rBottom">
@@ -2944,7 +2947,7 @@
   };
   goBack = function () {
     if (state.view === 'orderScreen') { setView('resultScreen'); return; }
-    if (state.view === 'resultScreen') { if (window.__mfAskLater && window.__mfAskLater()) return; goStepBack(viaNoQuiz ? 0 : 7); return; }
+    if (state.view === 'resultScreen') { if (QUIZ_OFF) { location.href = 'index.html'; return; } if (window.__mfAskLater && window.__mfAskLater()) return; goStepBack(viaNoQuiz ? 0 : 7); return; }
     if (step > 0 && step < 8) { goStepBack(step - 1); }
     else if (step === 9) { goStepBack(7); }
   };
