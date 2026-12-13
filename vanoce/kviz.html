@@ -2621,6 +2621,7 @@
       if (t < 1) requestAnimationFrame(tick);
       else {
         window.__mfMarkUrl?.('quiz-finished');
+        if (opts.noQuiz) window.__mfDirect = true; // bez kvízu: žádný lead (quiz_direct místo quiz_completed + quiz_lead)
         window.__mfQuizSend?.('result', opts.noQuiz ? 'bez kvízu: nabídka' : intent === 'buy' ? 'přímá nabídka' : 'personalizovaná nabídka');
         track('result', intent);
         setTimeout(() => { renderResultCard(); setView('resultScreen'); }, REDUCE ? 0 : 250);
