@@ -2694,8 +2694,8 @@
     const handImg = isWallet ? (ps === 'termo' ? 'penezenka-oranzova-v-ruce.webp' : `penezenka-${ps}-v-ruce.webp`) : `psanicko-${ps}-v-ruce.webp`;
     const doneImg = isWallet ? `penezenka-${ps}-hero.webp` : `psanicko-${ps}-predek.webp`;
     // Videa jen bez zvuku, spouští se sama, když jsou vidět
-    // Ve výsledku je jen jedno video (Jak to vypadá a jak to funguje); ostatní ukázky jsou fotky
-    const demoVideo = `<img src="${P}${isWallet ? `penezenka-${ps}-mesh.webp` : `psanicko-${ps}-sada.webp`}" alt="Ohebné 3D dílky ze sady" loading="lazy">`;
+    // Videa ve výsledku: nahoře ukázka sady, u „Podle jednoduchého návodu…“ skládání; ostatní ukázky jsou fotky
+    const demoVideo = `<video class="r-vid r-vid-tall" muted loop playsinline preload="metadata" poster="${P}sada-navod-poster.webp" src="assets/videos/sada-navod.mp4" aria-label="Skládání sady podle návodu"></video>`;
     const magicMedia = `<img src="${P}${isWallet ? 'penezenka' : 'psanicko'}-${ps === 'svitici' ? 'svitici' : 'termo'}-efekt.webp" alt="${ps === 'svitici' ? 'Materiál svítí ve tmě' : 'Materiál mění barvu na dotek'}" loading="lazy">`;
     const T = (one, both) => together ? both : one;
     const funText = T('Dílky se do sebe jen jednoduše spojí. Žádné lepidlo, nůžky ani 3D tiskárna. Zvládnou to holky už od 8 let.', 'Dílky se do sebe jen jednoduše spojí. Žádné lepidlo, nůžky ani 3D tiskárna. Tvoříte a povídáte si zároveň.');
