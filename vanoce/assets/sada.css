@@ -208,18 +208,32 @@ nav {
   background: center / contain no-repeat;
 }
 .wallet {
-  background-image: url(photos/penezenka-termo-mesh.webp);
+  background-image: url(photos/cut-penezenka.webp);
 }
 .purse {
-  background-image: url(photos/psanicko-termo-predek.webp);
+  background-image: url(photos/cut-psanicko.webp);
 }
 .work {
-  background-image: url(photos/sada-navod-poster.webp);
+  background-image: url(photos/sada-zabava-poster.webp);
   background-size: cover;
 }
 .box {
-  background-image: url(photos/balicek-krabicka.webp);
+  background-image: url(photos/produkt-balicek-novy.webp);
   background-size: cover;
+}
+/* Ukázka chytrých materiálů: oranžové dílky, na kterých je vidět změna barvy */
+.demo .wallet {
+  background-image: url(photos/cut-penezenka-termo.webp);
+}
+.demo .purse {
+  background-image: url(photos/cut-psanicko-termo.webp);
+}
+.scene .workvid {
+  width: 100%;
+  aspect-ratio: 1.24;
+  object-fit: cover;
+  border-radius: 8px;
+  display: block;
 }
 .art {
   width: 79%;
@@ -227,10 +241,9 @@ nav {
 .art.duo,
 .mini.duo {
   aspect-ratio: 1.24;
-  background-image: url(photos/produkt-balicek-novy.webp);
-  background-size: cover;
+  background-image: url(photos/cut-duo.webp);
+  background-size: contain;
   background-position: center;
-  border-radius: 12px;
 }
 .art.duo {
   width: 100%;
@@ -361,24 +374,22 @@ p {
 }
 .flowers {
   display: block;
-  width: auto;
-  max-width: 100%;
-  height: min(72svh, 620px);
-  aspect-ratio: 9 / 16;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1.5;
   object-fit: cover;
-  justify-self: center;
+  object-position: 50% 55%;
   border-radius: 16px;
   background: #f6f6f6;
 }
 #panel video.square {
   display: block;
-  width: auto;
-  height: min(52svh, 440px);
-  aspect-ratio: 9 / 16;
+  width: 100%;
+  max-width: 310px;
+  aspect-ratio: 1;
   object-fit: cover;
-  max-width: 100%;
   margin: auto;
-  border-radius: 12px;
+  border-radius: 10px;
 }
 .deadline {
   margin: 0;

@@ -92,6 +92,12 @@ const pick = (el, n) => [...el.children].forEach((b, i) => b.setAttribute("aria-
 const photo = (i = 0) => {
   slide = (i + 3) % 3;
   $("#shot").className = "art " + [kits[kit][3], "work", "box"][slide];
+  // Druhá „fotka“ galerie je video z tvoření
+  const vid = $("#workVid");
+  $("#shot").hidden = slide === 1;
+  vid.hidden = slide !== 1;
+  if (slide === 1) vid.play().catch(() => {});
+  else vid.pause();
   $("#shot").setAttribute(
     "aria-label",
     [kits[kit][0], "Proplétání květinových dílků", "Dárková krabička s knížkou"][slide],
@@ -170,7 +176,7 @@ function productImage(k, mini = false) {
   return (
     '<span class="' +
     cls +
-    ' voucher"><img src="assets/photos/voucher-ruzovy.webp" alt="3D tištěný voucher Makeful" loading="lazy"><span class="voucherFallback" hidden><img alt="Makeful" src="assets/logo.png"><b>Voucher</b></span></span>'
+    ' voucher"><img src="assets/photos/cut-voucher.webp" alt="3D tištěný voucher Makeful" loading="lazy"><span class="voucherFallback" hidden><img alt="Makeful" src="assets/logo.png"><b>Voucher</b></span></span>'
   );
 }
 document.addEventListener(
