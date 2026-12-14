@@ -205,35 +205,8 @@ nav {
 .mini {
   display: block;
   aspect-ratio: 1;
-  background: center / contain no-repeat;
-}
-.wallet {
-  background-image: url(photos/cut-penezenka.webp);
-}
-.purse {
-  background-image: url(photos/cut-psanicko.webp);
-}
-.work {
-  background-image: url(photos/sada-zabava-poster.webp);
-  background-size: cover;
-}
-.box {
-  background-image: url(photos/produkt-balicek-novy.webp);
-  background-size: cover;
-}
-/* Ukázka chytrých materiálů: oranžové dílky, na kterých je vidět změna barvy */
-.demo .wallet {
-  background-image: url(photos/cut-penezenka-termo.webp);
-}
-.demo .purse {
-  background-image: url(photos/cut-psanicko-termo.webp);
-}
-.scene .workvid {
-  width: 100%;
-  aspect-ratio: 1.24;
-  object-fit: cover;
-  border-radius: 8px;
-  display: block;
+  background: url(sada/atelier.webp) no-repeat;
+  background-size: 201.5% 201.5%;
 }
 .art {
   width: 79%;
@@ -241,12 +214,21 @@ nav {
 .art.duo,
 .mini.duo {
   aspect-ratio: 1.24;
-  background-image: url(photos/cut-duo.webp);
-  background-size: contain;
-  background-position: center;
+  background-image: url(sada/duo.webp);
+  background-size: 100% auto;
+  background-position: 50% 27%;
 }
 .art.duo {
   width: 100%;
+}
+.purse {
+  background-position: right top;
+}
+.work {
+  background-position: left bottom;
+}
+.box {
+  background-position: right bottom;
 }
 .art.work,
 .art.box {
@@ -373,37 +355,8 @@ p {
   padding-block: 94px;
 }
 .flowers {
-  display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: 1.5;
-  object-fit: cover;
-  object-position: 50% 55%;
-  border-radius: 16px;
-  background: #f6f6f6;
-}
-#panel video.square {
-  display: block;
-  width: 100%;
-  max-width: 310px;
-  aspect-ratio: 1;
-  object-fit: cover;
-  margin: auto;
-  border-radius: 10px;
-}
-.deadline {
-  margin: 0;
-  padding: 7px 12px;
-  background: var(--v);
-  color: #fff;
-  font-size: 0.84rem;
-  font-weight: 700;
-  text-align: center;
-}
-.tools .mf-lang {
-  height: 32px;
-  width: auto;
-  margin-right: 4px;
 }
 .story p,
 #onas p {
@@ -754,7 +707,7 @@ input {
 .mini {
   width: 90px;
   flex-shrink: 0;
-  border-radius: 8px;
+  background-size: 202% 202%;
 }
 .mini.duo {
   width: 90px;
@@ -1717,6 +1670,21 @@ footer address {
     text-align: center;
   }
 }
+
+.deadline {
+  margin: 0;
+  padding: 7px 12px;
+  background: var(--v);
+  color: #fff;
+  font-size: 0.84rem;
+  font-weight: 700;
+  text-align: center;
+}
+.tools .mf-lang {
+  height: 32px;
+  width: auto;
+  margin-right: 4px;
+}
 #panel a.primary.checkout {
   display: block;
   margin-top: 6px;
@@ -1725,4 +1693,11 @@ footer address {
   font-size: 1.08rem;
   color: #fff;
   text-align: center;
+}
+/* Obrázky ze šablony nemají úplně bílé pozadí, na bílé stránce ho skryjeme */
+.scene .art,
+.pic .art,
+.mini,
+.flowers {
+  mix-blend-mode: multiply;
 }

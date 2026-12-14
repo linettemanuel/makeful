@@ -92,12 +92,6 @@ const pick = (el, n) => [...el.children].forEach((b, i) => b.setAttribute("aria-
 const photo = (i = 0) => {
   slide = (i + 3) % 3;
   $("#shot").className = "art " + [kits[kit][3], "work", "box"][slide];
-  // Druhá „fotka“ galerie je video z tvoření
-  const vid = $("#workVid");
-  $("#shot").hidden = slide === 1;
-  vid.hidden = slide !== 1;
-  if (slide === 1) vid.play().catch(() => {});
-  else vid.pause();
   $("#shot").setAttribute(
     "aria-label",
     [kits[kit][0], "Proplétání květinových dílků", "Dárková krabička s knížkou"][slide],
@@ -176,7 +170,7 @@ function productImage(k, mini = false) {
   return (
     '<span class="' +
     cls +
-    ' voucher"><img src="assets/photos/cut-voucher.webp" alt="3D tištěný voucher Makeful" loading="lazy"><span class="voucherFallback" hidden><img alt="Makeful" src="assets/logo.png"><b>Voucher</b></span></span>'
+    ' voucher"><img src="assets/photos/voucher-ruzovy.webp" alt="3D tištěný voucher Makeful" loading="lazy"><span class="voucherFallback" hidden><img alt="Makeful" src="assets/logo.png"><b>Voucher</b></span></span>'
   );
 }
 document.addEventListener(
@@ -379,7 +373,7 @@ document.addEventListener("click", (e) => {
   if (d.info === "how")
     layer(
       "Jak se dílky proplétají?",
-      '<video class="square" src="assets/videos/sada-navod.mp4" poster="assets/photos/sada-navod-poster.webp" muted loop playsinline autoplay aria-label="Proplétání pružných dílků"></video><p>Všechny květinky už jsme vytiskly. Podle návodu je prsty proplete jednu s druhou, až z nich vznikne ohebná látka.</p><p>Tu vytvaruje a připevní zapínání. Obejde se bez nůžek, šití i lepidla.</p><button class="primary" data-open="choose">CHCI JÍ UDĚLAT RADOST</button>',
+      '<div class="square work" role="img" aria-label="Proplétání pružných dílků"></div><p>Všechny květinky už jsme vytiskly. Podle návodu je prsty proplete jednu s druhou, až z nich vznikne ohebná látka.</p><p>Tu vytvaruje a připevní zapínání. Obejde se bez nůžek, šití i lepidla.</p><button class="primary" data-open="choose">CHCI JÍ UDĚLAT RADOST</button>',
     );
   if (d.info === "materials") showMaterials();
   if (d.info === "box")
