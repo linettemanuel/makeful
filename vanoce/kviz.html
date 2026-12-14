@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="cs">
-<head><script src="assets/visit-id.js?v=20261125f"></script><script src="assets/i18n.js?v=20261213a"></script>
+<head><script src="assets/visit-id.js?v=20261125f"></script><script src="assets/i18n.js?v=20261214b"></script>
 <!-- Google Tag Manager (Facebook Pixel + GA4 se spravují v GTM) -->
 <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({"gtm.start":new Date().getTime(),event:"gtm.js"});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!="dataLayer"?"&l="+l:"";j.async=true;j.src="https://www.googletagmanager.com/gtm.js?id="+i+dl;f.parentNode.insertBefore(j,f);})(window,document,"script","dataLayer","GTM-KGDFKB27");</script>
 <!-- End Google Tag Manager -->
@@ -389,6 +389,153 @@
     /* Spodní lišta: vyjede, jen když hlavní tlačítko není vidět */
     .r-bottom { position: fixed; left: 0; right: 0; bottom: 0; z-index: 12; padding: 8px 16px calc(10px + env(safe-area-inset-bottom)); background: rgba(255, 255, 255, .82); -webkit-backdrop-filter: blur(20px) saturate(1.4); backdrop-filter: blur(20px) saturate(1.4); box-shadow: 0 -1px 0 rgba(255, 255, 255, .9), 0 -14px 34px rgba(110, 45, 150, .1); transform: translateY(115%); transition: transform .55s var(--spring); }
     .r-bottom.show { transform: none; }
+
+    /* ---------- Výsledková karta (styl čisté produktové stránky) ---------- */
+    body:has(.r-wrap.mg) { background: #fff; }
+    body:has(.r-wrap.mg) .aura { display: none; }
+    .r-wrap.mg { padding-bottom: 110px; }
+    .mg h2 { margin: 0; font-family: var(--display); font-size: 22px; line-height: 1.22; letter-spacing: -.02em; font-weight: 800; color: var(--ink); }
+    .mg-hero { display: grid; gap: 10px; text-align: center; justify-items: center; }
+    .mg-stage { position: relative; width: 100%; }
+    .mg-gal { position: relative; z-index: 1; }
+    .mg-gal img { width: 100%; aspect-ratio: 4/3; object-fit: contain; display: block; background: transparent; border-radius: 18px; }
+    .mg-stage.flash::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: var(--irid); mix-blend-mode: soft-light; animation: matFlash 1s ease forwards; border-radius: 20px; }
+    .mg-dots { display: flex; gap: 6px; justify-content: center; }
+    .mg-dots button { width: 7px; height: 7px; padding: 0; border: 0; border-radius: 99px; background: rgba(31, 18, 51, .16); transition: width .25s var(--spring), background .25s; }
+    .mg-dots button.on { width: 20px; background: var(--plum); }
+    .mg-title { margin-top: 8px; font-size: 28px; }
+    .mg-desc { margin: 0; max-width: 34ch; font-size: 14.5px; line-height: 1.5; color: var(--muted); }
+    .mg-note { margin: 2px 0 0; font-size: 13px; font-weight: 800; color: var(--ink); }
+    .mg-rating { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 700; color: var(--ink); text-decoration: none; }
+    .mg-stars { color: var(--plum); letter-spacing: 1px; font-size: 13px; }
+    .mg-price { display: flex; align-items: baseline; justify-content: center; gap: 8px; margin-top: 4px; }
+    .mg-price s { font-size: 15px; color: var(--muted); font-weight: 600; }
+    .mg-price strong { font-family: var(--display); font-size: 32px; line-height: 1; font-weight: 800; letter-spacing: -.03em; color: var(--ink); font-variant-numeric: tabular-nums; }
+    .mg-price span { font-size: 13.5px; font-weight: 700; color: var(--muted); }
+    .mg-opt { width: 100%; text-align: left; }
+    .mg-cta { width: auto; min-width: 210px; min-height: 48px; margin-top: 4px; border-radius: 99px; padding: 0 30px; letter-spacing: .02em; }
+    .mg-ship { margin: 0; display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--muted); }
+    .mg-ship svg { width: 16px; height: 16px; flex: 0 0 auto; }
+    .mg-later { padding: 2px 0; }
+
+    .mg-press { margin: 32px -18px 0; padding: 16px 18px; align-items: center; background: #f6f4f8; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; text-align: center; }
+    .mg-press div { display: grid; gap: 3px; align-content: start; }
+    .mg-press b { font-family: Georgia, "Times New Roman", serif; font-size: 13.5px; font-weight: 700; color: #6f6878; letter-spacing: -.01em; }
+    .mg-press span { font-size: 11.5px; line-height: 1.35; color: #8d8696; }
+    .mg-press a { grid-column: 1 / -1; font-size: 13px; font-weight: 800; color: var(--plum); text-decoration: none; }
+
+    .mg-link { display: inline-block; border: 0; background: none; padding: 0; font-size: 13.5px; font-weight: 800; color: var(--plum); text-decoration: none; cursor: pointer; text-align: left; }
+    .mg-row { margin-top: 44px; display: grid; gap: 16px; }
+    .mg-text { display: grid; gap: 10px; }
+    .mg-text p { margin: 0; font-size: 14.5px; line-height: 1.55; color: var(--text); }
+    .mg-text .r-checks { margin: 0; }
+    .mg-text .r-ct-link { font-size: 13.5px; font-weight: 800; color: var(--plum); text-decoration: none; }
+    .mg-media img, .mg-media video { width: 100%; display: block; border-radius: 18px; background: #f6f4f8; }
+    .mg-media img { aspect-ratio: 4/3; object-fit: cover; }
+    .mg-media video.mg-vid { aspect-ratio: 9/16; width: auto; max-width: 100%; height: min(62vh, 480px); margin: 0 auto; object-fit: cover; }
+
+    .mg-how { margin-top: 44px; display: grid; gap: 14px; }
+    .mg-how ol { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+    .mg-how li { display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 12px; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--line); }
+    .mg-how img { width: 52px; height: 52px; object-fit: contain; border-radius: 12px; background: #f6f4f8; }
+    .mg-how strong { display: block; font-size: 14.5px; line-height: 1.3; }
+    .mg-how span { display: block; margin-top: 2px; font-size: 13px; line-height: 1.45; color: var(--muted); }
+
+    .mg-stats { margin-top: 44px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .mg-stats div { padding: 16px 8px; border-radius: 14px; background: #f4f2f6; text-align: center; display: grid; gap: 4px; }
+    .mg-stats b { font-family: var(--display); font-size: 24px; line-height: 1; font-weight: 800; letter-spacing: -.03em; color: var(--ink); }
+    .mg-stats span { font-size: 12px; line-height: 1.35; color: var(--muted); }
+
+    .mg-faq { margin-top: 44px; display: grid; gap: 12px; }
+    .mg-qs { border-top: 1px solid var(--line); }
+    .mg-q { border-bottom: 1px solid var(--line); }
+    .mg-q summary { list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 0; font-size: 14.5px; font-weight: 700; line-height: 1.35; cursor: pointer; }
+    .mg-q summary::-webkit-details-marker { display: none; }
+    .mg-q summary::after { content: "+"; flex: 0 0 auto; font-size: 22px; font-weight: 400; line-height: 1; color: var(--ink); }
+    .mg-q[open] summary::after { content: "–"; }
+    .mg-a { display: grid; gap: 8px; padding: 0 0 14px; }
+    .mg-a p { margin: 0; font-size: 14px; line-height: 1.55; color: var(--text); }
+    .mg-a .r-checks { margin: 0; }
+    .mg-a .r-ct-link { font-size: 13.5px; font-weight: 800; color: var(--plum); text-decoration: none; }
+
+    .mg-voices { margin-top: 44px; display: grid; gap: 0; }
+    .mg-voices h2 { margin-bottom: 6px; }
+    .mg-voices figure { margin: 0; padding: 14px 0; border-bottom: 1px solid var(--line); display: grid; gap: 5px; }
+    .mg-voices blockquote { margin: 0; font-family: var(--display); font-size: 16px; line-height: 1.4; font-weight: 700; color: var(--ink); }
+    .mg-voices figcaption { font-size: 12.5px; color: var(--muted); }
+
+    .mg-tiers { margin-top: 44px; display: grid; gap: 12px; }
+    .mg .r-tier { box-shadow: none; background: linear-gradient(#fff, #fff) padding-box, linear-gradient(var(--line), var(--line)) border-box; }
+
+    .mg-bar { left: 50%; right: auto; bottom: calc(10px + env(safe-area-inset-bottom)); width: min(calc(100% - 24px), 400px); padding: 0; background: none; border: 0; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; transform: translate(-50%, 140%); }
+    .mg-bar.show { transform: translate(-50%, 0); }
+    .mg-bar-in { display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 7px 7px 7px 9px; border-radius: 18px; background: #fff; box-shadow: 0 10px 30px rgba(31, 18, 51, .16), 0 0 0 1px rgba(31, 18, 51, .06); }
+    .mg-bar-in img { width: 40px; height: 40px; object-fit: contain; border-radius: 10px; background: #f6f4f8; }
+    .mg-bar-txt { min-width: 0; display: grid; text-align: left; }
+    .mg-bar-txt b { font-size: 13px; line-height: 1.25; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--ink); }
+    .mg-bar-txt strong { font-family: var(--display); font-size: 15px; font-weight: 800; color: var(--ink); font-variant-numeric: tabular-nums; }
+    .mg-bar .m-btn { min-height: 42px; width: auto; padding: 0 20px; border-radius: 99px; }
+
+
+    .mg-sub { margin: 0; font-family: var(--display); font-size: 18px; font-weight: 700; color: var(--plum-deep); }
+    .mg-facts { margin: 6px 0 0; font-size: 13px; font-weight: 700; color: var(--muted); }
+    .mg-wink { margin: 0; font-size: 13px; font-style: italic; color: var(--muted); }
+    .mg-hero-vid { width: 100%; margin-top: 10px; }
+    .mg-block { margin-top: 44px; display: grid; gap: 10px; }
+    .mg-block > p { margin: 0; font-size: 14.5px; line-height: 1.55; color: var(--text); }
+    .mg-h3 { margin: 10px 0 0; font-family: var(--display); font-size: 16px; font-weight: 800; }
+    .mg-steps { margin-top: 28px; display: grid; gap: 22px; }
+    .mg-step { display: grid; gap: 10px; }
+    .mg-step img { width: 100%; aspect-ratio: 4/3; object-fit: cover; border-radius: 18px; background: #f6f4f8; display: block; }
+    .mg-num { display: block; font-family: var(--display); font-size: 13px; font-weight: 800; color: var(--plum); letter-spacing: .04em; }
+    .mg-step h3, .mg-mats h3, .mg-tcard h3 { margin: 2px 0 4px; font-family: var(--display); font-size: 19px; line-height: 1.25; font-weight: 800; letter-spacing: -.015em; color: var(--ink); }
+    .mg-step p, .mg-mats p, .mg-tcard p { margin: 0; font-size: 14px; line-height: 1.5; color: var(--text); }
+    .mg-mats { display: grid; gap: 18px; margin-top: 6px; }
+    .mg-mats figure { margin: 0; display: grid; gap: 10px; }
+    .mg-mats img { width: 100%; aspect-ratio: 4/3; object-fit: cover; border-radius: 18px; background: #f6f4f8; display: block; }
+    .mg-mats figcaption { display: grid; gap: 4px; }
+    .mg-skills { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .mg-skills div { padding: 12px; border-radius: 14px; background: #f4f2f6; display: grid; gap: 3px; }
+    .mg-skills b { font-size: 14px; color: var(--ink); }
+    .mg-skills span { font-size: 12.5px; line-height: 1.4; color: var(--muted); }
+    .mg-box { margin: 4px 0 0; display: grid; gap: 10px; }
+    .mg-box div { display: grid; gap: 1px; }
+    .mg-box dt { font-weight: 800; font-size: 14.5px; color: var(--ink); }
+    .mg-box dd { margin: 0; font-size: 14px; line-height: 1.5; color: var(--text); }
+    .mg-exact { border-top: 1px solid var(--line); }
+    .mg-build { margin-top: 44px; display: grid; gap: 14px; }
+    .mg-buy { display: grid; gap: 12px; padding: 14px; border-radius: 20px; background: #fff; box-shadow: 0 0 0 1px var(--line), 0 18px 40px rgba(31, 18, 51, .07); }
+    .mg-pname { margin: 4px 0 0; font-family: var(--display); font-size: 18px; line-height: 1.3; font-weight: 800; }
+    .mg-pdesc { margin: 0; font-size: 14px; line-height: 1.5; color: var(--muted); }
+    .mg-price-l { justify-content: flex-start; margin: 0; }
+    .mg-extras { margin: 0; font-size: 12.5px; font-weight: 700; color: var(--muted); }
+    .mg-mat-grid button { display: grid; gap: 1px; align-content: center; padding: 7px 5px; line-height: 1.2; }
+    .mg-mat-grid b { font-size: 12.5px; }
+    .mg-mat-grid small { font-size: 10.5px; font-weight: 500; color: var(--muted); }
+    .mg-hint { font-size: 12.5px; font-weight: 500; color: var(--muted); }
+    .mg-buy .mg-cta { width: 100%; min-width: 0; }
+    .mg-trust { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; font-size: 13px; color: var(--muted); }
+    .mg-vlead { margin: 0 0 6px; font-size: 14.5px; line-height: 1.55; color: var(--text); }
+    .mg-score { margin: 0 0 4px; font-size: 13.5px; color: var(--muted); }
+    .mg-score b { font-family: var(--display); font-size: 22px; color: var(--ink); margin-right: 4px; }
+    .mg-ghost { margin-top: 14px; min-height: 44px; border-radius: 99px; background: #fff; color: var(--plum-deep); box-shadow: inset 0 0 0 2px var(--plum); text-decoration: none; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 800; }
+    .mg-about .mg-media img { aspect-ratio: 4/3; }
+    .mg-pitch { display: grid; gap: 10px; }
+    .mg-tcard { padding: 14px; border-radius: 18px; background: #fff; box-shadow: 0 0 0 1px var(--line); display: grid; gap: 4px; }
+    .mg-tcard.on { box-shadow: 0 0 0 2px var(--plum), 0 14px 32px rgba(135, 84, 206, .14); }
+    .mg-kick { font-size: 11.5px; font-weight: 800; color: var(--plum); letter-spacing: .02em; }
+    .mg-tfoot { margin-top: 8px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .mg-tfoot strong { font-family: var(--display); font-size: 19px; font-weight: 800; color: var(--ink); }
+    .mg-tbtn { min-height: 38px; padding: 0 14px; border-radius: 99px; border: 2px solid var(--plum); background: #fff; color: var(--plum-deep); font-size: 13px; font-weight: 800; cursor: pointer; }
+    .mg-tbtn[aria-pressed="true"] { background: var(--plum); color: #fff; }
+    .mg-final { margin-top: 48px; padding: 22px 16px; border-radius: 20px; background: #f4f2f6; display: grid; gap: 8px; justify-items: center; text-align: center; }
+    .mg-final p { margin: 0; font-size: 14px; color: var(--muted); }
+    .mg-final .mg-cta { width: 100%; min-width: 0; margin-top: 6px; }
+    @media (min-width: 760px) {
+      .mg-row { grid-template-columns: 1fr 1fr; align-items: center; gap: 32px; }
+      .mg-row:nth-of-type(even) .mg-media { order: 2; }
+      .mg-press { margin-inline: 0; border-radius: 16px; }
+    }
     .r-bottom-in { max-width: 428px; margin: 0 auto; display: grid; grid-template-columns: auto 1fr; gap: 14px; align-items: center; }
     .r-bottom-price s { display: block; font-size: 12.5px; color: var(--muted); }
     .r-bottom-price strong { font-family: var(--display); font-size: 18px; font-weight: 800; letter-spacing: -.02em; color: var(--ink); white-space: nowrap; font-variant-numeric: tabular-nums; }
@@ -2707,16 +2854,17 @@
 
     const PROOF_MODULES = {
       fun: { q: T('Bude ji to bavit a zvládne to sama?', 'Bude nás to bavit a zvládneme to spolu?'), title: T('Podle jednoduchého návodu to zvládne úplně sama', 'Podle jednoduchého návodu to spolu zvládnete hravě'),
-        body: `${demoVideo}<p>${funText}</p>`, faq: `<p>${funText}</p>` },
+        media: demoVideo, text: `<p>${funText}</p>`, body: `${demoVideo}<p>${funText}</p>`, faq: `<p>${funText}</p>` },
       trust: { q: T('Využije to i po Vánocích?', 'Využijeme to i po Vánocích?'), title: T('Doplněk, který bude hrdě nosit i po Vánocích', 'Doplňky, které vám budou společné odpoledne připomínat'),
-        body: `<img src="${P}${handImg}" alt="Hotový doplněk v ruce" loading="lazy"><p>${trustText}</p>`, faq: `<p>${trustText}</p>` },
+        media: `<img src="${P}${handImg}" alt="Hotový doplněk v ruce" loading="lazy">`, text: `<p>${trustText}</p>`, body: `<img src="${P}${handImg}" alt="Hotový doplněk v ruce" loading="lazy"><p>${trustText}</p>`, faq: `<p>${trustText}</p>` },
       value: { q: T('Co přesně v dárkové krabičce dostane?', 'Co přesně v dárkové krabičce dostaneme?'), title: 'V krabičce je vše: dílky, náhradní díly i interaktivní knížka',
+        media: `<img src="${P}sada-krabicka.webp" alt="Dárková krabička Makeful" loading="lazy">`, text: `<ul class="r-checks">${contentsOf(v).map(x => `<li>${esc(x)}</li>`).join('')}</ul>`,
         body: `<img src="${P}sada-krabicka.webp" alt="Dárková krabička Makeful" loading="lazy"><ul class="r-checks">${contentsOf(v).map(x => `<li>${esc(x)}</li>`).join('')}</ul>`,
         faq: `<ul class="r-checks">${contentsOf(v).map(x => `<li>${esc(x)}</li>`).join('')}</ul>` },
       magic: { q: 'V čem je to jiné než běžné věci z obchodu?', title: 'Materiál, který mění barvu nebo svítí ve tmě. V obchodě ho nenajdete.',
-        body: `${magicMedia}<p>${magicText}</p>`, faq: `<p>${magicText}</p>` },
+        media: magicMedia, text: `<p>${magicText}</p>`, body: `${magicMedia}<p>${magicText}</p>`, faq: `<p>${magicText}</p>` },
       brand: { q: 'Kdo za projektem Makeful stojí?', title: 'Česká značka z Prahy, o které vysílala reportáž Česká televize',
-        body: `<p>${brandText}</p>${ctLink}`, faq: `<p>${brandText}</p>${ctLink}` }
+        media: '', text: `<p>${brandText}</p>${ctLink}`, body: `<p>${brandText}</p>${ctLink}`, faq: `<p>${brandText}</p>${ctLink}` }
     };
     let activeProofKeys = selectedObjections.length ? selectedObjections.slice() : ['fun', 'value'];
     if (secReact) activeProofKeys = [secReact.proof, ...activeProofKeys.filter(k => k !== secReact.proof)];
@@ -2734,119 +2882,222 @@
     const tiersToShow = showAllTiers ? [...coreTiers, ...extraTiers] : coreTiers;
     const tierName = TIER_NAMES[v] || PRODUCT_DATA[v].title;
 
+    const kitParts = vo ? [] : (PARTS[v] || []);
+    const hasW = kitParts.includes('wallet'), hasC = hasClutch(v), twoParts = hasW && hasC;
+    const many = !!TWO_PCS[v];
+    const heroItems = vo ? esc(tierDesc(v)) : [hasW ? 'Vlastní peněženka.' : '', hasC ? 'Psaníčko s jejím jménem.' : '', 'Materiály, které mění barvu na dotek nebo svítí ve tmě.'].filter(Boolean).join(' ');
+    const extrasLine = hasC ? 'Doprava zdarma · Personalizace zdarma · Dárkové balení v ceně' : 'Doprava zdarma · Dárkové balení v ceně';
+    const MAT_SUB = { [EFFECT.thermo]: 'Reaguje na teplo rukou', [EFFECT.glow]: 'Po nasvícení se rozzáří' };
+    const matQ = (part, n) => part === 'wallet' ? `${n}. Co bude umět její peněženka?` : (n > 1 ? `${n}. A co její psaníčko?` : `${n}. Co bude umět její psaníčko?`);
+    const TIER_PITCH = {
+      psanicko: { kick: 'První vlastní design', title: 'Moje první psaníčko', lead: 'Psaníčko, které ponese její jméno.', text: 'Vytvoří si svůj první vlastní módní doplněk a objeví, co dokážou chytré materiály.', btn: 'Vybrat psaníčko' },
+      balicek: { kick: 'Nejoblíbenější varianta', title: 'Malá módní designérka', lead: 'Dvakrát tolik tvoření.', text: `Za dalších ${fmt(PRICES.balicek.now - PRICES.psanicko.now)} si k vlastnímu psaníčku vytvoří i peněženku. Každá může mít úplně jinou superschopnost.`, btn: 'Chci oba doplňky' },
+      combo: { kick: 'Celý svět Makeful', title: 'Designérkou se vším všudy', lead: 'A co kdyby si to vyzkoušela i s opravdovou designérkou?', text: 'Pod stromečkem najde oba módní doplňky k sestavení a navíc voucher na živý kreativní workshop.', btn: 'Darovat i workshop' }
+    };
+    const pitchTiers = ['psanicko', 'balicek', 'combo'];
+    const moreTiers = ['penezenka', 'voucher', 'psanickoMD', 'balicek2', 'voucher488', 'voucher888'].filter(k => PRICES[k] && TIER_NAMES[k]);
+    const faqItems = [
+      ['Zvládne to opravdu sama?', 'Sada je navržená pro děti od 8 let. Dílky do sebe jednoduše zapadají a celým tvořením ji provede obrázkový návod. U mladších dětí můžete první kroky vyzkoušet společně.'],
+      ['Potřebujeme doma 3D tiskárnu?', 'Vůbec. Všechny dílky jsme už vytiskly za vás. Stačí otevřít krabičku a pustit se do tvoření.'],
+      ['Musím ještě něco dokoupit?', 'V krabičce najdete všechno potřebné k sestavení obou doplňků. Včetně náhradních dílků.'],
+      ['Je to opravdová peněženka a psaníčko?', 'Ano. Výsledkem jsou pružné módní doplňky, které může používat a nosit s sebou.'],
+      ['Jak funguje změna barvy?', 'Materiál reaguje na teplotu. Když ho zahřeje v dlani, změní barvu. Po ochlazení se postupně vrátí do původního odstínu.'],
+      ['Jak funguje svícení ve tmě?', 'Materiál stačí vystavit světlu. Ve tmě potom postupně uvolňuje nahromaděnou světelnou energii a září.'],
+      ['Můžu vybrat každému doplňku jiný materiál?', 'Ano. Peněženka může třeba svítit ve tmě a psaníčko měnit barvu na dotek. Vyberete jí tak dvě různé možnosti objevování.'],
+      ['Přijde dárek už zabalený?', 'Ano. Sadu vám pošleme v dárkové krabičce a přibalíme i mašličku. Vy už jen vyberete místo pod stromečkem.'],
+      ['Co když se jí dárek nebude líbit?', 'V pokladně si můžete za 22 Kč přidat prodloužené vrácení o 30 dní navíc, takže dárek v klidu vrátíte i po Vánocích.'],
+      ['Jak můžu zaplatit?', 'Kartou online (včetně Apple Pay a Google Pay), bankovním převodem i benefitními kartami Edenred a Up.']
+    ].map(([q, a], i) => `<details class="mg-q${i > 2 ? ' mg-extra' : ''}"${i > 2 ? ' hidden' : ''}><summary>${q}</summary><div class="mg-a"><p>${a}</p></div></details>`);
+    const cta = (cls = '') => `<button type="button" class="m-btn m-btn-grad mg-cta ${cls}" data-order>Darovat Makeful · ${money(now)} →</button>`;
+
     root.innerHTML = `${resultTop()}
-      <div class="r-wrap ${resetScroll ? 'stage-fade' : ''}">
+      <div class="r-wrap mg ${resetScroll ? 'stage-fade' : ''}">
 
-        <h1 class="r-h1">${esc(viaNoQuiz ? 'Dárek, který pod stromečkem nikdo jiný mít nebude.' : copy.h1)}</h1>
-        <p class="r-lead">${esc(viaNoQuiz ? 'Sama si z něj poskládá originální peněženku i psaníčko, které mění barvu na dotek.' : lead)}</p>
+        <section class="mg-hero" id="rOffer">
+          <h1 class="r-h1 mg-title">„To jsem si vyrobila sama!“</h1>
+          <p class="mg-sub">Dopřejte jí ten pocit.</p>
+          <p class="mg-desc">${heroItems}</p>
+          <p class="mg-desc">V jedné krabičce objeví, co všechno dokáže vytvořit vlastníma rukama.</p>
+          <p class="mg-note">Kousek módy. Trocha vědy. Spousta hrdosti.</p>
+          <div class="mg-media mg-hero-vid"><video class="r-vid mg-vid" muted loop playsinline preload="metadata" poster="${P}sada-zabava-poster.webp" src="assets/videos/sada-zabava.mp4"></video></div>
+          <p class="mg-facts">Od 8 let · Vyrobeno v Česku</p>
+          <div class="mg-price">
+            ${save > 0 ? `<s>${money(old)}</s>` : ''}
+            <strong data-price>${money(now)}</strong>
+          </div>
+          <p class="mg-ship">${hasC ? 'Doprava i personalizace zdarma.' : 'Doprava zdarma.'}</p>
+          <button type="button" class="m-btn m-btn-grad mg-cta" data-order data-main-cta>Chci jí udělat radost →</button>
+          <p class="mg-ship">Připravené rovnou pod stromeček.</p>
+          <p class="mg-wink">Pozor, možná vám bude chtít každých pět minut ukázat, jak to svítí.</p>
+        </section>
 
-        <section class="r-sec"><h2>Kreativní zábavná sada, ze které postaví 2 módní doplňky</h2><div class="r-box"><video class="r-vid r-vid-tall" muted loop playsinline preload="metadata" poster="${P}sada-zabava-poster.webp" src="assets/videos/sada-zabava.mp4"></video></div></section>
+        <section class="mg-press" aria-label="Napsali o nás">
+          <div><b>Česká televize</b></div>
+          <div><b>WIRED</b></div>
+          <div><b>Hospodářské noviny</b></div>
+        </section>
 
-        <section class="r-concept" aria-label="Jak to funguje">
-          <h2 class="r-concept-head">${T('Kreativní sada, ze které si sama poskládá originální doplněk', 'Kreativní sada, ze které si spolu poskládáte originální doplňky')}</h2>
-          <p class="r-concept-intro"><strong>Makeful</strong> je česká kreativní sada, která spojuje vlastní tvoření a moderní 3D tisk. Nepotřebujete lepidlo, nůžky ani vlastní 3D tiskárnu:</p>
-          <div class="r-steps">
-            <div class="r-step"><img src="${P}penezenka-${ps}-mesh.webp" alt="Rozložené ohebné 3D dílky" class="fit"><div><strong>${T('1. Rozbalí ohebné 3D dílky', '1. Rozbalíte ohebné 3D dílky')}</strong><span>${T('V dárkové krabičce najde měkké, pružné dílky vyrobené v Česku.', 'V dárkové krabičce najdete měkké, pružné dílky vyrobené v Česku.')}</span></div></div>
-            <div class="r-step"><img src="${P}${doneImg}" alt="Hotový doplněk" class="fit"><div><strong>${T('2. Sama si poskládá vlastní doplněk', '2. Spolu si poskládáte vlastní doplňky')}</strong><span>${T('Dílky se do sebe jednoduše spojují. Vznikne opravdová peněženka nebo psaníčko, které nosí.', 'Dílky se do sebe jednoduše spojují. Vzniknou opravdové doplňky, které budete nosit.')}</span></div></div>
-            <div class="r-step"><img src="${P}sada-knizka.webp" alt="Interaktivní knížka Budoucnost módy"><div><strong>3. Materiál reaguje na dotek + knížka</strong><span>${T('Doplněk mění barvu nebo svítí ve tmě a interaktivní knížka ji zabaví úkoly na další týdny.', 'Doplněk mění barvu nebo svítí ve tmě a interaktivní knížka vás zabaví úkoly na další týdny.')}</span></div></div>
+        <section class="mg-block r-reveal">
+          <h2>${twoParts ? 'Jedna krabička. Dva módní doplňky. Spousta objevování.' : 'Jedna krabička. Vlastní módní doplněk. Spousta objevování.'}</h2>
+          <p>Co se stane, když se móda potká s 3D tiskem a chytrými materiály? Vznikne Makeful.</p>
+          <p>Česká kreativní sada, se kterou si vyzkouší práci módní designérky, objeví neobvyklé vlastnosti materiálů a vytvoří něco, co může každý den nosit.</p>
+          <p>Všechno potřebné už najde uvnitř.</p>
+          <a class="mg-link" href="#rHow">Ukažte mi, jak to funguje ↓</a>
+        </section>
+
+        <section class="mg-steps r-reveal" id="rHow">
+          <div class="mg-step"><img src="${P}penezenka-${ps}-mesh.webp" alt="Ohebné 3D dílky ve tvaru květin" loading="lazy"><div><span class="mg-num">01</span><h3>Rozbalí budoucnost.</h3><p>Měkké, ohebné dílky ve tvaru květin. Vytištěné na 3D tiskárnách v Česku. Materiál, který ji překvapí už při prvním doteku.</p></div></div>
+          <div class="mg-step"><img src="${P}${doneImg}" alt="Hotový doplněk" loading="lazy"><div><span class="mg-num">02</span><h3>Zacvakne. Spojí. Vytvoří.</h3><p>Květinu po květině vzniká její vlastní ${twoParts ? 'peněženka a psaníčko' : hasW ? 'peněženka' : 'psaníčko'}. Jednoduchý návod ji provede celým tvořením.</p></div></div>
+          <div class="mg-step"><img src="${P}${isWallet ? 'psanicko' : 'penezenka'}-svitici-efekt.webp" alt="Materiál svítí ve tmě" loading="lazy"><div><span class="mg-num">03</span><h3>A teď zhasněte.</h3><p>Některé materiály se rozzáří ve tmě. Jiné promění barvu pod teplem jejích prstů. A právě tady začíná to největší objevování.</p></div></div>
+        </section>
+
+        <section class="mg-block r-reveal" id="rMat">
+          <h2>Tohle obyčejná látka neumí.</h2>
+          <p>Materiály, které reagují na světlo i teplo. Technologie, kterou si může vzít do ruky.</p>
+          <div class="mg-mats">
+            <figure><img src="${P}${isWallet ? 'penezenka' : 'psanicko'}-termo-efekt.webp" alt="Materiál mění barvu na dotek" loading="lazy"><figcaption><h3>Mění barvu na dotek</h3><p>Stačí přiložit dlaň. Teplo jejích prstů začne měnit barvu materiálu. Otisk se postupně vytratí a ona může začít znovu.</p><p class="mg-wink">Kolikrát myslíte, že to zkusí?</p></figcaption></figure>
+            <figure><img src="${P}${isWallet ? 'penezenka' : 'psanicko'}-svitici-efekt.webp" alt="Materiál svítí ve tmě" loading="lazy"><figcaption><h3>Svítí ve tmě</h3><p>Nechte materiál chvíli na světle. Potom zhasněte. Její vlastní módní doplněk se rozzáří.</p><p class="mg-wink">Možná poprvé bude chtít sama zhasnout.</p></figcaption></figure>
+            <figure><img src="${P}${isWallet ? 'penezenka-cerne-hero' : 'psanicko-cerne-predek'}.webp" alt="Černý materiál" loading="lazy"><figcaption><h3>Nadčasová černá</h3><p>Pro malé i velké milovnice minimalistického designu. Černá, kterou snadno sladí se svým oblíbeným outfitem.</p></figcaption></figure>
+          </div>
+          ${vo ? '' : `<a class="mg-link" href="#rBuild">Vybrat její materiál →</a>`}
+        </section>
+
+        <section class="mg-row r-reveal">
+          <div class="mg-media">${demoVideo.replace('r-vid r-vid-tall', 'r-vid mg-vid')}</div>
+          <div class="mg-text">
+            <h2>Vy jí dáte krabičku. Ona zvládne zbytek.</h2>
+            <p>Dílky jsou navržené tak, aby do sebe jednoduše zapadaly. Stačí je postupně spojovat podle obrázkového návodu.</p>
+            <ul class="r-checks"><li>Bez lepidla</li><li>Bez stříhání</li><li>Bez šití</li><li>Bez vlastní 3D tiskárny</li><li>Vhodné od 8 let</li></ul>
+            <p class="mg-wink">A vy si zatím můžete dopít kávu. Ještě teplou.</p>
           </div>
         </section>
 
-        ${primaryProofs.map(b => `<section class="r-sec r-reveal"><h2>${esc(b.title)}</h2><div class="r-box">${b.body}</div></section>`).join('')}
+        <section class="mg-block r-reveal">
+          <h2>Bude si hrát. A přitom objevovat, jak funguje svět.</h2>
+          <p>Jak může materiál měnit barvu? Dá se oblečení vytisknout na tiskárně? A z čeho budeme vyrábět módu za dvacet let?</p>
+          <p>Společně s Makeful se vydá do světa budoucnosti. V interaktivní knížce ji čeká osm kreativních úkolů a skutečné vzorky neobvyklých materiálů, které může zkoumat vlastníma rukama.</p>
+          <h3 class="mg-h3">Co si při tvoření vyzkouší?</h3>
+          <div class="mg-skills">
+            <div><b>Kreativitu</b><span>Promění jednotlivé dílky ve vlastní módní doplněk.</span></div>
+            <div><b>Technické myšlení</b><span>Objeví principy 3D tisku a fungování chytrých materiálů.</span></div>
+            <div><b>Trpělivost a soustředění</b><span>Krok za krokem vytvoří něco, co má skutečné využití.</span></div>
+            <div><b>Samostatnost</b><span>Zažije radost z toho, že něco dokázala vlastníma rukama.</span></div>
+          </div>
+        </section>
 
+        <section class="mg-block r-reveal">
+          <h2>Co všechno se vejde do jedné krabičky?</h2>
+          <div class="mg-media"><img src="${P}sada-krabicka.webp" alt="Dárková krabička Makeful" loading="lazy"></div>
+          <dl class="mg-box">
+            ${vo ? '' : `<div><dt>${twoParts ? 'Dvě vlastní módní díla.' : 'Vlastní módní dílo.'}</dt><dd>${twoParts ? 'Peněženka a psaníčko, které si sama sestaví.' : hasW ? 'Peněženka, kterou si sama sestaví.' : 'Psaníčko, které si sama sestaví.'}</dd></div>`}
+            ${hasC ? `<div><dt>Její jméno.</dt><dd>Psaníčko jí zdarma personalizujeme. Aby bylo od první chvíle opravdu její.</dd></div>` : ''}
+            <div><dt>Materiály budoucnosti.</dt><dd>Pět skutečných vzorků 3D tištěných materiálů k prozkoumání.</dd></div>
+            <div><dt>Osm kreativních výzev.</dt><dd>Interaktivní knížka, ke které se může vracet i po dokončení ${twoParts ? 'obou doplňků' : 'doplňku'}.</dd></div>
+            ${vo ? '' : `<div><dt>Všechno pro bezstarostné tvoření.</dt><dd>Návod, spojovací prvky i náhradní dílky pro případ, že se nějaká květinka zatoulá.</dd></div>`}
+            <div><dt>A samozřejmě krásná dárková krabička.</dt><dd>Stačí přidat mašličku. Tu vám také přibalíme.</dd></div>
+          </dl>
+          <details class="mg-q mg-exact"><summary>Zobrazit přesný obsah balení</summary><div class="mg-a"><ul class="r-checks">${contentsOf(v).map(x => `<li>${esc(x)}</li>`).join('')}</ul></div></details>
+        </section>
 
-        <section class="r-sec r-reveal" id="rOffer">
-          <h2>${T('Originální sada pro vaši výjimečnou dceru', 'Originální sada pro vaše společné tvoření')}</h2>
-          <div class="r-card">
-            <div class="r-gal-wrap${matFlash ? ' flash' : ''}">
-              <div class="r-gallery" id="rGal">${slides.map((s, i) => `<div><img src="${esc(s.src)}" alt="${esc(tierName)}" ${i > 0 ? 'loading="lazy"' : ''}></div>`).join('')}</div>
+        <section class="mg-build r-reveal" id="rBuild">
+          <h2>Vytvořte jí dárek, který bude opravdu její.</h2>
+          <div class="mg-buy">
+            <div class="mg-stage${matFlash ? ' flash' : ''}">
+              <div class="r-gallery mg-gal" id="rGal">${slides.map((s, i) => `<div><img src="${esc(s.src)}" alt="${esc(tierName)}" loading="lazy"></div>`).join('')}</div>
               ${save > 0 ? `<span class="r-save-ribbon">Sleva ${fmt(save)}</span>` : ''}
             </div>
-            <div class="r-thumbs">${slides.map((s, i) => `<button type="button" class="${i === 0 ? 'on' : ''}" data-slide="${i}" aria-label="Fotka ${i + 1}"><img src="${esc(s.src)}" alt=""></button>`).join('')}</div>
+            ${slides.length > 1 ? `<div class="mg-dots">${slides.map((s, i) => `<button type="button" class="${i === 0 ? 'on' : ''}" data-slide="${i}" aria-label="Fotka ${i + 1}"></button>`).join('')}</div>` : ''}
+            <h3 class="mg-pname">Makeful · ${esc(tierName)}</h3>
+            <p class="mg-pdesc">${esc(tierDesc(v))}</p>
+            <div class="mg-price mg-price-l">${save > 0 ? `<s>${money(old)}</s>` : ''}<strong data-price>${money(now)}</strong></div>
+            <p class="mg-extras">${extrasLine}</p>
 
-            <div class="r-card-body">
-              <div>
-                <h3>${esc(tierName)}</h3>
-                <p class="r-card-desc">${esc(tierDesc(v))}</p>
-              </div>
-              <div class="r-price-line">
-                ${save > 0 ? `<s>${money(old)}</s>` : ''}
-                <strong data-price>${money(now)}</strong>
-                ${save > 0 ? `<span>Ušetříte ${fmt(save)}</span>` : ''}
-              </div>
+            ${kitParts.map((part, idx) => `
+              <div class="mg-opt">
+                <span class="r-mat-lbl">${matQ(part, idx + 1)}</span>
+                <div class="r-mat-grid mg-mat-grid">
+                  ${[EFFECT.thermo, EFFECT.glow, EFFECT.black].map(m => `
+                    <button type="button" data-part="${part}" data-mat="${esc(m)}" aria-pressed="${materialFor(part) === m}"><b>${esc(m === EFFECT.black ? 'Elegantní černá' : MAT[m].short)}</b><small>${esc(MAT_SUB[m] || (part === 'wallet' ? 'Hodí se ke všemu' : 'Nadčasový design'))}</small></button>`).join('')}
+                </div>
+              </div>`).join('')}
 
-              ${vo ? '' : (PARTS[v] || []).map(part => `
-                <div>
-                  <span class="r-mat-lbl">Výběr materiálu pro ${part === 'wallet' ? 'peněženku' : 'psaníčko'}</span>
-                  <div class="r-mat-grid">
-                    ${[EFFECT.thermo, EFFECT.glow, EFFECT.black].map(m => `
-                      <button type="button" data-part="${part}" data-mat="${esc(m)}" aria-pressed="${materialFor(part) === m}">
-                        ${esc(MAT[m].short)}
-                      </button>`).join('')}
-                  </div>
-                </div>`).join('')}
+            ${hasC ? `
+              <label class="r-name-box mg-opt">
+                <span>${kitParts.length + 1}. ${many ? 'Jak se jmenují vaše malé designérky?' : 'Jak se jmenuje vaše malá designérka?'}</span>
+                <input id="rNameInp" type="text" maxlength="60" autocomplete="off" autocapitalize="words" value="${esc(state.name || '')}" placeholder="${many ? 'Například Ema a Klára' : 'Například Sofie'}">
+                <small class="mg-hint">${many ? 'Jejich jména přidáme na psaníčka zdarma.' : 'Její jméno přidáme na psaníčko zdarma.'}</small>
+              </label>` : ''}
 
-              ${hasClutch(v) ? `
-                <label class="r-name-box">
-                  <span>${TWO_PCS[v] ? 'Jména na psaníčka (zdarma)' : 'Jméno dcery na psaníčko (zdarma)'}</span>
-                  <input id="rNameInp" type="text" maxlength="60" autocomplete="off" autocapitalize="words" value="${esc(state.name || '')}" placeholder="${TWO_PCS[v] ? 'Např. Ema a Klára' : 'Např. Anička'}">
-                </label>` : ''}
-
-              <button type="button" class="m-btn m-btn-grad" data-order data-main-cta>${save > 0 ? `Koupit se slevou ${fmt(save)} →` : 'Koupit →'}</button>
-              <p class="r-mini r-mini-ic">${ic('truck')}${esc(DELIVERY_LINE[delivery] || DELIVERY_LINE.christmas)}</p>
-              ${intent === 'consider' ? `<button type="button" class="m-link" data-later style="padding:4px 0">Zatím si jen dělám přehled: poslat výběr na e-mail</button>` : ''}
-            </div>
+            ${cta()}
+            <ul class="mg-trust"><li>🎁 Připravené rovnou pod stromeček</li><li>🇨🇿 Navrženo a vyrobeno v Česku</li><li>🚚 Doprava zdarma</li></ul>
+            ${intent === 'consider' && !QUIZ_OFF ? `<button type="button" class="m-link mg-later" data-later>Uložit dárek na později</button>` : ''}
           </div>
         </section>
 
-        <div class="r-proof r-reveal">
-          <div class="r-proof-top">
-            <span><span class="r-stars">★★★★★</span> 9/10 spokojenost rodičů</span>
-            <span class="r-proof-cz">Česká značka</span>
-          </div>
-          <p>„Naši Aničku to hrozně moc bavilo, nemohla o tom přestat mluvit!“</p>
-          <div class="r-media-bar">
-            <span>Znáte z ČT :D · Wired · HN</span>
-            <a href="https://decko.ceskatelevize.cz/video/i1151928" target="_blank" rel="noopener">Reportáž ČT ▶</a>
-          </div>
-        </div>
+        <section class="mg-voices r-reveal" id="rVoices">
+          <h2>Nejradši máme, když se jim nechce přestat.</h2>
+          <p class="mg-vlead">Radost z prvního spojeného dílku. Překvapení, když materiál změní barvu. A hrdost, když je hotovo. Právě pro tyhle okamžiky Makeful vzniklo.</p>
+          <p class="mg-score"><b>9/10</b> spokojenost s programy Makeful</p>
+          <figure><blockquote>„Naši Aničku to hrozně moc bavilo, nemohla o tom přestat mluvit!“</blockquote><figcaption>Spokojená zákaznice</figcaption></figure>
+          <figure><blockquote>„Jste super!!! Dozvěděla a naučila jsem se tady hodně nových věcí a za to vám děkuju!🩷🩷“</blockquote><figcaption>Spokojená zákaznice</figcaption></figure>
+          <figure><blockquote>„Pokračujte v tom a chtěla bych aby to byl kroužek“</blockquote><figcaption>Spokojená zákaznice</figcaption></figure>
+          <a class="m-btn mg-ghost" href="https://decko.ceskatelevize.cz/video/i1151928" target="_blank" rel="noopener">Podívat se na reportáž České televize ▶</a>
+        </section>
 
-        <section class="r-sec r-reveal">
-          <h2>${T('Na rozdíl od běžných dárků ji tohle opravdu chytne', 'Na rozdíl od běžných dárků vás tohle opravdu spojí')}</h2>
-          <div class="r-vs">
-            <div class="r-vs-no"><span class="r-vs-head">Běžné dárky a pokusy</span><ul>${copy.vsNo.map(x => `<li>${x}</li>`).join('')}</ul></div>
-            <div class="r-vs-yes"><span class="r-vs-head">Kreativní sada Makeful</span><ul>${copy.vsYes.map(x => `<li>${x}</li>`).join('')}</ul></div>
+        <section class="mg-row mg-about r-reveal">
+          <div class="mg-media"><img src="${P}o-nas-tvoreni-ve-studiu.webp" alt="Ve studiu Makeful" loading="lazy"></div>
+          <div class="mg-text">
+            <h2>Technologie sluší i holkám.</h2>
+            <p>Jsme dvě zakladatelky z Prahy, které spojuje láska k designu, tvoření a novým technologiím.</p>
+            <p>Makeful jsme vytvořily, abychom holkám ukázaly, co všechno mohou vlastníma rukama dokázat. Že mohou navrhovat, experimentovat, objevovat a vytvářet věci, které ještě včera existovaly jen v jejich představách.</p>
+            <p>Každou sadu navrhujeme a vyrábíme v Česku. Od prvního digitálního návrhu až po poslední dílek v dárkové krabičce.</p>
+            <p>A třeba právě u naší krabičky začne příběh budoucí designérky, architektky nebo inženýrky.</p>
           </div>
         </section>
 
-        <section class="r-sec r-reveal">
-          <h2>Další informace před nákupem</h2>
-          ${secondaryProofs.map(b => `<details class="r-details"><summary>${esc(b.q)}</summary><div class="r-details-body">${b.faq}</div></details>`).join('')}
-          <details class="r-details"><summary>Co když se jí dárek nebude líbit?</summary><p>V pokladně si můžete za 22 Kč přidat prodloužené vrácení o 30 dní navíc, takže dárek v klidu vrátíte i po Vánocích.</p></details>
-          <details class="r-details"><summary>Jak můžu zaplatit?</summary><p>Kartou online (včetně Apple Pay a Google Pay), bankovním převodem i benefitními kartami Edenred a Up.</p></details>
-        </section>
-
-        <section class="r-sec r-reveal" id="rTiers">
-          <h2>Vyberte si menší, nebo větší variantu</h2>
-          <div class="r-tiers">
-            ${tiersToShow.map(k => `<button type="button" class="r-tier" data-var="${k}" aria-pressed="${k === v}">
+        <section class="mg-tiers r-reveal" id="rTiers">
+          <h2>Kolik objevování jí chcete darovat?</h2>
+          <div class="mg-pitch">
+            ${pitchTiers.map(k => { const t = TIER_PITCH[k]; return `<div class="mg-tcard${k === v ? ' on' : ''}">
+              <span class="mg-kick">${t.kick}</span>
+              <h3>${t.title}</h3>
+              <p><b>${esc(t.lead)}</b> ${esc(t.text)}</p>
+              <div class="mg-tfoot"><strong>${money(PRICES[k].now)}</strong><button type="button" class="mg-tbtn" data-var="${k}" aria-pressed="${k === v}">${k === v ? 'Vybráno ✓' : t.btn}</button></div>
+            </div>`; }).join('')}
+          </div>
+          ${showAllTiers ? `<div class="r-tiers">${moreTiers.map(k => `<button type="button" class="r-tier" data-var="${k}" aria-pressed="${k === v}">
               <img src="${heroOf(k)}" alt="" loading="lazy">
               <span><strong>${esc(TIER_NAMES[k])}</strong><small>${esc(tierDesc(k))}</small></span>
               <span class="r-tier-price">${PRICES[k].old > PRICES[k].now ? `<s>${money(PRICES[k].old)}</s>` : ''}<b>${money(PRICES[k].now)}</b></span>
-            </button>`).join('')}
-          </div>
-          <button type="button" class="m-link" data-more-tiers>${showAllTiers ? 'Skrýt doplňkové varianty' : 'Zobrazit i sadu od 888 Kč, vouchery a sady pro dvě ↓'}</button>
+            </button>`).join('')}</div>` : ''}
+          <button type="button" class="mg-link" data-more-tiers>${showAllTiers ? 'Skrýt další varianty' : 'Zobrazit i sadu od 888 Kč, vouchery a sady pro dvě ›'}</button>
         </section>
 
-        <p class="r-mini r-footer">Potřebujete poradit? Zavolejte <a href="tel:+420735820576">735 820 576</a>${QUIZ_OFF ? '' : ' · <button type="button" data-restart>Projít průvodce znovu</button>'}</p>
+        <section class="mg-faq r-reveal">
+          <h2>Ještě vás něco zajímá?</h2>
+          <div class="mg-qs">${faqItems.join('')}</div>
+          <button type="button" class="mg-link mg-all" data-faq-all>Zobrazit vše ›</button>
+        </section>
+
+        <section class="mg-final r-reveal">
+          <h2>Letos jí pod stromeček schovejte kousek budoucnosti.</h2>
+          <p>Mašličku dodáme my. Překvapení zařídí ona.</p>
+          ${cta()}
+        </section>
+
+        <p class="r-mini r-footer">Váháte? Rády vám s výběrem pomůžeme. <a href="tel:+420735820576">735 820 576</a>${QUIZ_OFF ? '' : ' · <button type="button" data-restart>Projít průvodce znovu</button>'}</p>
       </div>
 
-      <div class="r-bottom" id="rBottom">
-        <div class="r-bottom-in">
-          <div class="r-bottom-price">${old > now ? `<s>${money(old)}</s>` : ''}<strong data-price>${money(now)}</strong></div>
-          <button type="button" class="m-btn m-btn-grad" data-order>Koupit →</button>
+      <div class="r-bottom mg-bar" id="rBottom">
+        <div class="mg-bar-in">
+          <img src="${esc((slides[0] || {}).src || heroOf(v))}" alt="">
+          <span class="mg-bar-txt"><b>${esc(tierName)}</b><strong data-price>${money(now)}</strong></span>
+          <button type="button" class="m-btn m-btn-grad" data-order>Darovat Makeful</button>
         </div>
       </div>`;
+
+    const allBtn = root.querySelector('[data-faq-all]');
+    if (allBtn) allBtn.onclick = () => { root.querySelectorAll('.mg-extra').forEach(d => d.hidden = false); allBtn.remove(); };
 
     // Cena se po změně varianty dopočítá před očima
     root.querySelectorAll('[data-price]').forEach(el => countUp(el, shownPrice, now));
@@ -2997,8 +3248,8 @@
       primaryPain = 'none'; intent = 'consider'; budget = BUDGET.high; delivery = 'christmas'; selectedObjections = []; ratings = {};
       runSynthesis({
         noQuiz: true,
-        title: 'Hledáme neobyčejný dárek pro vaši kreativní holčičku…',
-        rows: ['Hledáme: dárek, který nikdo jiný mít nebude', 'Ověřujeme: zvládne to sama, bez pomoci dospělého', 'Vybíráme: kreativní balíček pod stromeček'],
+        title: 'Co kdyby letos dostala něco, co ještě nikdy neviděla?',
+        rows: ['Něco, co probudí její zvědavost.', 'Něco, co dokáže vytvořit sama.', 'Něco, co bude s hrdostí nosit.', 'Máme pro ni něco výjimečného.'],
         dur: 3200
       });
     } else {
