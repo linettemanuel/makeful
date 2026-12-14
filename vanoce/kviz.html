@@ -2624,6 +2624,8 @@
         if (opts.noQuiz) window.__mfDirect = true; // bez kvízu: žádný lead (quiz_direct místo quiz_completed + quiz_lead)
         window.__mfQuizSend?.('result', opts.noQuiz ? 'bez kvízu: nabídka' : intent === 'buy' ? 'přímá nabídka' : 'personalizovaná nabídka');
         track('result', intent);
+        // Kvíz je vypnutý: po animaci rovnou na hlavní prodejní stránku (index.html)
+        if (QUIZ_OFF && opts.noQuiz) { const q = new URLSearchParams(location.search); [...q.keys()].filter(k => !/^(mfid|lang|utm_[a-z]+|fbclid|gclid)$/.test(k)).forEach(k => q.delete(k)); const qs = q.toString(); setTimeout(() => location.replace('./' + (qs ? '?' + qs : '')), REDUCE ? 150 : 450); return; }
         setTimeout(() => { renderResultCard(); setView('resultScreen'); }, REDUCE ? 0 : 250);
       }
     }
