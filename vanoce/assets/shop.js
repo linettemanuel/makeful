@@ -63,7 +63,7 @@ let cart=loadCart();
 let activeVariant='';
 let activeItemId='';
 const galleryControllers=new Map();
-function ordersOpen(now=new Date()){return now.getTime()<Date.parse('2026-12-16T00:00:00+01:00');}
+function ordersOpen(now=new Date()){return now.getTime()<Date.parse('2026-12-18T00:00:00+01:00');}
 // Jméno na psaníčko je zdarma bez termínu.
 function personalizationAvailable(){return true;}
 function money(v){return new Intl.NumberFormat('cs-CZ',{minimumFractionDigits:Number.isInteger(v)?0:2,maximumFractionDigits:2}).format(v)+' Kč';}
@@ -130,7 +130,7 @@ function mfItems(list){return list.map(i=>({item_id:i.variant,item_name:LABELS[i
 function mfValue(list){return list.reduce((n,i)=>n+PRICES[i.variant]*i.qty,0);}
 function addToCart(variant,qty=1,options={}){
   if(!Object.hasOwn(PRICES,variant))return;
-  if(!ordersOpen()){showCartStatus('Vánoční objednávky jsme uzavřeli 15. prosince.');return;}
+  if(!ordersOpen()){showCartStatus('Vánoční objednávky jsme uzavřeli 17. prosince.');return;}
   if(!Number.isInteger(qty)||qty<1||qty>100)return;
   if(cart.reduce((n,i)=>n+i.qty,0)+qty>100){showCartStatus('Do jedné objednávky lze přidat nejvýše 100 kusů. Pro větší množství nám napište na '+MAIL_TO+'.');return;}
   const next={...newItem(variant),qty};
@@ -221,7 +221,7 @@ function updateOrderUI(sync=true){
   const qtyInput=document.getElementById('order-qty');
   qtyInput.setCustomValidity(count>100?'Do jedné objednávky lze vložit nejvýše 100 kusů celkem.':'');
   const closed=!ordersOpen();const notice=document.getElementById('order-deadline-notice');notice.hidden=!closed;
-  if(closed)notice.textContent='Vánoční objednávky jsme uzavřeli 15. prosince 2026. Pokud něco potřebujete, napište nám na hello@make-ful.com.';
+  if(closed)notice.textContent='Vánoční objednávky jsme uzavřeli 17. prosince 2026. Pokud něco potřebujete, napište nám na hello@make-ful.com.';
   document.querySelector('[type="submit"]').disabled=closed||orderSubmissionStarted;
 }
 // Doplňky v košíku podle toho, co v něm je (stejné nabídky jako v kvízu)
@@ -367,13 +367,13 @@ function showOrderResult(html,tone='info'){
 function finishSuccessfulOrder(){cart=[];saveCart();try{sessionStorage.removeItem('makeful-bc-sent');localStorage.removeItem(CART_PROMO_KEY);localStorage.removeItem('makeful-quiz-offer-2026')}catch{}clearOrderDraft();updateOrderUI(false);}
 const ORDER_ERRORS={
   retry:()=>'Objednávku se teď nepodařilo uložit. Zkuste ji prosím za chvíli odeslat znovu.',
-  closed:()=>'Vánoční objednávky jsme uzavřeli 15. prosince 2026. Pokud něco potřebujete, napište nám na '+MAIL_TO+'.',
+  closed:()=>'Vánoční objednávky jsme uzavřeli 17. prosince 2026. Pokud něco potřebujete, napište nám na '+MAIL_TO+'.',
   invalid:()=>'Objednávku se nepodařilo ověřit. Zkontrolujte prosím kontaktní údaje (e-mail, telefon, PSČ) a obsah košíku a zkuste to znovu.',
   payment_unavailable:()=>'Platební bránu se teď nepodařilo připravit. Zkuste to prosím za chvíli znovu, nebo zvolte platbu převodem.'
 };
 async function submitOrder(e){
   e.preventDefault();if([...document.querySelectorAll('[data-cart-qty]')].some(input=>!input.reportValidity()))return;updateOrderUI();clearTimeout(draftSaveTimer);
-  if(!ordersOpen()){alert('Objednávky jsme přijímali do 15. prosince 2026. Napište nám prosím e-mailem.');return;}
+  if(!ordersOpen()){alert('Objednávky jsme přijímali do 17. prosince 2026. Napište nám prosím e-mailem.');return;}
   const form=document.getElementById('order-form');if(!form.reportValidity())return;
   if(!cart.length){alert('Vyberte prosím dáreček do košíku.');return;}
   const status=document.getElementById('success-message');status.style.display='block';

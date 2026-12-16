@@ -1701,3 +1701,20 @@ footer address {
 .flowers {
   mix-blend-mode: multiply;
 }
+
+/* Videa: dílky na peněženku a změna barvy pod vodou */
+.clip {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: min(60svh, 460px);
+  aspect-ratio: 9 / 16;
+  object-fit: cover;
+  justify-self: center;
+  margin: 0 auto;
+  border-radius: 16px;
+  background: #f6f6f6;
+}
+.clipwrap {
+  padding-block: 10px 40px;
+}
