@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="cs">
   <head>
-    <script src="assets/visit-id.js?v=20261125f"></script><script src="assets/i18n.js?v=20261214d"></script>
+    <script src="assets/visit-id.js?v=20261125f"></script><script src="assets/i18n.js?v=20261216a"></script>
     <!-- Google Tag Manager (Facebook Pixel + GA4 se spravují v GTM) -->
     <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({"gtm.start":new Date().getTime(),event:"gtm.js"});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!="dataLayer"?"&l="+l:"";j.async=true;j.src="https://www.googletagmanager.com/gtm.js?id="+i+dl;f.parentNode.insertBefore(j,f);})(window,document,"script","dataLayer","GTM-KGDFKB27");</script>
     <!-- End Google Tag Manager -->
@@ -26,7 +26,7 @@
     <meta name="twitter:image" content="https://make-ful.com/vanoce/assets/og-vanoce.jpg" />
     <link rel="preload" as="image" href="assets/sada/duo.webp" />
     <link rel="icon" href="assets/logo.png" />
-    <link rel="stylesheet" href="assets/sada.css?v=20261214d" />
+    <link rel="stylesheet" href="assets/sada.css?v=20261216a" />
     <script defer src="assets/sada.js?v=20261214d"></script>
   </head>
   <body>
@@ -70,7 +70,7 @@
         </button>
       </div>
     </header>
-    <p class="deadline">Vánoční objednávky přijímáme jen do 15. 12.</p>
+    <p class="deadline">Objednávky přijímáme do 17. 12.</p>
     <main>
       <span id="produkty"></span>
       <section class="hero wrap" id="sady">
@@ -173,14 +173,17 @@
         </div>
       </section>
       <section id="jak" class="feature wrap">
-        <img
-          class="flowers"
-          src="assets/sada/flowers.webp"
-          alt="Pružné květinky z 3D tiskárny k proplétání"
-          loading="lazy"
-          width="1536"
-          height="1024"
-        />
+        <video
+          class="clip"
+          src="assets/videos/sada-navod.mp4"
+          poster="assets/photos/sada-navod-poster.webp"
+          aria-label="Jak se z plochých dílků stane peněženka"
+          muted
+          loop
+          playsinline
+          autoplay
+          preload="metadata"
+        ></video>
         <div class="story">
           <h2 id="weave">Jak se z plochých dílků stane peněženka?</h2>
           <p>
@@ -207,6 +210,19 @@
             </div>
           </div>
         </div>
+      </section>
+      <section class="wrap clipwrap" aria-label="Změna barvy pod vodou">
+        <video
+          class="clip"
+          src="assets/videos/zmena-barvy-voda.mp4"
+          poster="assets/photos/produkt-zmena-barvy-voda-poster.webp"
+          aria-label="Polití vodou mění barvu"
+          muted
+          loop
+          playsinline
+          autoplay
+          preload="metadata"
+        ></video>
       </section>
       <section class="wrap feature" id="obsah">
         <div class="square box" role="img" aria-label="Sada Makeful s knížkou a dílky"></div>
