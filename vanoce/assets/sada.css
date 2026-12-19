@@ -2039,3 +2039,11 @@ p {
     margin-top: 14px;
   }
 }
+/* Knížka bez pozadí u „8 tvořivých úkolů“ */
+#obsah .photo.book {
+  width: min(78%, 340px);
+  aspect-ratio: auto;
+  object-fit: contain;
+  border-radius: 0;
+  filter: drop-shadow(0 18px 28px rgba(60, 20, 90, 0.18));
+}

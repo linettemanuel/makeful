@@ -390,9 +390,9 @@ document.addEventListener("click", (e) => {
       "Co je v krabičce?",
       '<div class="square box" role="img" aria-label="Knížka a dílky v dárkové sadě"></div><ul><li>Pružné květinky na ' +
         ["peněženku", "peněženku i psaníčko", "psaníčko"][kit] +
-        "</li><li>Návod, zapínání a náhradní dílky</li><li>Knížka o budoucnosti módy s 8 úkoly</li><li>5 vzorků 3D tištěných látek</li></ul><p>" +
-        (kit ? "S jejím jménem na psaníčku zdarma. " : "") +
-        'Sadu pošleme v dárkové krabičce i s mašličkou.</p><button class="primary" data-open="choose">CHCI JÍ UDĚLAT RADOST</button>',
+        "</li><li>Návod, zapínání a náhradní dílky</li><li>Knížka o budoucnosti módy s 8 úkoly</li><li>5 vzorků 3D tištěných látek</li></ul>" +
+        (kit ? "<p>S jejím jménem na psaníčku zdarma.</p>" : "") +
+        '<button class="primary" data-open="choose">CHCI JÍ UDĚLAT RADOST</button>',
     );
   if (d.open === "cart") cartView();
   if (d.open === "choose") choose();
