@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="cs">
   <head>
-    <script src="assets/visit-id.js?v=20261125f"></script><script src="assets/i18n.js?v=20261219a"></script>
+    <script src="assets/visit-id.js?v=20261125f"></script><script src="assets/i18n.js?v=20261219b"></script>
     <!-- Google Tag Manager (Facebook Pixel + GA4 se spravují v GTM) -->
     <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({"gtm.start":new Date().getTime(),event:"gtm.js"});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!="dataLayer"?"&l="+l:"";j.async=true;j.src="https://www.googletagmanager.com/gtm.js?id="+i+dl;f.parentNode.insertBefore(j,f);})(window,document,"script","dataLayer","GTM-KGDFKB27");</script>
     <!-- End Google Tag Manager -->
@@ -24,10 +24,13 @@
     <meta property="og:locale" content="cs_CZ" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:image" content="https://make-ful.com/vanoce/assets/og-vanoce.jpg" />
-    <link rel="preload" as="image" href="assets/sada/duo.webp" />
+    <link rel="preload" as="image" href="assets/photos/sada-kombo-termo.webp" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=Figtree:wght@400;500;600;700;800&display=swap" />
     <link rel="icon" href="assets/logo.png" />
-    <link rel="stylesheet" href="assets/sada.css?v=20261216a" />
-    <script defer src="assets/sada.js?v=20261219a"></script>
+    <link rel="stylesheet" href="assets/sada.css?v=20261219b" />
+    <script defer src="assets/sada.js?v=20261219b"></script>
   </head>
   <body>
     <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KGDFKB27" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
@@ -70,7 +73,7 @@
         </button>
       </div>
     </header>
-    <p class="deadline">Posledních 5 balíčků</p>
+    <p class="deadline"><strong>Posledních 5 balíčků</strong> · Při objednávce do 20. 12. doručíme do Vánoc</p>
     <main>
       <span id="produkty"></span>
       <section class="hero wrap" id="sady">
@@ -85,8 +88,8 @@
               <span role="img" id="shot" class="art duo" aria-label="Oranžová peněženka a psaníčko"></span>
             </button>
             <div class="dots">
-              <button aria-label="Hotový výrobek"></button>
-              <button aria-label="Proplétání dílků"></button>
+              <button aria-label="Celá sada"></button>
+              <button aria-label="V ruce"></button>
               <button aria-label="Dárkové balení"></button>
             </div>
           </div>
@@ -111,6 +114,11 @@
               </button>
             </div>
             <button class="primary" data-open="choose">CHCI JÍ UDĚLAT RADOST</button>
+            <ul class="facts">
+              <li>Doprava zdarma, při objednávce do 20. 12. doručíme do Vánoc</li>
+              <li>Platba kartou, benefitní kartou Edenred nebo Up, nebo převodem</li>
+              <li>Vyrobeno v České republice</li>
+            </ul>
           </div>
         </div>
       </section>
@@ -188,51 +196,72 @@
           <h2 id="weave">Jak se z plochých dílků stane peněženka?</h2>
           <p>
             Podle jednoduchého návodu přijde na to, kde dílky proplést a kde je ohnout, aby vznikla kapsa.
-            Bez jehly, nitě a nepořádku.
           </p>
-          <button class="jump" data-info="how">Jak se dílky proplétají?</button>
+          <p>
+            Všechny květinky už jsou vytištěné. Proplete je prsty jednu s druhou, až z nich vznikne ohebná
+            látka. Tu vytvaruje a připevní zapínání. Bez jehly, nitě, nůžek i lepidla.
+          </p>
         </div>
       </section>
       <section id="materialy">
         <div class="wrap feature">
+          <video
+            class="clip"
+            src="assets/videos/zmena-barvy-voda.mp4"
+            poster="assets/photos/produkt-zmena-barvy-voda-poster.webp"
+            aria-label="Polití vodou mění barvu"
+            muted
+            loop
+            playsinline
+            autoplay
+            preload="metadata"
+          ></video>
           <div class="story">
             <h2 id="effect">Jedním dotekem změní barvu.</h2>
             <p id="desc">
               Darujte originální módní doplněk, který je vyrobený ze speciálních materiálů. Prstem na něj
-              nakreslí třeba srdce. Za chvíli zmizí a může kreslit znovu.
+              nakreslí třeba srdce. Za chvíli zmizí a může kreslit znovu.
             </p>
-            <button class="jump" data-info="materials">Jak fungují chytré materiály?</button>
-          </div>
-          <div class="stage">
-            <div class="demo">
-              <span class="sample square purse"></span>
-              <span class="heat square purse"></span>
+            <div class="mats">
+              <div>
+                <h3><i class="dot thermo" aria-hidden="true"></i>Mění barvu na dotek</h3>
+                <p>Tam, kde se prsty dotknou oranžových dílků, se objeví žlutá. Jakmile materiál vychladne, stopa zmizí.</p>
+              </div>
+              <div>
+                <h3><i class="dot black" aria-hidden="true"></i>Klasická černá</h3>
+                <p>Na černém podkladu krásně vynikne, jak se květinky proplétají. Odstín zůstává stejný i po doteku.</p>
+              </div>
             </div>
           </div>
         </div>
       </section>
-      <section class="wrap clipwrap" aria-label="Změna barvy pod vodou">
-        <video
-          class="clip"
-          src="assets/videos/zmena-barvy-voda.mp4"
-          poster="assets/photos/produkt-zmena-barvy-voda-poster.webp"
-          aria-label="Polití vodou mění barvu"
-          muted
-          loop
-          playsinline
-          autoplay
-          preload="metadata"
-        ></video>
-      </section>
       <section class="wrap feature" id="obsah">
-        <div class="square box" role="img" aria-label="Sada Makeful s knížkou a dílky"></div>
+        <img class="photo" src="assets/photos/produkt-pripravene-moduly.webp" width="810" height="1440" alt="Připravené dílky v sáčku s mašlí Makeful" loading="lazy" />
         <div class="story">
           <h2>8 tvořivých úkolů pro zvídavé návrhářky.</h2>
           <p>
             Bunda, která ve tmě září? S knížkou a pěti vzorky 3D tištěných látek si sama navrhne oblečení
             budoucnosti.
           </p>
-          <button class="jump" data-info="box">Co je v krabičce?</button>
+          <ul class="inbox">
+            <li>Pružné květinky na <span id="boxmade">peněženku i psaníčko</span></li>
+            <li>Návod, zapínání a náhradní dílky</li>
+            <li>Knížka o budoucnosti módy s 8 úkoly</li>
+            <li>5 vzorků 3D tištěných látek</li>
+            <li id="boxname">Jméno na psaníčko zdarma</li>
+            <li>Dárková krabička s mašličkou</li>
+          </ul>
+        </div>
+      </section>
+      <section id="videa" class="reels">
+        <div class="wrap">
+          <h2>Podívejte se zblízka</h2>
+        </div>
+        <div class="reelrow">
+          <video src="assets/videos/sada-zabava.mp4" poster="assets/photos/sada-zabava-poster.webp" aria-label="Tvoření se sadou Makeful" muted loop playsinline preload="none"></video>
+          <video src="assets/videos/produkt-materialy.mp4" poster="assets/photos/produkt-materialy-poster.webp" aria-label="Peněženky a psaníčka z různých materiálů" muted loop playsinline preload="none"></video>
+          <video src="assets/videos/produkt-psanicko-detail.mp4" poster="assets/photos/produkt-psanicko-detail-poster.webp" aria-label="Psaníčko zblízka" muted loop playsinline preload="none"></video>
+          <video src="assets/videos/makeful-ze-studia.mp4" poster="assets/photos/makeful-ze-studia-poster.webp" aria-label="Ze studia Makeful" muted loop playsinline preload="none"></video>
         </div>
       </section>
       <section id="otazky" class="wrap questions">
@@ -241,46 +270,39 @@
           <br />
           Rády vám pomůžeme.
         </h2>
-        <div>
-          <details open>
-            <summary>Od kolika let to zvládne?</summary>
+        <div class="qa">
+          <div>
+            <h3>Od kolika let to zvládne?</h3>
             <p>Sady doporučujeme od 8 let. První květinky můžete proplést společně, dál ji povede návod.</p>
-          </details>
-          <details>
-            <summary>Potřebujeme doma 3D tiskárnu?</summary>
-            <p>Všechny dílky už jsou vytištěné. Stačí si udělat místo na stole a otevřít krabičku.</p>
-          </details>
-          <details>
-            <summary>Můžu vybrat dva různé materiály?</summary>
-            <p>
-              Ano. V sadě s oběma doplňky vybíráte pro každý zvlášť. Peněženka může být černá a psaníčko
-              měnit barvu na dotek.
-            </p>
-          </details>
-          <div hidden id="extra">
-            <details>
-              <summary>Kam zadám jméno na psaníčko?</summary>
-              <p>
-                Vyberte sadu s psaníčkem a klepněte na „Chci jí udělat radost“. Pod výběrem najdete políčko
-                pro jméno. Můžete ho nechat i prázdné.
-              </p>
-            </details>
-            <details>
-              <summary>Co najde v knížce?</summary>
-              <p>
-                V osmi úkolech prozkoumá, jak se tiskne látka na 3D tiskárně a proč některé materiály mění
-                barvu. Pak si sama navrhne, co by jednou chtěla nosit.
-              </p>
-            </details>
-            <details>
-              <summary>Využije dárek i po Vánocích?</summary>
-              <p>
-                Peněženku si může dát do školního batohu, psaníčko si vzít ven s kamarádkami. A když dostane
-                chuť znovu experimentovat, čeká ji knížka s osmi úkoly.
-              </p>
-            </details>
           </div>
-          <button id="more" aria-controls="extra" aria-expanded="false">Zobrazit vše</button>
+          <div>
+            <h3>Potřebujeme doma 3D tiskárnu?</h3>
+            <p>Všechny dílky už jsou vytištěné. Stačí si udělat místo na stole a otevřít krabičku.</p>
+          </div>
+          <div>
+            <h3>Stihne to dorazit do Vánoc?</h3>
+            <p>Ano, pokud objednáte nejpozději 20. 12. Doprava je zdarma.</p>
+          </div>
+          <div>
+            <h3>Jak můžu zaplatit?</h3>
+            <p>Kartou online, benefitní kartou Edenred nebo Up, nebo bankovním převodem.</p>
+          </div>
+          <div>
+            <h3>Můžu vybrat dva různé materiály?</h3>
+            <p>Ano. V sadě s oběma doplňky vybíráte pro každý zvlášť. Peněženka může být černá a psaníčko měnit barvu na dotek.</p>
+          </div>
+          <div>
+            <h3>Kam zadám jméno na psaníčko?</h3>
+            <p>Vyberte sadu s psaníčkem a klepněte na „Chci jí udělat radost“. Pod výběrem najdete políčko pro jméno. Můžete ho nechat i prázdné.</p>
+          </div>
+          <div>
+            <h3>Co najde v knížce?</h3>
+            <p>V osmi úkolech prozkoumá, jak se tiskne látka na 3D tiskárně a proč některé materiály mění barvu. Pak si sama navrhne, co by jednou chtěla nosit.</p>
+          </div>
+          <div>
+            <h3>Využije dárek i po Vánocích?</h3>
+            <p>Peněženku si může dát do školního batohu, psaníčko si vzít ven s kamarádkami. A když dostane chuť znovu experimentovat, čeká ji knížka s osmi úkoly.</p>
+          </div>
         </div>
       </section>
       <section class="wrap tiers" id="vyber">

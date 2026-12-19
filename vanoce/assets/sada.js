@@ -91,10 +91,10 @@ const pick = (el, n) => [...el.children].forEach((b, i) => b.setAttribute("aria-
 // Galerie a výběr sady v úvodu.
 const photo = (i = 0) => {
   slide = (i + 3) % 3;
-  $("#shot").className = "art " + [kits[kit][3], "work", "box"][slide];
+  $("#shot").className = "art " + [kits[kit][3], kits[kit][3] + "-hand", "box"][slide];
   $("#shot").setAttribute(
     "aria-label",
-    [kits[kit][0], "Proplétání květinových dílků", "Dárková krabička s knížkou"][slide],
+    [kits[kit][0], kits[kit][0] + " v ruce", "Dárková krabička s knížkou"][slide],
   );
   pick($(".dots"), slide);
 };
@@ -108,8 +108,10 @@ const select = (n) => {
   const product = kits[n][2];
   $("#made").textContent = product;
   $("#weave").textContent = "Jak se z plochých dílků stane " + (n === 2 ? "psaníčko" : "peněženka") + "?";
-  $(".sample").className = "sample square " + (n ? "purse" : "wallet");
-  $(".heat").className = "heat square " + (n ? "purse" : "wallet");
+  if ($(".sample")) $(".sample").className = "sample square " + (n ? "purse" : "wallet");
+  if ($(".heat")) $(".heat").className = "heat square " + (n ? "purse" : "wallet");
+  if ($("#boxmade")) $("#boxmade").textContent = ["peněženku", "peněženku i psaníčko", "psaníčko"][n];
+  if ($("#boxname")) $("#boxname").hidden = n === 0;
   $("#thumb").className = "mini " + kits[n][3];
   $("#barTitle").textContent = kits[n][4];
   all(".price").forEach((el) => (el.textContent = money(kits[n][1])));
@@ -146,8 +148,10 @@ function warm(e) {
   clearTimeout(heatTimer);
   heatTimer = setTimeout(() => demo.classList.remove("active"), 1450);
 }
-demo.onpointermove = warm;
-demo.onpointerdown = warm;
+if (demo) {
+  demo.onpointermove = warm;
+  demo.onpointerdown = warm;
+}
 const dialog = $("#drawer"),
   panel = $("#panel");
 const esc = (t) =>
@@ -439,7 +443,7 @@ dialog.onclick = (e) => {
 };
 const more = $("#more"),
   extra = $("#extra");
-more.onclick = () => {
+if (more) more.onclick = () => {
   extra.hidden = !extra.hidden;
   more.textContent = extra.hidden ? "Zobrazit vše" : "Zobrazit méně";
   more.setAttribute("aria-expanded", String(!extra.hidden));
@@ -538,3 +542,26 @@ function showMaterials() {
   };
   switchExample(0);
 }
+
+// Videa: přehrávají se jen ve chvíli, kdy jsou vidět
+(() => {
+  const vids = all("main video");
+  if (!("IntersectionObserver" in window)) return;
+  const io = new IntersectionObserver(
+    (entries) =>
+      entries.forEach((e) => {
+        const v = e.target;
+        if (e.isIntersecting) {
+          v.preload = "auto";
+          const p = v.play();
+          if (p && p.catch) p.catch(() => {});
+        } else v.pause();
+      }),
+    { threshold: 0.35 },
+  );
+  vids.forEach((v) => {
+    v.removeAttribute("autoplay");
+    v.muted = true;
+    io.observe(v);
+  });
+})();

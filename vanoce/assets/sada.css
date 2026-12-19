@@ -1718,3 +1718,272 @@ footer address {
 .clipwrap {
   padding-block: 10px 40px;
 }
+
+/* ===== Mix: čistá stránka + vzhled předchozí verze, naše skutečné fotky ===== */
+:root {
+  --ink: #202747;
+  --navy: #111733;
+  --muted: #6f7592;
+  --paper: #fff9f5;
+  --mist: #f7f2ff;
+  --grad: linear-gradient(105deg, #40cef0, #986cff 38%, #f05aa0 72%, #ffad70);
+}
+body {
+  font-family: Figtree, "Helvetica Neue", Arial, sans-serif;
+  color: var(--ink);
+  letter-spacing: -0.01em;
+}
+h1,
+h2,
+h3,
+.cost strong {
+  font-family: Manrope, Figtree, sans-serif;
+  color: var(--navy);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+}
+p {
+  color: var(--muted);
+}
+.story p,
+#onas p {
+  color: var(--muted);
+}
+.primary {
+  background: var(--grad);
+  box-shadow: 0 10px 22px rgba(240, 90, 160, 0.2);
+  letter-spacing: 0.01em;
+}
+.primary:hover {
+  background: var(--grad);
+  filter: brightness(1.05) saturate(1.05);
+}
+.deadline {
+  background: var(--grad);
+  font-weight: 600;
+}
+.deadline strong {
+  font-weight: 800;
+}
+.switch button[aria-pressed="true"]:after {
+  border-color: #986cff;
+}
+.stars {
+  background: linear-gradient(to right, #f05aa0 90%, #e6dff0 90%);
+}
+
+/* Fotky: místo vygenerovaných obrázků skutečné fotky */
+.scene {
+  background: none;
+  border-radius: 22px;
+  overflow: hidden;
+}
+.scene .art,
+.pic .art,
+.mini {
+  mix-blend-mode: normal;
+}
+.art,
+.art.duo,
+.mini,
+.mini.duo {
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+}
+.scene .art {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: auto;
+  border-radius: 22px;
+}
+.art.duo,
+.mini.duo {
+  background-image: url(photos/sada-kombo-termo.webp);
+}
+.art.wallet,
+.mini.wallet {
+  background-image: url(photos/penezenka-termo-hero.webp);
+}
+.art.purse,
+.mini.purse {
+  background-image: url(photos/psanicko-termo-sada.webp);
+}
+.art.wallet-hand {
+  background-image: url(photos/penezenka-oranzova-v-ruce.webp);
+  background-position: center 45%;
+}
+.art.duo-hand,
+.art.purse-hand {
+  background-image: url(photos/psanicko-termo-v-ruce.webp);
+  background-position: center 40%;
+}
+.art.box {
+  background-image: url(photos/balicek-krabicka.webp);
+}
+.pic .art {
+  width: 100%;
+  aspect-ratio: 1.24;
+  border-radius: 16px;
+}
+.mini,
+.mini.duo,
+#bar .mini {
+  aspect-ratio: 1;
+  border-radius: 10px;
+}
+
+/* Viditelné informace místo tlačítek */
+.facts {
+  list-style: none;
+  padding: 0;
+  margin: 18px 0 0;
+  display: grid;
+  gap: 7px;
+  font-size: 0.93rem;
+  color: var(--ink);
+}
+.facts li {
+  position: relative;
+  padding-left: 24px;
+  line-height: 1.4;
+}
+.facts li:before,
+.inbox li:before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 0.32em;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: var(--grad);
+}
+.story p + p {
+  margin-top: 12px;
+}
+#materialy {
+  background: var(--paper);
+}
+.mats {
+  display: grid;
+  gap: 18px;
+  margin-top: 26px;
+}
+.mats h3 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.08rem;
+}
+.mats p {
+  margin-top: 6px;
+  font-size: 0.98rem;
+}
+.dot {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.dot.thermo {
+  background: linear-gradient(125deg, #ff4a14 40%, #ffc922);
+}
+.dot.black {
+  background: #19181c;
+}
+#obsah .photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 22px;
+}
+.inbox {
+  list-style: none;
+  padding: 0;
+  margin: 22px 0 0;
+  display: grid;
+  gap: 9px;
+  color: var(--ink);
+}
+.inbox li {
+  position: relative;
+  padding-left: 26px;
+  line-height: 1.45;
+}
+
+/* Videa zblízka */
+.reels {
+  background: var(--mist);
+  padding-block: 70px;
+}
+.reelrow {
+  display: flex;
+  gap: 14px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding: 30px max(4%, calc((100% - 1090px) / 2)) 8px;
+  scrollbar-width: none;
+}
+.reelrow::-webkit-scrollbar {
+  display: none;
+}
+.reelrow video {
+  flex: 0 0 auto;
+  height: min(52svh, 400px);
+  aspect-ratio: 9 / 16;
+  object-fit: cover;
+  border-radius: 16px;
+  background: #ece4f7;
+  scroll-snap-align: center;
+}
+
+/* Otázky: odpovědi rovnou viditelné */
+.qa {
+  display: grid;
+  gap: 0;
+  border-top: 1px solid var(--line);
+}
+.qa > div {
+  padding: 20px 0;
+  border-bottom: 1px solid var(--line);
+}
+.qa h3 {
+  font-size: 1.08rem;
+  line-height: 1.35;
+}
+.qa p {
+  margin-top: 6px;
+  font-size: 1rem;
+}
+.questions h2 {
+  color: var(--navy);
+  line-height: 1.25;
+  margin-bottom: 30px;
+}
+.clip {
+  border-radius: 22px;
+}
+@media (max-width: 780px) {
+  .feature {
+    padding-block: 64px;
+  }
+  .reels {
+    padding-block: 54px;
+  }
+  .reelrow video {
+    height: min(48svh, 340px);
+  }
+}
+#obsah .photo {
+  width: min(100%, 420px);
+  justify-self: center;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  height: auto;
+}
+#obsah .photo {
+  width: min(100%, 380px);
+  aspect-ratio: 1;
+  object-position: center 40%;
+}
