@@ -5,7 +5,8 @@
   var w = window, d = document;
   var isQuiz = !!d.getElementById('resultScreen');
   var hasBuyBar = !!d.querySelector('.mobile-product-buy');
-  var yMobile = hasBuyBar ? 84 : 12; // kvíz a košíková lišta: vedle tlačítka (lišta má vpravo místo)
+  var sadaBar = !!d.getElementById('bar'); // objednávková karta: lišta přes celou šířku, bublina nad ní
+  var yMobile = sadaBar ? 92 : hasBuyBar ? 84 : 12; // kvíz a košíková lišta: vedle tlačítka (lišta má vpravo místo)
   var yDesktop = 20;
 
   var T = w.Tawk_API = w.Tawk_API || {};
