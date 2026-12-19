@@ -257,8 +257,29 @@ body.clean .faq-wrap > div:first-child {
   text-align: left !important;
 }
 body.clean .about-intro {
+  margin-inline: auto;
+}
+body.clean .about-intro > * {
   margin-left: 0;
+  max-width: 720px;
 }
 body.clean .offer-card .offer-media {
   background: #f6f3f8;
+}
+/* Úvod „Učíme se tvořením“ a dotazy zarovnané se zbytkem stránky */
+body.clean .about-intro,
+body.clean .faq-wrap {
+  max-width: none !important;
+}
+body.clean .faq-wrap > div:first-child {
+  margin-left: 0 !important;
+}
+body.clean .section-heading h3,
+body.clean .about-video-heading,
+body.clean .about-video-heading h3 {
+  text-align: left !important;
+}
+body.clean .about-media-actions {
+  justify-content: flex-start;
+  text-align: left;
 }
