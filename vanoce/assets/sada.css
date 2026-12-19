@@ -2006,3 +2006,36 @@ p {
 .gift-preview {
   width: 74px;
 }
+/* Výběr dole a náhledy v košíku: produktové fotky, ať je hned vidět rozdíl */
+.pic .art.wallet,
+.mini.wallet {
+  background-image: url(produkty/penezenka.webp?v=2);
+}
+.pic .art.purse,
+.mini.purse {
+  background-image: url(produkty/psanicko.webp?v=2);
+}
+.pic .art.duo,
+.mini.duo {
+  background-image: url(produkty/obe.webp);
+}
+.pic .art,
+.mini {
+  background-color: #f6f3f8;
+}
+.pic .art.combo {
+  background-image: url(produkty/obe-voucher.webp);
+}
+.tile .tileLink {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 700;
+  color: var(--v);
+  margin-top: 15px;
+}
+@media (max-width: 780px) {
+  .tile .tileLink {
+    margin-top: 14px;
+  }
+}

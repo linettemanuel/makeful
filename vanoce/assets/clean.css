@@ -259,3 +259,6 @@ body.clean .faq-wrap > div:first-child {
 body.clean .about-intro {
   margin-left: 0;
 }
+body.clean .offer-card .offer-media {
+  background: #f6f3f8;
+}
