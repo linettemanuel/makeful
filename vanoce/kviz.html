@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="cs">
-<head><script src="assets/visit-id.js?v=20261125f"></script><script src="assets/i18n.js?v=20261216a"></script>
+<head><script src="assets/visit-id.js?v=20261125f"></script><script src="assets/i18n.js?v=20261219b"></script>
 <!-- Google Tag Manager (Facebook Pixel + GA4 se spravují v GTM) -->
 <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({"gtm.start":new Date().getTime(),event:"gtm.js"});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!="dataLayer"?"&l="+l:"";j.async=true;j.src="https://www.googletagmanager.com/gtm.js?id="+i+dl;f.parentNode.insertBefore(j,f);})(window,document,"script","dataLayer","GTM-KGDFKB27");</script>
 <!-- End Google Tag Manager -->
@@ -514,7 +514,7 @@
     <symbol id="flw" viewBox="-20 -20 40 40"><g><ellipse cx="0" cy="-10" rx="6.6" ry="9"/><ellipse cx="0" cy="-10" rx="6.6" ry="9" transform="rotate(72)"/><ellipse cx="0" cy="-10" rx="6.6" ry="9" transform="rotate(144)"/><ellipse cx="0" cy="-10" rx="6.6" ry="9" transform="rotate(216)"/><ellipse cx="0" cy="-10" rx="6.6" ry="9" transform="rotate(288)"/></g><circle r="4.6" fill="#fff" fill-opacity=".92"/></symbol>
   </defs>
 </svg>
-<div class="q-deadline">Objednávky přijímáme do 17. 12.</div>
+<div class="q-deadline">Posledních 5 balíčků</div>
 <main class="app"><section id="newUI" aria-live="polite"></section>
   <div class="top">
     <button class="icon-btn" id="backBtn" type="button" aria-label="Zpět" onclick="goBack()">←</button>
@@ -649,7 +649,7 @@
       <div class="info-list">
         <div class="info" id="infoGift"><b>🎁</b><div><strong>Krásně zabalené, rovnou pod stromeček</strong><span>Přijde v dárkové krabičce, nic nebalíte.</span></div></div>
         <div class="info" id="materialInfo"><b>🧵</b><div><strong>Z čeho je vyrobené</strong><span id="materialText"></span></div></div>
-        <div class="info"><b>🚚</b><div><strong>Doprava zdarma, doma před Vánoci</strong></div></div>
+        <div class="info"><b>🚚</b><div><strong>Doprava zdarma, do Vánoc při objednávce do 20. 12.</strong></div></div>
         <div class="info"><b>💳</b><div><strong>Karta, převod i benefity</strong><span>Platit můžete i přes Apple Pay a Google Pay nebo kartou Edenred či Up.</span></div></div>
       </div>
 
@@ -748,7 +748,7 @@
         </div>
       </fieldset>
       <div class="consents">
-        <label class="chk"><input type="checkbox" id="oConsent" required><span>Seznámil/a jsem se s <a href="obchodni-podminky.html" target="_blank" rel="noopener">obchodními podmínkami</a> a <a href="ochrana-osobnich-udaju.html" target="_blank" rel="noopener">zásadami ochrany osobních údajů</a>. Beru na vědomí, že <strong>dárky se rozesílají ve dvou vlnách, v týdnu od 7. 12. 2026 a od 15. 12. 2026</strong>.</span></label>
+        <label class="chk"><input type="checkbox" id="oConsent" required><span>Seznámil/a jsem se s <a href="obchodni-podminky.html" target="_blank" rel="noopener">obchodními podmínkami</a> a <a href="ochrana-osobnich-udaju.html" target="_blank" rel="noopener">zásadami ochrany osobních údajů</a>. Beru na vědomí, že <strong>doručení do Vánoc garantujete jen u objednávek do 20. 12. 2026</strong>.</span></label>
       </div>
       <details class="sum-contents" id="sumContentsBox" hidden>
         <summary id="sumContentsTitle">Co je v balíčku</summary>
@@ -876,7 +876,6 @@
       { v: 'Nové zážitky a zkoušení nepoznaného', t: 'Nové zážitky', s: 'Ráda zkouší, co ještě nezná', js: 'Rády zkouší, co ještě neznají', i: '🎨' } ] },
     // Efekt jen u balíčku (u voucheru nedává smysl)
     { id: 'effect', when: () => !isVoucher(computeVariant()), title: () => isJoint() ? 'Který efekt by je nadchl?' : 'Který efekt by ji nadchl?', sub: () => isJoint() ? 'Vyberte, co by je nejvíc bavilo.' : 'Vyberte, co by ji nejvíc bavilo.', answers: [
-      { v: EFFECT.glow, s: 'Ve tmě se rozzáří', img: P + 'penezenka-svitici.webp' },
       { v: EFFECT.thermo, s: 'Teplem ruky změní barvu', img: P + 'produkt-penezenka-termo.webp' },
       { v: EFFECT.black, s: 'Elegantní, hodí se ke všemu', img: P + 'produkt-penezenka-cerna.webp' },
       { v: EFFECT.any, s: 'Vyberte nejoblíbenější', i: '🎲' } ] },
@@ -926,7 +925,7 @@
         [EFFECT.glow]: ['IMG:penezenka-svitici.webp', 'produkt-psanicko-svitici.webp', 'Až zhasnete světla…', '…začne její výtvor zářit.'],
         [EFFECT.thermo]: ['voda', 'produkt-penezenka-termo.webp', 'Stačí vzít do ruky', 'Teplo dlaně změní barvu. Podívejte se.'],
         [EFFECT.black]: ['IMG:produkt-penezenka-cerna.webp', 'psanicko-cerne.webp', 'Nadčasová černá', 'Hodí se ke všemu a vydrží roky.'],
-        [EFFECT.any]: ['mat', 'penezenka-svitici.webp', 'Necháte to na nás?', 'Vybereme to, co holky baví nejvíc.']
+        [EFFECT.any]: ['mat', 'produkt-penezenka-termo.webp', 'Necháte to na nás?', 'Vybereme to, co holky baví nejvíc.']
       }
     };
     const LABEL = { age: 'Podívejte se', budget: 'Dobrá volba', interests: 'Ukázka', format: 'Naživo', effect: 'Ukázka' };
@@ -1151,7 +1150,7 @@
     'Klasická černá':      { short: 'Černá', w: 'produkt-penezenka-cerna.webp', c: 'psanicko-cerne.webp', dot: '#1b1d29', txt: 'elegantní černá' }
   };
   const V = (file, poster) => ({ video: 'assets/videos/' + file, poster: P + poster });
-  const currentColor = () => (state.answers.effect && MAT[state.answers.effect]) ? state.answers.effect : 'Svítí ve tmě';
+  const currentColor = () => (state.answers.effect && MAT[state.answers.effect]) ? state.answers.effect : 'Mění barvu na dotek';
 
   // Max 3 fotky + 1 video (video jako druhé)
   // Karta nabídky: 3 fotky + 2 videa (fotka podle barvy je první, videa se střídají s fotkami)
@@ -1337,18 +1336,18 @@
   // Odpovědi na námitky
   const FAQ_KIT = [
     ['Co když se jí to nebude líbit?', 'Žádný stres. Za 22 Kč si můžete přikoupit prodloužené vrácení: dárek pak můžete vrátit bez udání důvodu ještě o 30 dní déle. Přidáte ho jedním zaškrtnutím v objednávce. Vaše zákonná práva tím nejsou dotčena.'],
-    ['Stihne to dorazit do Vánoc?', 'Ano. Objednávky přijímáme do 17. 12. a rozesíláme ve dvou vlnách, od 7. 12. a od 15. 12. Dárek máte doma před Vánoci, doprava je zdarma.'],
+    ['Stihne to dorazit do Vánoc?', 'Ano, pokud objednáte nejpozději 20. 12. Zbývá posledních 5 balíčků a doprava je zdarma.'],
     ['Jak můžu zaplatit?', 'Kartou online s možností využít i Apple Pay nebo Google Pay, bankovním převodem i benefitními kartami Edenred a Up.'],
     ['Zvládne to sama, bez zkušeností?', 'Ano. Je to od 8 let a pro úplné začátečnice. Dílky se jen zacvaknou do sebe, žádné lepidlo, nástroje ani 3D tiskárna nejsou potřeba.'],
     ['Co když ji zajímají spíš technologie než móda?', 'Balíček spojuje vlastní tvoření, 3D tisk a objevování materiálů budoucnosti. Interaktivní knížka přidává kreativní úkoly.'],
     ['Nebude to jen další věc do šuplíku?', 'Ne. Výsledkem je peněženka nebo psaníčko, které opravdu nosí. A knížka s kreativními úkoly ji zabaví i po Vánocích.'],
-    ['Má doma spoustu tvořivých sad. Co je na tom nového?', 'Spojení módy, 3D tisku a chytrých materiálů, které svítí ve tmě nebo mění barvu. Tohle v běžných tvořivých sadách nenajde.'],
+    ['Má doma spoustu tvořivých sad. Co je na tom nového?', 'Spojení módy, 3D tisku a chytrých materiálů, které mění barvu. Tohle v běžných tvořivých sadách nenajde.'],
     ['Nebude po tvoření nepořádek?', 'Ne. Žádné lepidlo, odřezky ani barvy. Dílky se skládají jako stavebnice.'],
     ['Zaplatím hned po kliknutí?', 'Ne. Kliknutím jen vyplníte doručení a vyberete platbu. Nic se nestrhne automaticky, objednávku potvrdíte až vy.']
   ];
   const FAQ_VOUCHER = [
     ['Co když se jí to nebude líbit?', 'Žádný stres. Za 22 Kč si můžete přikoupit prodloužené vrácení: dárek pak můžete vrátit bez udání důvodu ještě o 30 dní déle. Přidáte ho jedním zaškrtnutím v objednávce. Vaše zákonná práva tím nejsou dotčena.'],
-    ['Stihne to dorazit do Vánoc?', 'Ano. Objednávky přijímáme do 17. 12. a rozesíláme ve dvou vlnách, od 7. 12. a od 15. 12. Doprava je zdarma.'],
+    ['Stihne to dorazit do Vánoc?', 'Ano, pokud objednáte nejpozději 20. 12. Zbývá posledních 5 balíčků a doprava je zdarma.'],
     ['Jak můžu zaplatit?', 'Kartou online s možností využít i Apple Pay nebo Google Pay, bankovním převodem i benefitními kartami Edenred a Up.'],
     ['Jaké workshopy si může vybrat?', 'Nové termíny a témata průběžně vypisujeme, například 3D tištěné kytice, čelenky nebo trička se světelným potiskem. V pražském studiu i online.'],
     ['Musí si vybrat termín už teď?', 'Ne. Voucher platí celý rok a workshop si obdarovaná vybere později, až se jí to hodí.'],
@@ -1691,8 +1690,8 @@
   function addOfferToCart(realAdd) {
     try {
       const v = state.activeVariant, base = baseOf(v), qty = TWO_PCS[v] ? 2 : 1, c = currentColor();
-      const mat = MAT[c] ? c : 'Svítí ve tmě', parts = { penezenka: ['wallet'], psanicko: ['clutch'], balicek: ['wallet', 'clutch'], combo: ['wallet', 'clutch'] }[base] || [];
-      const it = { variant: base, qty, wallet: parts.includes('wallet') ? (MAT[state.walletMaterial] ? state.walletMaterial : mat) : 'Svítí ve tmě', clutch: parts.includes('clutch') ? (MAT[state.clutchMaterial] ? state.clutchMaterial : mat) : 'Svítí ve tmě', clutchName: parts.includes('clutch') && state.name ? String(state.name).slice(0, 60) : '' };
+      const mat = MAT[c] && c !== 'Svítí ve tmě' ? c : 'Mění barvu na dotek', parts = { penezenka: ['wallet'], psanicko: ['clutch'], balicek: ['wallet', 'clutch'], combo: ['wallet', 'clutch'] }[base] || [];
+      const it = { variant: base, qty, wallet: parts.includes('wallet') ? (MAT[state.walletMaterial] ? state.walletMaterial : mat) : 'Mění barvu na dotek', clutch: parts.includes('clutch') ? (MAT[state.clutchMaterial] ? state.clutchMaterial : mat) : 'Mění barvu na dotek', clutchName: parts.includes('clutch') && state.name ? String(state.name).slice(0, 60) : '' };
       let cart = []; try { cart = JSON.parse(localStorage.getItem(CART_KEY) || '[]'); if (!Array.isArray(cart)) cart = []; } catch (e) { cart = []; }
       let found = cart.find(i => i && i.variant === it.variant && (!parts.length || (i.wallet === it.wallet && i.clutch === it.clutch && (i.clutchName || '') === it.clutchName)));
       if (found) { if (found.qty < qty) found.qty = qty; }
@@ -2031,7 +2030,7 @@
   $('orderSubmit').addEventListener('click',function(){
     if(sending)return;
     var f=$('quizOrderForm');
-    if(Date.now()>=new Date('2026-12-18T00:00:00+01:00').getTime()){showErr(ERR.closed);return;}
+    if(Date.now()>=new Date('2030-01-01T00:00:00+01:00').getTime()){showErr(ERR.closed);return;}
     if(!validateOrder())return;
     var pay=payMethod();
     var payload={event:'order_submitted',draftId:getDraftId(),cart:serverCart(),customer:customer(),payment:pay,promoCode:promoCode(),
@@ -2781,7 +2780,7 @@
                 <div>
                   <span class="r-mat-lbl">Výběr materiálu pro ${part === 'wallet' ? 'peněženku' : 'psaníčko'}</span>
                   <div class="r-mat-grid">
-                    ${[EFFECT.thermo, EFFECT.glow, EFFECT.black].map(m => `
+                    ${[EFFECT.thermo, EFFECT.black].map(m => `
                       <button type="button" data-part="${part}" data-mat="${esc(m)}" aria-pressed="${materialFor(part) === m}">
                         ${esc(MAT[m].short)}
                       </button>`).join('')}
