@@ -358,7 +358,11 @@ function renderAlternatives(selected) {
         "</button></article>"
       );
     })
-    .join("");
+    .join("") +
+    // Obojí + voucher: vede na kartu nabídky, kde jde rovnou koupit
+    '<article class="tile"><div class="pic"><span class="art combo" role="img" aria-label="Peněženka, psaníčko a voucher"></span></div><h3>Obojí + voucher</h3><p>Oba doplňky a voucher na workshop s designérkou.</p><a class="tileLink" href="kviz.html?nabidka=combo">Vybrat za ' +
+    money(2338) +
+    "</a></article>";
 }
 document.addEventListener("click", (e) => {
   let b = e.target.closest("button,a");

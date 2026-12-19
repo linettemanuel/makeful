@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="cs">
-<head><script src="assets/visit-id.js?v=20261125f"></script><script src="assets/i18n.js?v=20261219b"></script>
+<head><script src="assets/visit-id.js?v=20261125f"></script><script src="assets/i18n.js?v=20261219d"></script>
 <!-- Google Tag Manager (Facebook Pixel + GA4 se spravují v GTM) -->
 <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({"gtm.start":new Date().getTime(),event:"gtm.js"});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!="dataLayer"?"&l="+l:"";j.async=true;j.src="https://www.googletagmanager.com/gtm.js?id="+i+dl;f.parentNode.insertBefore(j,f);})(window,document,"script","dataLayer","GTM-KGDFKB27");</script>
 <!-- End Google Tag Manager -->
@@ -503,6 +503,7 @@
     .pay-ico { width: 20px; height: 20px; flex: 0 0 20px; }
     #laterSheet a { color: var(--plum); font-weight: 700; }
   </style>
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png"/><link rel="icon" type="image/png" sizes="120x120" href="assets/favicon.png"/><link rel="apple-touch-icon" href="assets/apple-touch-icon.png"/>
 </head>
 <body>
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KGDFKB27" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
@@ -2624,7 +2625,7 @@
         window.__mfQuizSend?.('result', opts.noQuiz ? 'bez kvízu: nabídka' : intent === 'buy' ? 'přímá nabídka' : 'personalizovaná nabídka');
         track('result', intent);
         // Kvíz je vypnutý: po animaci rovnou na hlavní prodejní stránku (index.html)
-        if (QUIZ_OFF && opts.noQuiz) { const q = new URLSearchParams(location.search); [...q.keys()].filter(k => !/^(mfid|lang|utm_[a-z]+|fbclid|gclid)$/.test(k)).forEach(k => q.delete(k)); const qs = q.toString(); setTimeout(() => location.replace('./' + (qs ? '?' + qs : '')), REDUCE ? 150 : 450); return; }
+        if (QUIZ_OFF && opts.noQuiz) { const q = new URLSearchParams(location.search); [...q.keys()].filter(k => !/^(mfid|lang|utm_[a-z]+|fbclid|gclid)$/.test(k)).forEach(k => q.delete(k)); const qs = q.toString(); setTimeout(() => location.replace('sada.html' + (qs ? '?' + qs : '')), REDUCE ? 150 : 450); return; }
         setTimeout(() => { renderResultCard(); setView('resultScreen'); }, REDUCE ? 0 : 250);
       }
     }
