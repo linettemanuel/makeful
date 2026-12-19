@@ -32,7 +32,7 @@ const startKit = Math.max(0, ["penezenka", "balicek", "psanicko"].indexOf(new UR
 // Napojení na skutečný košík e-shopu (stejný záznam jako objednavka.html).
 const CART_KEY = "makeful-christmas-cart-2026";
 const VARIANTS = ["penezenka", "balicek", "psanicko", "voucher488", "voucher888", "voucher"];
-const SHOP_MATS = ["Mění barvu na dotek", "Svítí ve tmě", "Klasická černá"];
+const SHOP_MATS = ["Mění barvu na dotek", "Klasická černá"];
 let otherItems = [];
 function loadCart() {
   let raw = [];
@@ -56,8 +56,8 @@ function saveCart() {
     id: x.id || "item-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2),
     variant: VARIANTS[x.k],
     qty: x.count,
-    wallet: SHOP_MATS[(x.mats || [0, 0])[0]],
-    clutch: SHOP_MATS[(x.mats || [0, 0])[1]],
+    wallet: SHOP_MATS[(x.mats || [0, 0])[0]] || SHOP_MATS[0],
+    clutch: SHOP_MATS[(x.mats || [0, 0])[1]] || SHOP_MATS[0],
     clutchName: x.k === 1 || x.k === 2 ? x.name || "" : "",
   }));
   cart.forEach((x, i) => (x.id = list[i].id));
@@ -152,8 +152,9 @@ const dialog = $("#drawer"),
   panel = $("#panel");
 const esc = (t) =>
   t.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;");
-const colors = ["Na dotek", "Ve tmě", "Černá"],
-  full = ["Mění barvu na dotek", "Svítí ve tmě", "Černá"];
+const colors = ["Na dotek", "Černá"],
+  full = ["Mění barvu na dotek", "Černá"],
+  EXAMPLE_MODES = [0, 2];
 const parts = (k) => (k === 1 ? [0, 1] : [k === 0 ? 0 : 1]);
 const label = ["Peněženka", "Psaníčko"];
 function layer(title, html, keep = false) {
@@ -495,8 +496,8 @@ const descriptions = [
     "Tam, kde se prsty dotknou oranžových dílků, se objeví žlutá. Jakmile materiál vychladne, stopa zmizí.",
   ],
   [
-    "Ve tmě se rozzáří",
-    "Svítící dílky nechte chvíli na světle. Když zhasnete, uvidíte, jak září. Světlo postupně slábne.",
+    "",
+    "",
   ],
   [
     "Černá dá vyniknout vzoru",
@@ -520,10 +521,10 @@ function showMaterials() {
   let timer;
   function switchExample(i) {
     pick($("#panel .modes"), i);
-    stage.dataset.mode = i;
+    stage.dataset.mode = EXAMPLE_MODES[i];
     previewImage.classList.remove("active");
-    $("#why").textContent = descriptions[i][0];
-    $("#explain").textContent = descriptions[i][1];
+    $("#why").textContent = descriptions[EXAMPLE_MODES[i]][0];
+    $("#explain").textContent = descriptions[EXAMPLE_MODES[i]][1];
   }
   all("#panel .modes button").forEach((btn, i) => (btn.onclick = () => switchExample(i)));
   previewImage.onpointerdown = previewImage.onpointermove = (e) => {
