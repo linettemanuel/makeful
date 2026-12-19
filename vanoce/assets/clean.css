@@ -1,0 +1,261 @@
+/* Čistší vzhled hlavní stránky: stejný obsah, víc vzduchu, méně rámečků a štítků (podle objednávkové karty sada.html) */
+body.clean {
+  --c-ink: #202747;
+  --c-navy: #111733;
+  --c-muted: #6f7592;
+  --c-line: #ece8f2;
+  --c-soft: #faf7fd;
+  --c-grad: linear-gradient(105deg, #40cef0, #986cff 38%, #f05aa0 72%, #ffad70);
+  background: #fff !important;
+  color: var(--c-ink);
+}
+body.clean:before,
+body.clean:after,
+body.clean main:before,
+body.clean main:after,
+body.clean .hero:before,
+body.clean .hero:after,
+body.clean .section:before,
+body.clean .section:after {
+  display: none !important;
+}
+body.clean main,
+body.clean .hero,
+body.clean .section,
+body.clean .press-strip,
+body.clean .benefit-payments {
+  background: transparent !important;
+}
+
+/* Štítky nad nadpisy a na kartách pryč */
+body.clean .eyebrow,
+body.clean .card-kicker,
+body.clean .section-heading .eyebrow {
+  display: none !important;
+}
+
+/* Typografie */
+body.clean h1,
+body.clean h2,
+body.clean h3 {
+  color: var(--c-navy);
+  letter-spacing: -0.035em;
+}
+body.clean h1 .grad,
+body.clean h2 .grad {
+  background: none !important;
+  -webkit-text-fill-color: currentColor !important;
+  color: inherit !important;
+}
+body.clean p {
+  color: var(--c-muted);
+}
+body.clean .section-heading {
+  text-align: left;
+  margin-left: 0;
+  max-width: 640px;
+}
+body.clean .section {
+  padding-block: 56px;
+}
+
+/* Horní pruh a hero */
+body.clean .preorder-bar {
+  background: var(--c-grad) !important;
+}
+body.clean .hero-trust {
+  display: grid;
+  gap: 6px;
+  margin: 18px 0 22px;
+}
+body.clean .hero-trust span {
+  background: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  padding: 0 0 0 22px !important;
+  position: relative;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--c-ink);
+}
+body.clean .hero-trust span:before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 4px;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--c-grad);
+}
+body.clean .hero-art,
+body.clean .hero-art img {
+  box-shadow: none !important;
+  border-radius: 22px;
+}
+body.clean .hero-deadline {
+  color: var(--c-muted);
+}
+
+/* Média */
+body.clean .press-card {
+  background: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  padding-inline: 0 !important;
+}
+
+/* Rychlý výběr */
+body.clean .gift-tabs a {
+  border: 1px solid var(--c-line);
+  background: #fff;
+  color: var(--c-ink);
+  border-radius: 999px;
+  box-shadow: none;
+  font-weight: 700;
+}
+body.clean .gift-tabs a span {
+  color: var(--c-muted);
+  font-weight: 600;
+}
+
+/* Karty produktů */
+body.clean .product-card,
+body.clean .offer-card {
+  background: #fff !important;
+  border: 1px solid var(--c-line) !important;
+  box-shadow: none !important;
+  border-radius: 22px !important;
+}
+body.clean .offer-card .offer-media {
+  border-radius: 21px 21px 0 0;
+  background: var(--c-soft);
+}
+body.clean .product-points {
+  gap: 8px !important;
+}
+body.clean .product-points li {
+  font-weight: 500 !important;
+  font-size: 14.5px !important;
+  color: var(--c-ink) !important;
+  gap: 10px !important;
+}
+body.clean .product-points li:before {
+  content: "" !important;
+  width: 9px !important;
+  height: 9px !important;
+  flex: 0 0 9px !important;
+  margin-top: 7px;
+  background: var(--c-grad) !important;
+}
+body.clean .card-price {
+  color: var(--c-navy);
+}
+body.clean .offer-badge {
+  background: #f05aa0;
+  border-radius: 999px;
+}
+body.clean .offer-group-title {
+  margin-top: 10px;
+}
+body.clean .btn-secondary {
+  background: #fff !important;
+  border: 1px solid var(--c-line) !important;
+  box-shadow: none !important;
+  color: var(--c-ink) !important;
+}
+body.clean .btn-primary {
+  background: var(--c-grad) !important;
+  box-shadow: 0 10px 22px rgba(240, 90, 160, 0.18) !important;
+}
+
+/* Benefity, jak to funguje, balíček, mise, kontakt: bez stínů a podkladů */
+body.clean .benefit-payments > .wrap > *,
+body.clean .benefit-card,
+body.clean .how-step,
+body.clean .set-overview,
+body.clean .set-overview-list li,
+body.clean .mission-card,
+body.clean .detail-card,
+body.clean .contact-card,
+body.clean .about-media-card,
+body.clean .about-video-card {
+  box-shadow: none !important;
+}
+body.clean .how-step,
+body.clean .set-overview,
+body.clean .mission-card,
+body.clean .detail-card,
+body.clean .contact-card {
+  background: transparent !important;
+  border: 0 !important;
+  padding-inline: 0 !important;
+}
+body.clean .how-it-works-grid {
+  gap: 0 !important;
+  border-top: 1px solid var(--c-line);
+}
+body.clean .how-step {
+  border-bottom: 1px solid var(--c-line) !important;
+  border-radius: 0 !important;
+  padding-block: 18px !important;
+}
+body.clean .how-step-number {
+  background: none !important;
+  color: #986cff !important;
+  box-shadow: none !important;
+  font-weight: 800;
+}
+body.clean .set-overview-list li {
+  background: transparent !important;
+  border: 0 !important;
+  border-bottom: 1px solid var(--c-line) !important;
+  border-radius: 0 !important;
+}
+body.clean .set-overview-list li span {
+  background: none !important;
+  color: #986cff !important;
+}
+body.clean .mission-photo img {
+  border-radius: 22px;
+}
+
+/* Dotazy: čisté linky místo krabiček */
+body.clean .faq-list {
+  gap: 0 !important;
+  border-top: 1px solid var(--c-line);
+}
+body.clean .faq-item {
+  background: transparent !important;
+  border: 0 !important;
+  border-bottom: 1px solid var(--c-line) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  padding-inline: 0 !important;
+}
+body.clean .faq-item summary {
+  padding-inline: 0 !important;
+  color: var(--c-navy);
+}
+body.clean .faq-item summary:after {
+  background: none !important;
+  color: #986cff !important;
+  box-shadow: none !important;
+}
+body.clean .faq-item p {
+  padding-inline: 0 !important;
+}
+body.clean .hero-deadline {
+  display: none;
+}
+body.clean .section h2,
+body.clean .section-heading,
+body.clean .section-heading p,
+body.clean .about-intro,
+body.clean .about-intro p,
+body.clean .faq-wrap > div:first-child {
+  text-align: left !important;
+}
+body.clean .about-intro {
+  margin-left: 0;
+}
