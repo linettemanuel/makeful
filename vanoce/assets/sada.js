@@ -33,6 +33,9 @@ const startKit = Math.max(0, ["penezenka", "balicek", "psanicko"].indexOf(new UR
 const CART_KEY = "makeful-christmas-cart-2026";
 const VARIANTS = ["penezenka", "balicek", "psanicko", "voucher488", "voucher888", "voucher"];
 const SHOP_MATS = ["Mění barvu na dotek", "Klasická černá"];
+// Vyprodané materiály: zůstanou vidět, ale nejdou vybrat
+const SOLD_OUT = [false, true];
+const okMat = (m) => (m >= 0 && !SOLD_OUT[m] ? m : 0);
 let otherItems = [];
 function loadCart() {
   let raw = [];
@@ -47,7 +50,7 @@ function loadCart() {
       id: i.id,
       k: VARIANTS.indexOf(i.variant),
       count: Number.isInteger(i.qty) && i.qty > 0 ? i.qty : 1,
-      mats: [Math.max(0, SHOP_MATS.indexOf(i.wallet)), Math.max(0, SHOP_MATS.indexOf(i.clutch))],
+      mats: [okMat(SHOP_MATS.indexOf(i.wallet)), okMat(SHOP_MATS.indexOf(i.clutch))],
       name: typeof i.clutchName === "string" ? i.clutchName : "",
     }));
 }
@@ -242,12 +245,14 @@ function form(keep = false) {
                   m +
                   '" aria-pressed="' +
                   (mats[j] === m) +
-                  '"><i></i>' +
+                  '"' +
+                  (SOLD_OUT[m] ? ' class="soldout" aria-disabled="true"' : "") +
+                  "><i></i>" +
                   c +
                   "</button>",
               )
               .join("") +
-            "</div></fieldset>",
+            '</div><p class="soldmsg" role="status" hidden>Bohužel vyprodáno</p></fieldset>',
         )
         .join("") +
       (draft
@@ -407,6 +412,12 @@ document.addEventListener("click", (e) => {
     form(true);
   }
   if ("m" in d) {
+    if (SOLD_OUT[+d.m]) {
+      const msg = b.closest("fieldset")?.querySelector(".soldmsg");
+      if (msg) msg.hidden = false;
+      return;
+    }
+    b.closest("fieldset")?.querySelector(".soldmsg")?.setAttribute("hidden", "");
     mats[+d.j] = +d.m;
     pick(b.parentElement, +d.m);
   }

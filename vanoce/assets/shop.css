@@ -498,3 +498,7 @@ h3{font-family:var(--serif);font-size:30px;line-height:.98;letter-spacing:-.045e
 .summary-card.summary-inline{position:static;order:0;margin:8px 0 22px;padding:20px 18px;border-radius:20px;box-shadow:none;border:1px solid var(--line);background:#fffafd}
 .summary-card.summary-inline>h3{font-size:24px}
 @media(min-width:900px){body:not(.mobile-sales) .about-video-grid-4{grid-template-columns:repeat(4,minmax(0,1fr))}}
+/* Vyprodaný materiál */
+.material-choice.is-soldout{opacity:.42;filter:grayscale(1);cursor:not-allowed}
+.material-choice.is-soldout input{pointer-events:none}
+.soldout-msg{margin:8px 0 0!important;font-size:14px!important;font-weight:700!important;color:#d23c78!important}
