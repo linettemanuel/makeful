@@ -53,8 +53,15 @@ let draftSaveTimer=0;
 let lastDraftSent='';
 let orderSubmissionStarted=false;
 const MATERIALS=['Mění barvu na dotek','Klasická černá'];
+// Vyprodané materiály: ve výběrech zůstanou vidět zašedlé, ale nejdou vybrat
+const SOLD_OUT_MATERIALS=['Klasická černá'];
+const okMaterial=m=>MATERIALS.includes(m)&&!SOLD_OUT_MATERIALS.includes(m)?m:MATERIALS[0];
 // Materiál „Svítí ve tmě“ už nenabízíme: odstraní ho ze všech výběrů na stránce
-document.addEventListener('DOMContentLoaded',()=>{document.querySelectorAll('option').forEach(o=>{if(o.value==='Svítí ve tmě'||o.textContent.trim()==='Svítí ve tmě')o.remove();});document.querySelectorAll('input[type="radio"][value="Svítí ve tmě"]').forEach(i=>{const l=i.closest('label');const g=document.getElementsByName(i.name);(l||i).remove();if(![...g].some(x=>x.checked)&&g[0])g[0].checked=true;});});
+document.addEventListener('DOMContentLoaded',()=>{
+  // Vyprodané: v rozbalovacích seznamech zašedlé, u přepínačů zašedlé s nápisem po kliknutí
+  document.querySelectorAll('option').forEach(o=>{const v=o.value||o.textContent.trim();if(SOLD_OUT_MATERIALS.includes(v)){o.disabled=true;o.textContent=v+' (vyprodáno)';if(o.selected){o.selected=false;const ok=[...o.parentElement.options].find(x=>!x.disabled);if(ok){ok.selected=true;o.parentElement.dispatchEvent(new Event('change',{bubbles:true}));}}}});
+  document.querySelectorAll('input[type="radio"]').forEach(i=>{if(!SOLD_OUT_MATERIALS.includes(i.value))return;const l=i.closest('label');i.disabled=true;if(i.checked){i.checked=false;const ok=[...document.getElementsByName(i.name)].find(x=>!x.disabled);if(ok){ok.checked=true;ok.dispatchEvent(new Event('change',{bubbles:true}));}}if(!l)return;l.classList.add('is-soldout');const fs=l.closest('fieldset')||l.parentElement;let msg=fs.querySelector('.soldout-msg');if(!msg){msg=document.createElement('p');msg.className='soldout-msg';msg.setAttribute('role','status');msg.hidden=true;msg.textContent='Bohužel vyprodáno';fs.appendChild(msg);}l.addEventListener('click',e=>{e.preventDefault();msg.hidden=false;});});
+  document.querySelectorAll('option').forEach(o=>{if(o.value==='Svítí ve tmě'||o.textContent.trim()==='Svítí ve tmě')o.remove();});document.querySelectorAll('input[type="radio"][value="Svítí ve tmě"]').forEach(i=>{const l=i.closest('label');const g=document.getElementsByName(i.name);(l||i).remove();if(![...g].some(x=>x.checked)&&g[0])g[0].checked=true;});});
 // Product media can mix photographs and videos in any order.
 // Photo: {type:'image',src:'photo.jpg',alt:'Description of the product'}
 // Video: {type:'video',src:'product.mp4',poster:'poster.jpg',alt:'Product in motion'}
@@ -80,7 +87,7 @@ function loadCart(){
       let id=typeof item.id==='string'&&/^[a-zA-Z0-9_-]+$/.test(item.id)?item.id:newItem(item.variant).id;
       if(used.has(id))id=newItem(item.variant).id;used.add(id);
       return {id,variant:item.variant,qty:Number.isInteger(item.qty)&&item.qty>=1&&item.qty<=100?item.qty:1,
-        wallet:MATERIALS.includes(item.wallet)?item.wallet:MATERIALS[0],clutch:MATERIALS.includes(item.clutch)?item.clutch:MATERIALS[0],
+        wallet:okMaterial(item.wallet),clutch:okMaterial(item.clutch),
         clutchName:partsOf(item.variant).includes('clutch')&&personalizationAvailable()&&typeof item.clutchName==='string'?item.clutchName.slice(0,60):''};
     });
   }catch{return [];}
@@ -137,8 +144,8 @@ function addToCart(variant,qty=1,options={}){
   if(cart.reduce((n,i)=>n+i.qty,0)+qty>100){showCartStatus('Do jedné objednávky lze přidat nejvýše 100 kusů. Pro větší množství nám napište na '+MAIL_TO+'.');return;}
   const next={...newItem(variant),qty};
   if(partsOf(variant).length){
-    if(MATERIALS.includes(options.wallet))next.wallet=options.wallet;
-    if(MATERIALS.includes(options.clutch))next.clutch=options.clutch;
+    if(MATERIALS.includes(options.wallet))next.wallet=okMaterial(options.wallet);
+    if(MATERIALS.includes(options.clutch))next.clutch=okMaterial(options.clutch);
     next.clutchName=personalizationAvailable()?String(options.clutchName||'').trim().slice(0,60):'';
   }
   let item=cart.find(i=>i.variant===variant&&(!partsOf(variant).length||(i.wallet===next.wallet&&i.clutch===next.clutch&&i.clutchName===next.clutchName)));
@@ -675,7 +682,7 @@ async function initAboutPhotos(){
 }
 
 function readProductOptions(){
-  const read=name=>document.querySelector('input[name="'+name+'"]:checked')?.value||MATERIALS[0];
+  const read=name=>okMaterial(document.querySelector('input[name="'+name+'"]:checked')?.value||MATERIALS[0]);
   return {wallet:read('product-wallet'),clutch:read('product-clutch')};
 }
 function initProductOptions(){
