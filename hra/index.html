@@ -56,7 +56,7 @@ body{background:#ffe6f3;color:var(--plum);font-family:var(--f-body);font-size:17
 #hudBot{display:flex;flex-direction:column;align-items:center;gap:10px}
 .pill{background:var(--card);border-radius:999px;padding:9px 18px;font-weight:800;font-size:16px;text-align:center;box-shadow:0 6px 20px #a98bff33;max-width:100%}
 .labels{width:100%;max-width:760px;display:flex;justify-content:space-around;gap:6px}
-.labels span{font-family:var(--f-display);font-weight:700;font-size:16px;background:var(--card);border-radius:14px;padding:5px 10px;text-align:center;line-height:1.1;box-shadow:0 4px 14px #a98bff33}
+.labels :is(span,button){font-family:var(--f-display);font-weight:700;font-size:16px;background:var(--card);border-radius:14px;padding:5px 10px;text-align:center;line-height:1.1;box-shadow:0 4px 14px #a98bff33}
 .labels small{display:block;font-family:var(--f-body);font-size:12px;color:var(--muted)}
 .ctrl{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;justify-content:center;background:var(--card);border-radius:26px;padding:12px 16px;max-width:min(780px,100%);box-shadow:0 10px 30px #a98bff40}
 .ctrl label{display:flex;align-items:center;gap:10px;font-weight:800;min-width:min(240px,100%);flex:1}
@@ -281,7 +281,7 @@ body{background:#1c0b3d;color:#fff}
 .label-card b{color:#3ff0ff}
 .gauge,.jam,.prog{background:rgba(255,255,255,.12)}
 .shore .big{color:#ff4fd8;text-shadow:0 0 10px #ff4fd888}
-.labels span{background:rgba(28,10,68,.88);color:#fff;border:2px solid #9b6bff;box-shadow:0 0 10px #9b6bff55}
+.labels :is(span,button){background:rgba(28,10,68,.88);color:#fff;border:2px solid #9b6bff;box-shadow:0 0 10px #9b6bff55}
 #ovl{background:rgba(16,4,40,.5);backdrop-filter:none}
 .card{background:rgba(30,12,72,.94);color:#fff;border:2px solid #ff4fd8;box-shadow:0 0 22px #ff4fd877,0 0 60px #3ff0ff22}
 .card h1 span{background:linear-gradient(90deg,#ff4fd8,#3ff0ff);-webkit-background-clip:text;background-clip:text}
@@ -373,6 +373,19 @@ body{background:#1c0b3d;color:#fff}
   #wrap:has(.card.brf) .subt.voiced{display:none}
   #hudBot .ctrl .tog.sm2{font-size:13px;padding:6px 9px}
 }
+/* ---- guiding arrow: points at the next thing to touch, fades after a few seconds, returns when nobody touches anything */
+#hint{position:absolute;inset:0;pointer-events:none;z-index:9;overflow:hidden;opacity:0;transition:opacity .35s}
+#hint.on{opacity:1}
+#hint>i{position:absolute;left:0;top:0;display:block}
+#hint .ha svg{display:block;width:48px;height:48px;margin:-24px 0 0 -24px;filter:drop-shadow(0 0 6px #3ff0ff) drop-shadow(0 0 14px #ff4fd8);animation:hb .8s ease-in-out infinite alternate}
+@keyframes hb{from{transform:rotate(var(--r,0deg)) translateY(-9px)}to{transform:rotate(var(--r,0deg)) translateY(3px)}}
+#hint .hr b{display:block;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;border:3px solid #3ff0ff;box-shadow:0 0 12px #3ff0ff,inset 0 0 10px #3ff0ff88;animation:hr 1.2s ease-out infinite}
+@keyframes hr{0%{transform:scale(.45);opacity:1}100%{transform:scale(1.25);opacity:0}}
+.labels button{cursor:pointer;appearance:none}
+.labels button:active{transform:scale(.97)}
+#hint[data-g="hold"] .hr b{background:#3ff0ff33;animation:hh 1.8s ease-in-out infinite}
+@keyframes hh{0%{transform:scale(1.25);opacity:.2}25%,80%{transform:scale(.8);opacity:1}100%{transform:scale(1.25);opacity:.2}}
+#hint[data-g="slide"] .hr b,#hint[data-g="drag"] .hr b{width:30px;height:30px;margin:-15px 0 0 -15px;background:#ffffffcc;animation:none}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body>
 
@@ -387,6 +400,7 @@ body{background:#1c0b3d;color:#fff}
   <div id="toasts" aria-live="polite"></div>
   <div id="subWrap"></div>
   <div id="ovl" hidden></div>
+  <div id="hint" aria-hidden="true"><i class="hr"><b></b></i><i class="ha"><svg viewBox="0 0 48 48"><path d="M24 45 6 25h10V4h16v21h10Z" fill="#ff4fd8" stroke="#fff" stroke-width="3" stroke-linejoin="round"/></svg></i></div>
 </div>
 <div id="rot" role="dialog" aria-label="Otoč telefon na šířku">
   <div class="ph" aria-hidden="true"><i></i></div>
@@ -892,13 +906,68 @@ function drawGuide(t){
   RD.render(GUIDE.scene, GUIDE.cam);
   RD.setScissorTest(false); RD.setViewport(0, 0, wrap.clientWidth, wrap.clientHeight); RD.autoClear = true;
 }
+/* ============ GUIDING ARROW ============
+   A scene calls hint(fn); fn returns the next step or null:
+   { el:'#css' } or { any:['#css' | [x,y,z], …] } (hops between equal choices) or { p:[x,y,z], to:[x,y,z] }; g: tap | hold | slide | drag; k: name of the step */
+let NEXT = null; const HT = { key:'', seen:new Set(), born:0, act:0, from:0, down:false }, USED = new Set(); let lastUsed = '';
+const hint = fn => { NEXT = fn; };
+const used = s => USED.has(s);
+const hintForget = () => { USED.clear(); HT.seen.clear(); HT.key = ''; lastUsed = ''; };
+const markUsed = e => { const b = e.target.closest && e.target.closest('button,input'); if (!b || !wrap.contains(b)) return; const ks = b.id ? ['#' + b.id] : []; for (const d in b.dataset) ks.push('[data-' + d + ']'); if (b.closest('.pats')) ks.push('.pats'); ks.forEach(k => USED.add(k)); if (e.type === 'click') lastUsed = ks[0] || ''; };
+wrap.addEventListener('input', markUsed, true); wrap.addEventListener('click', markUsed, true);
+addEventListener('pointerdown', () => { HT.down = true; HT.act = performance.now(); }, true);
+['pointerup', 'pointercancel'].forEach(v => addEventListener(v, () => { HT.down = false; HT.act = performance.now(); }, true));
+addEventListener('keydown', () => { HT.act = performance.now(); }, true);
+function hintOvl(){
+  if ($('#cx')) return null;
+  if ($('#b1')) return { any:['#b1', '#b2'], k:'b' };
+  const n = [...ovl.querySelectorAll('.node:not([disabled])')].find(x => !x.querySelector('.ck')); if (n) return { el:n, k:'node', up:1 };
+  for (const s of ['#play', '#goB', '#nx', '#dry', '#again', '#rw:not([disabled])', '#lab']) if (ovl.querySelector(s)) return { el:'#ovl ' + s, k:s };
+  for (const s of ['.power', '.page']) if (ovl.querySelector('#rw') && ovl.querySelector(s)) return { any:[...ovl.querySelectorAll(s)], k:s, up:1 };
+  return null;
+}
+const hintEl = $('#hint'), haEl = hintEl.querySelector('.ha'), hrEl = hintEl.querySelector('.hr'), hv = new V3();
+function hintTick(now){
+  const open = !ovl.hidden, q = open ? hintOvl() : NEXT && NEXT();
+  const key = q ? (open ? 'o' : '') + (q.k || q.el || 'p' + (q.g || '')) : '';
+  if (key !== HT.key){ HT.key = key; HT.born = now; HT.from = 0; }
+  const quiet = now - Math.max(HT.born, HT.act), wait = HT.seen.has(key) ? 7000 : open ? 2200 : 1200, LAST = 4600;
+  let on = !!q && !HT.down && quiet > wait;
+  if (on){ if (!HT.from || HT.from < HT.act) HT.from = now; if (now - HT.from > LAST){ HT.act = now; on = false; } }
+  if (!on && HT.from){ HT.seen.add(key); HT.from = 0; }
+  if (!on){ hintEl.classList.remove('on'); return; }
+  const W = wrap.getBoundingClientRect(), a = (now - HT.from)/1000;
+  const t3 = v => { hv.set(v[0], v[1], v[2]).project(cam); return { x:(hv.x + 1)/2*W.width, y:(1 - hv.y)/2*W.height }; };
+  let t = q.any ? q.any[Math.floor(a/1.15) % q.any.length] : q.el || q.p, x, y, dir = 'd', g = q.g || 'tap';
+  if (Array.isArray(t)){
+    const s = t3(t); x = s.x; y = s.y;
+    if (q.to){ g = 'drag'; const e = t3(q.to), c = (a % 1.8)/1.4, u = c > 1 ? 1 : c*c*(3 - 2*c); x += (e.x - x)*u; y += (e.y - y)*u; }
+    hrEl.style.transform = `translate(${x}px,${y}px)`; y -= 40;
+  } else {
+    const e = typeof t === 'string' ? $(t) : t; if (!e){ hintEl.classList.remove('on'); return; }
+    const box = open ? ovl.firstElementChild : $('#hudBot');
+    if (a < .05 && box && box.scrollHeight > box.clientHeight + 4) e.scrollIntoView({ block:'nearest' });
+    const r = e.getBoundingClientRect(), cx = r.left + r.width/2 - W.left, cy = r.top + r.height/2 - W.top, side = !open && box.getBoundingClientRect().width < W.width*.6 && r.left - W.left > W.width*.35;
+    let rx = cx; if (g === 'slide') rx = cx + Math.sin(a*2.6)*r.width*.32;
+    hrEl.style.transform = `translate(${rx}px,${cy}px)`;
+    if (side){ dir = 'r'; x = box.getBoundingClientRect().left - W.left - 26; y = cy; }
+    else if (open && !q.up && r.right - W.left + 56 < W.width){ dir = 'l'; x = r.right - W.left + 26; y = cy; }
+    else { x = cx; y = r.top - W.top - 22; }
+  }
+  if (y < 24){ dir = 'u'; y += Array.isArray(t) ? 80 : 90; }
+  haEl.style.setProperty('--r', { d:'0deg', r:'-90deg', l:'90deg', u:'180deg' }[dir]);
+  haEl.style.transform = `translate(${clamp(x, 26, W.width - 26)}px,${clamp(y, 26, W.height - 26)}px)`;
+  if (hintEl.dataset.g !== g) hintEl.dataset.g = g;
+  hintEl.classList.add('on');
+}
+
 function frame(now){
   const dt = clamp((now - last)/1000, .001, .05); last = now; TT += dt;
   if (tick) tick(dt, TT);
   updFx(dt, TT); shake = Math.max(0, shake - dt*1.4);
   scene.children.forEach(o => { if (o.name === 'neon') o.material.opacity = .55 + Math.sin(TT*2)*.2; });
   SKINS.forEach(p => p.skin());
-  placeCam(); RD.render(scene, cam); drawGuide(TT); requestAnimationFrame(frame);
+  placeCam(); RD.render(scene, cam); drawGuide(TT); hintTick(performance.now()); requestAnimationFrame(frame);
 }
 
 /* ============ HUMAN FIGURE + DRESS ============ */
@@ -1018,8 +1087,8 @@ const ICON = {
 const hud = (top = '', bot = '') => { $('#hudTop').innerHTML = top; $('#hudBot').innerHTML = bot; };
 const overlay = html => { ovl.innerHTML = html || ''; ovl.hidden = !html; };
 function toast(msg, kind = ''){ const t = document.createElement('div'); t.className = 'toast ' + kind; t.textContent = msg; $('#toasts').replaceChildren(t); setTimeout(() => t.remove(), 2600); }
-function go(build, ...a){ tick = null; H = {}; GUIDE.on = true; SKINS.length = 0; hud(); overlay(''); hush(); $('#toasts').innerHTML = ''; shake = 0; build(...a); resize(); }
-function fail(i, msg, voice){ prog.att[i] = (prog.att[i] || 0) + 1; save(); snd('nope'); toast(msg, 'bad'); if (voice) say(voice); }
+function go(build, ...a){ tick = null; NEXT = null; hintForget(); H = {}; GUIDE.on = true; SKINS.length = 0; hud(); overlay(''); hush(); $('#toasts').innerHTML = ''; shake = 0; build(...a); resize(); }
+function fail(i, msg, voice){ hintForget(); prog.att[i] = (prog.att[i] || 0) + 1; save(); snd('nope'); toast(msg, 'bad'); if (voice) say(voice); }
 function patButtons(sel){ return `<div class="pats" role="group" aria-label="Vzor výplně">${Object.keys(PAT).map(p => `<button class="pat" type="button" data-p="${p}" aria-pressed="${p===sel}" aria-label="${PAT[p].n}"><img src="${patImg(p)}" alt=""></button>`).join('')}</div>`; }
 function wirePats(cb){ $('#hudBot').querySelectorAll('.pat').forEach(b => b.onclick = () => { $('#hudBot').querySelectorAll('.pat').forEach(x => x.setAttribute('aria-pressed', x === b)); snd('tick'); cb(b.dataset.p); }); }
 function holdBtn(el, set){
@@ -1299,9 +1368,11 @@ function lvLab(i){
     for (let q = 0; q < 26; q++) drops.push(mesh(new T3.SphereGeometry(.03, 8, 6), std(0x9fd8ff, { transparent:true, opacity:.7 }), [-1.4 + (Math.random()-.5)*1.4, Math.random()*2.4, -.3 + Math.random()*.6], false));
     sp.visible = false;
     chosen = spool(SHORE[si].c); chosen.position.set(0, 1.15, .2); scene.add(chosen);
-    hud('<div class="pill">Kam uklidíš filament? Klepni na poličku, nebo na sáček.</div>', '<div class="labels"><span>Polička<small>vlhký vzduch</small></span><span>Sáček<small>se silikagelem</small></span></div>');
+    hud('<div class="pill">Kam uklidíš filament? Klepni na poličku, nebo na sáček.</div>', '<div class="labels"><button type="button" data-spot="shelf">Polička<small>vlhký vzduch</small></button><button type="button" data-spot="bag">Sáček<small>se silikagelem</small></button></div>');
+    document.querySelectorAll('[data-spot]').forEach(b => b.onclick = () => storeIt(b.dataset.spot));
     say('Výborně, tahle tvrdost je přesně ono! Teď filament ukliď. Kam ho dáš?');
   }
+  hint(() => phase === 'store' ? { any:['[data-spot="shelf"]', '[data-spot="bag"]'], k:'store' } : phase !== 'bend' || st !== 'ok' ? null : used('#sh') ? { p:[0, 1.2, 0], g:'hold' } : { el:'#sh', g:'slide' });
   tick = (dt, t) => {
     if (tick2) tick2(dt);
     drops.forEach((d, k) => { d.position.y += dt*.35; if (d.position.y > 2.6) d.position.y = 0; d.position.x += Math.sin(t*2 + k)*.002; });
@@ -1401,6 +1472,7 @@ function lvDesign(i){
         win(i, { cfg:{ mat:'TPU', pat:'grid', dens:15 }, lines:[`5 × 5 cm, tloušťka ${cz(st.thick.toFixed(1))} mm`, `Čas tisku asi ${mins()} min`] }, 900); }
     };
   };
+  hint(() => { if (phase !== 'edit') return null; const y = hT.position.y + .2; return st.size !== 5 ? { p:[st.size/2, .1, st.size/2], to:[2.5, .1, 2.5], k:'size' } : st.thick > 1.2 ? { p:[0, y, 0], to:[0, y - 1.8, 0], k:'thick' } : st.thick < .6 ? { p:[0, y, 0], to:[0, y + 1.8, 0], k:'thick' } : { el:'#test' }; });
   tick = (dt, t) => { if (anim) anim(dt, t); hCr.rotation.z += dt*2; hT.position.set(0, Math.max(.04, st.thick*VIS) + .35 + Math.sin(t*3)*.05, 0); fr.children.forEach(c => c.material.emissiveIntensity = .4 + Math.sin(t*4)*.2); };
   layout();
 }
@@ -1440,6 +1512,7 @@ function lvSlicer(i){
     commit(net);
   }
   $('#drop').onclick = () => { if (st !== 'ready') reset(); st = 'fall'; vy = 0; snd('whoosh'); };
+  hint(() => st === 'fall' || st === 'hold' || !$('#drop') ? null : !used('.pats') ? { any:[...document.querySelectorAll('.pat')], k:'pats' } : !used('#dens') ? { el:'#dens', g:'slide' } : { el:'#drop' });
   tick = (dt, t) => {
     if (st === 'ready'){ melon.position.y = 4.1 + Math.sin(t*2.4)*.08; melon.rotation.y += dt*.8; return; }
     if (st === 'fall'){
@@ -1582,6 +1655,7 @@ function sliderHud(i, s, pill, card, id, lbl, min, max, step, val, unit){
     `<div class="ctrl">${card}<label for="${id}" style="min-width:min(300px,100%)">${lbl} <input type="range" id="${id}" min="${min}" max="${max}" step="${step}" value="${val}"><b class="v" id="${id}v">${String(val).replace('.', ',')} ${unit}</b></label>
      <button class="btn" id="ok" type="button">Tohle je ono!</button></div>`);
   const el = $('#' + id);
+  hint(() => used('#' + id) ? { el:'#ok' } : { el:'#' + id, g:'slide' });
   return cb => { el.oninput = () => { const v = +el.value; $('#' + id + 'v').textContent = String(v).replace('.', ',') + ' ' + unit; snd('tick'); cb(v); }; };
 }
 
@@ -1872,6 +1946,14 @@ function lvPrintGo(i, s){
     let k = 0; snd('whoosh');
     const iv = setInterval(() => { k += .04; const b = $('#pb'); if (b) b.style.width = Math.min(100, k*100) + '%'; if (k >= 1){ clearInterval(iv); R().dry = true; save(); snd('sparkle'); toast('Suchý jako poušť!', 'good'); setTimeout(() => go(() => lvPrint(i, s)), 600); } }, 100);
   }
+  hint(() => {
+    const P0 = [pos.x, .1, pos.z];
+    if (jammed) return jstep === 1 ? { p:[0, 0, .8], to:[0, 1.6, -.4], k:'pull' } : jstep === 2 ? { el:'#cut' } : { el:'#jh', g:'hold', k:'jh' + jstep };
+    if (mode === 'setup') return { el:'#go' };
+    if (mode === 'home') return { p:P0, to:[START.x, .1, START.z], k:'home' };
+    if (mode === 'play'){ const L0 = lines[li], B = L0 && L0[Math.min(seg + 3, L0.length - 1)]; return B ? { p:P0, to:[B.x, .1, B.y], k:'line' } : null; }
+    return null;
+  });
   tick = (dt, t) => {
     nb.scale.lerp(new V3(1,1,1), .2);
     startMark.scale.setScalar(1 + Math.sin(t*5)*.15); startMark.visible = mode === 'setup' || mode === 'home';
@@ -2013,6 +2095,7 @@ function lvLace(i){
     if (ln > .7) return fail(i, 'Moc tlusté čáry!', 'Čáry jsou moc tlusté a límeček je tuhý. Krajka má být jemná. Zmenši motiv.');
     run.lace2 = { ...L }; save(); snd('pop'); go(() => lacePrint(i, L));
   };
+  hint(() => !used('[data-m]') ? { any:[...document.querySelectorAll('[data-m]')], k:'m' } : !used('#ms') ? { el:'#ms', g:'slide' } : { el:'#goP' });
   tick = (dt, t) => { frame.rotation.y = Math.sin(t*.6)*.12; };
 }
 function lacePrint(i, L){
@@ -2073,6 +2156,7 @@ function lacePrint(i, L){
       $('#again').onclick = () => go(() => lacePrint(i, L)); $('#ds').onclick = () => go(() => lvLace(i));
     }, 1500);
   }
+  hint(() => phase === 'print' ? (pauseAfter < 0 && layer === 1 ? { el:'#pz' } : null) : phase !== 'swap' ? null : step === 0 ? { el:'#jh', g:'hold', k:'out' } : step === 1 ? { el:'#load' } : purge < .95 ? { el:'#jh', g:'hold', k:'purge' } : { el:'#res' });
   tick = (dt, t) => {
     if (phase === 'print'){
       const m = layers[layer]; m.visible = true;
@@ -2141,6 +2225,8 @@ function lvWind(i){
   const bi = $('#bias'); if (bi) bi.onclick = () => { cfg.bias = !cfg.bias; bi.setAttribute('aria-pressed', cfg.bias); snd('tick'); rt(); };
   let blow = false, wind = 0, lift = 0, held = 0, told = false, done = false;
   holdBtn($('#blow'), v => { blow = v; if (v){ snd('whoosh'); held = 0; told = false; } });
+  let tried = false;
+  hint(() => { if (done) return null; if (told) tried = true; return tried && !used('.pats') ? { any:[...document.querySelectorAll('.pat')], k:'pats' } : tried && !used('#dens') ? { el:'#dens', g:'slide' } : tried && prog.brk && !cfg.bias ? { el:'#bias' } : { el:'#blow', g:'hold' }; });
   tick = (dt, t) => {
     wind = clamp(wind + (blow ? 1.5 : -1.2)*dt, 0, 1);
     rotor.rotation.z -= wind*dt*30;
@@ -2233,6 +2319,16 @@ function lvJoin(i){
       setTimeout(() => { burst(new V3(0, .4, 0), 50);
         win(i, { cfg:{ mat:'TPU', pat:'honey', dens:20 }, lines:[`Šev teplem: páječka ${run.joinT} °C`, 'Modulární top ze 6 dílků', 'Roztržený dílek vyměněn'] }, 600); }, 900); }, 700); }
   };
+  hint(() => {
+    if (phase === 'weld'){
+      if (!used('#it')) return { el:'#it', g:'slide' };
+      const c = cells.findIndex(q => q.st !== 'ok');
+      return c < 0 || cells.some(q => q.st === 'burnt') ? { el:'#pt' } : { p:[0, .03, Z0 + CL*c], to:[0, .03, Z1], k:'seam' };
+    }
+    if (phase !== 'mod') return null;
+    const n = mstep === 0 ? mods.find(q => !q.on) : mstep === 1 && broken >= 0 ? mods[broken] : null;
+    return n ? { p:n.home.toArray(), k:'mod' + mstep } : null;
+  });
   tick = (dt, t) => {
     if (phase === 'weld'){
       const n = clamp((T - 150)/170, 0, 1), onSeam = pressed && Math.abs(iron.position.x) < .14;
@@ -2386,6 +2482,7 @@ function lvShoe(i){
     $('#pr').onclick = () => { if (phase !== 'set') return; phase = 'print'; pk = 0; hud('<div class="pill">Tiskne se v celku: podrážka a pak svršek…</div>'); snd('pop'); };
   }
   const head = new T3.Mesh(new T3.TorusGeometry(1.6, .02, 8, 64), new T3.MeshBasicMaterial({ color:0xff5fa8 })); head.rotation.x = Math.PI/2; head.visible = false; scene.add(head);
+  hint(() => phase === 'scan' ? { el:'#sc', g:'hold' } : phase === 'fit' ? (used('#shopB') ? { el:'#gen' } : { el:'#shopB' }) : phase === 'made' ? (fi ? { el:'[data-f="0"]' } : { el:'#toP' }) : phase !== 'set' ? null : !used('#tS') ? { el:'#tS', g:'slide' } : !used('#tU') ? { el:'#tU', g:'slide' } : { el:'#pr' });
   tick = (dt, t) => {
     if (phase === 'scan' || phase === 'rescan'){
       if (phase === 'rescan') hold = true;
@@ -2463,13 +2560,15 @@ function lvNature(i){
   { const uv = pgeo.attributes.uv.array; for (let k = 0; k < uv.length; k += 2){ uv[k] = (uv[k] + 1.2)/2.4; uv[k+1] = (uv[k+1] + .8)/1.6; } }
   const pshirt = lace({ mat:'PHA', pat:'honey', dens:16 }, pgeo, { walls:false, spMul:.35 }); pshirt.rotation.x = -Math.PI/2; pshirt.position.set(WX + 1.6, 1.03, 0); pshirt.scale.set(.001, .001, 1); scene.add(pshirt);
   const TOPPILL = '<div class="pill">Který šátek na zahradě zmizí? Hoď ho do hlíny.</div>';
-  hud(TOPPILL, '<div class="labels"><span>PLA</span><span>TPU</span><span>BioCir<small>kompostovatelný</small></span><span>FlexPHA<small>z bakterií</small></span></div>');
+  hud(TOPPILL, '<div class="labels"><button type="button" data-sc="0">PLA</button><button type="button" data-sc="1">TPU</button><button type="button" data-sc="2">BioCir<small>kompostovatelný</small></button><button type="button" data-sc="3">FlexPHA<small>z bakterií</small></button></div>');
   let cur = null, ph = 'idle', pt = 0, sprout = null;
   H.down = e => {
     if (ph !== 'idle') return;
     const h = hit(e, sc.map(s => s.m)); if (!h) return;
-    cur = sc.find(s => s.m === h.object); ph = 'drop'; pt = 0; snd('whoosh');
+    throwIt(sc.find(s => s.m === h.object));
   };
+  function throwIt(s){ if (ph !== 'idle' || !s || s.st !== 'hang') return; cur = s; ph = 'drop'; pt = 0; snd('whoosh'); }
+  document.querySelectorAll('[data-sc]').forEach(b => b.onclick = () => throwIt(sc[+b.dataset.sc]));
   function phase2(){
     ph = 'move'; pt = 0;
     hud('<div class="pill">Kolik látky se vyhodí? Nejdřív stříhej, pak tiskni.</div>',
@@ -2481,6 +2580,7 @@ function lvNature(i){
     };
     $('#prt').onclick = () => { $('#prt').disabled = true; ph = 'print'; pt = 0; snd('pop'); };
   }
+  hint(() => ph === 'idle' ? { any:sc.filter(s => s.st === 'hang').map(s => s.home.toArray()), k:'sc' } : ph === 'move' && pt >= 1 ? ($('#cut:not([disabled])') ? { el:'#cut' } : $('#prt:not([disabled])') ? { el:'#prt' } : null) : null);
   tick = (dt, t) => {
     sc.forEach((s, k) => {
       if (s.st !== 'hang') return;
@@ -2756,6 +2856,7 @@ function lvRunway(){
     }
     if (d >= DEMO[k].T){ demo = null; phase = 'ready'; readyHud(); }
   }
+  hint(() => !$('#act') ? null : lastUsed === '#act' ? { any:[...document.querySelectorAll('[data-pw][aria-pressed="false"]')], k:'pw' } : { el:'#act' });
   tick = (dt, t) => {
     t0 += dt;
     const walk = clamp(t0/7, 0, 1), z = lerp(-11, 1.4, walk), moving = walk < 1;
@@ -2854,6 +2955,7 @@ function lvStudio(){
     if (drag != null && moved < 6){ const h = hit(e, pick.filter(m => m.visible)); if (h){ sel = h.object.userData.part; snd('pop'); flash = 1; ui(); } }
     drag = null;
   };
+  hint(() => !used('[data-pt]') ? { any:[...document.querySelectorAll('[data-pt]')], k:'pt' } : !used('.pats') ? { any:[...document.querySelectorAll('.pat')], k:'pats' } : !used('[data-c]') ? { any:[...document.querySelectorAll('.sw')], k:'c' } : { el:'#rw2' });
   tick = (dt, t) => {
     if (drag == null){ rotY += vel; vel *= .92; rotY += dt*.15; }
     P.root.rotation.y = rotY; tt.rotation.y = rotY;
